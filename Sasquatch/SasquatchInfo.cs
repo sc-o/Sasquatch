@@ -26,7 +26,7 @@ namespace Sasquatch
             get
             {
                 //Return a short string describing the purpose of this GHA library.
-                return "";
+                return "Assorted Tools for Grasshopper created by SHoP Architects";
             }
         }
         public override Guid Id
@@ -42,7 +42,7 @@ namespace Sasquatch
             get
             {
                 //Return a string identifying you or your company.
-                return "";
+                return "Scott Overall, SHoP Architects";
             }
         }
         public override string AuthorContact
@@ -50,7 +50,7 @@ namespace Sasquatch
             get
             {
                 //Return a string representing your preferred contact details.
-                return "";
+                return "scott.overall@gmail.com";
             }
         }
     }

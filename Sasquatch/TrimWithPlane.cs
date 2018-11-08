@@ -7,14 +7,14 @@ using Rhino.Geometry;
 
 namespace Sasquatch
 {
-    public class TrimWithPlanes : GH_TaskCapableComponent<TrimWithPlanes.SolveResults>
+    public class TrimWithPlane : GH_TaskCapableComponent<TrimWithPlane.SolveResults>
     {
         /// <summary>
-        /// Initializes a new instance of the TrimWithPlanes class.
+        /// Initializes a new instance of the TrimWithPlane class.
         /// </summary>
-        public TrimWithPlanes()
-          : base("Trim With Planes", "TrimPl",
-              "Trims breps using set of planes",
+        public TrimWithPlane()
+          : base("Trim With Plane", "TrimPl",
+              "Trim breps using a plane",
               "Sasquatch", "Utilities")
         {
         }
@@ -25,7 +25,7 @@ namespace Sasquatch
         protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
         {
             pManager.AddBrepParameter("Brep", "B", "Brep to trim.", GH_ParamAccess.item);
-            pManager.AddPlaneParameter("Planes", "P", "Planes to trim brep with.", GH_ParamAccess.list);
+            pManager.AddPlaneParameter("Plane", "P", "Plane to trim brep with.", GH_ParamAccess.item);
             pManager.AddBooleanParameter("Plane Direction", "D", "True keeps geometry in negative direction of plane, False keeps geometry in positive direction.", GH_ParamAccess.item, true);
             pManager.AddBooleanParameter("Cap", "C", "True to cap geometry after trimming. Only caps solid geometry.", GH_ParamAccess.item, true);
             pManager.AddNumberParameter("Tolerance", "T", "Optional trim tolerance. Defaults to document tolerance.", GH_ParamAccess.item, DocumentTolerance());
@@ -44,19 +44,13 @@ namespace Sasquatch
             public List<Brep> Trimmed { get; set; }
         }
 
-        private static SolveResults ComputeTrim(Brep brep, List<Plane> planes, bool direction, bool cap, double tolerance)
+        private static SolveResults ComputeTrim(Brep brep, Plane plane, bool direction, bool cap, double tolerance)
         {
             SolveResults result = new SolveResults();
 
             if (!direction)
             {
-                var flippedPlanes = new List<Plane>();
-                foreach (var plane in planes)
-                {
-                    plane.Flip();
-                    flippedPlanes.Add(plane);
-                }
-                planes = flippedPlanes;
+                plane.Flip();
             }
 
             bool trueCap = false;
@@ -67,28 +61,25 @@ namespace Sasquatch
                 brep
             };
 
-            foreach(var plane in planes)
-            {
-                var resultList = new List<Brep>();
-                foreach(var b in brepList)
-                {
-                    var tempResults = b.Trim(plane, tolerance);
-                    if(!trueCap) resultList.AddRange(tempResults);
-                    else
-                    {
-                        foreach (var tempResult in tempResults)
-                        {
-                            var cappedResult = tempResult.CapPlanarHoles(tolerance);
-                            if (cappedResult != null) resultList.Add(cappedResult);
-                            else resultList.Add(tempResult);
-                        }
-                    }
 
+            var resultList = new List<Brep>();
+            foreach (var b in brepList)
+            {
+                var tempResults = b.Trim(plane, tolerance);
+                if (!trueCap) resultList.AddRange(tempResults);
+                else
+                {
+                    foreach (var tempResult in tempResults)
+                    {
+                        var cappedResult = tempResult.CapPlanarHoles(tolerance);
+                        if (cappedResult != null) resultList.Add(cappedResult);
+                        else resultList.Add(tempResult);
+                    }
                 }
-                brepList = new List<Brep>(resultList);
+
             }
 
-            result.Trimmed = brepList;
+            result.Trimmed = resultList;
             return result;
         }
 
@@ -103,8 +94,8 @@ namespace Sasquatch
                 var brep = new Brep();
                 DA.GetData(0, ref brep);
 
-                var planes = new List<Plane>();
-                DA.GetDataList(1, planes);
+                var plane = new Plane();
+                DA.GetData(1, ref plane);
 
                 var direction = true;
                 DA.GetData(2, ref direction);
@@ -115,7 +106,7 @@ namespace Sasquatch
                 var tolerance = DocumentTolerance();
                 DA.GetData(4, ref tolerance);
 
-                Task<SolveResults> task = Task.Run(() => ComputeTrim(brep, planes, direction, cap, tolerance), CancelToken);
+                Task<SolveResults> task = Task.Run(() => ComputeTrim(brep, plane, direction, cap, tolerance), CancelToken);
                 TaskList.Add(task);
                 return;
             }
@@ -125,8 +116,8 @@ namespace Sasquatch
                 var brep = new Brep();
                 DA.GetData(0, ref brep);
 
-                var planes = new List<Plane>();
-                DA.GetDataList(1, planes);
+                var plane = new Plane();
+                DA.GetData(1, ref plane);
 
                 var direction = true;
                 DA.GetData(2, ref direction);
@@ -137,10 +128,10 @@ namespace Sasquatch
                 var tolerance = DocumentTolerance();
                 DA.GetData(4, ref tolerance);
 
-                result = ComputeTrim(brep, planes, direction, cap, tolerance);
+                result = ComputeTrim(brep, plane, direction, cap, tolerance);
             }
 
-            if(result != null)
+            if (result != null)
             {
                 DA.SetDataList(0, result.Trimmed);
             }
@@ -155,7 +146,7 @@ namespace Sasquatch
             {
                 //You can add image files to your project resources and access them like this:
                 // return Resources.IconForThisComponent;
-                return Properties.Resource.TrimWithPlanes;
+                return Properties.Resource.TrimWithPlane;
             }
         }
 
@@ -164,7 +155,7 @@ namespace Sasquatch
         /// </summary>
         public override Guid ComponentGuid
         {
-            get { return new Guid("6a5517ae-7b08-4e29-bec9-7247ed844351"); }
+            get { return new Guid("a725d81b-2e91-429f-af46-152f07c50617"); }
         }
     }
 }

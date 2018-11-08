@@ -77,7 +77,8 @@
     <Compile Include="TakeScreenshot.cs" />
     <Compile Include="SasquatchInfo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="TrimWithPlanes.cs" />
+    <Compile Include="TrimWithPlane.cs" />
+    <Compile Include="TrimWithManyPlanes.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Properties\Resource.resx">
