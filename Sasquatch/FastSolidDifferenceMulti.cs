@@ -1,0 +1,391 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+using Grasshopper.Kernel;
+using Grasshopper.Kernel.Types;
+using Rhino.Geometry;
+using Rhino.Geometry.Intersect;
+using System.Windows.Forms;
+
+namespace Sasquatch
+{
+    public class FastSolidDifferenceMulti : GH_TaskCapableComponent<FastSolidDifferenceMulti.SolveResults>
+    {
+        Dictionary<Brep, BoundingBox> bb_cache;
+        bool strictBounding;
+        bool trueIntersection;
+        bool retainBB;
+
+        /// <summary>
+        /// Initializes a new instance of the MyComponent1 class.
+        /// </summary>
+        public FastSolidDifferenceMulti()
+          : base("Fast Solid Difference", "FastSDiff",
+              "Multi-threaded boolean difference with inside-outside check",
+              "Sasquatch", "Utilities")
+        {
+            bb_cache = new Dictionary<Brep, BoundingBox>();
+            strictBounding = true;
+            trueIntersection = false;
+            retainBB = true;
+        }
+
+        public override void AppendAdditionalMenuItems(ToolStripDropDown menu)
+        {
+            base.AppendAdditionalMenuItems(menu);
+            Menu_AppendItem(menu, "Accurate Bounding Boxes", Menu_BoundingClicked, true, strictBounding);
+            Menu_AppendItem(menu, "Strict Intersection Check", Menu_IntersectionClicked, true, trueIntersection);
+            Menu_AppendItem(menu, "Recompute Bounds of Cut Objects", Menu_RetainBBClicked, true, !retainBB);
+        }
+
+        private void Menu_BoundingClicked(Object sender, EventArgs e)
+        {
+            strictBounding = !strictBounding;
+            this.ExpireSolution(true);
+        }
+
+        private void Menu_IntersectionClicked(Object sender, EventArgs e)
+        {
+            trueIntersection = !trueIntersection;
+            this.ExpireSolution(true);
+        }
+
+        private void Menu_RetainBBClicked(Object sender, EventArgs e)
+        {
+            retainBB = !retainBB;
+            this.ExpireSolution(true);
+        }
+
+        /// <summary>
+        /// Registers all the input parameters for this component.
+        /// </summary>
+        protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
+        {
+            pManager.AddBrepParameter("Subtract From", "A", "Set to subtract from.", GH_ParamAccess.item);
+            pManager.AddBrepParameter("Subtract With", "B", "Set to subtract with.", GH_ParamAccess.list);
+            pManager.AddNumberParameter("Tolerance", "T", "Subtraction tolerance", GH_ParamAccess.item, DocumentTolerance());
+            //pManager.AddBooleanParameter("Strict", "S", "True to check for true interesection, false to only check bounding boxes", GH_ParamAccess.item, false);
+            //pManager.AddBooleanParameter("Accurate Bounding", "C", "true to compute accurate bounding boxes", GH_ParamAccess.item, false);
+        }
+
+        /// <summary>
+        /// Registers all the output parameters for this component.
+        /// </summary>
+        protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
+        {
+            pManager.AddBrepParameter("Result", "R", "Subtraction result.", GH_ParamAccess.list);
+        }
+
+        public class BrepBB
+        {
+            public Brep Brep;
+            public BoundingBox BoundingBox;
+            public BrepBB(Brep brep, bool accurate)
+            {
+                this.Brep = brep;
+                this.BoundingBox = brep.GetBoundingBox(accurate);
+            }
+
+            public BrepBB(Brep brep, BoundingBox box)
+            {
+                this.Brep = brep;
+                this.BoundingBox = box;
+            }
+        }
+
+        public class SolveResults
+        {
+            public List<BrepBB> Subtracted { get; set; }
+        }
+
+        private static SolveResults ComputeDifference(BrepBB subtractFrom, List<BrepBB> subtractWith, double tolerance, bool strict, bool accurate, bool retainBB)
+        {
+            SolveResults results = new SolveResults
+            {
+                Subtracted = new List<BrepBB>
+                {
+                    subtractFrom
+                }
+            };
+
+            if (subtractWith.Count > 0)
+            {
+                foreach (BrepBB cutter in subtractWith)
+                {
+                    if (results.Subtracted.Count > 0)
+                    {
+                        List<BrepBB> tempResults = new List<BrepBB>(results.Subtracted);
+                        foreach (BrepBB result in results.Subtracted)
+                        {
+                            if (strict)
+                            {
+                                Relation relation = BrepBrep(cutter.Brep, cutter.BoundingBox, result.Brep, result.BoundingBox);
+                                if (relation == Relation.Inside)
+                                {
+                                    tempResults.Remove(result);
+                                }
+                                else if (relation == Relation.Intersecting)
+                                {
+                                    tempResults.Remove(result);
+                                    Brep[] tempResult = Brep.CreateBooleanDifference(result.Brep, cutter.Brep, tolerance);
+                                    if (tempResult != null)
+                                    {
+                                        foreach(Brep individualResult in tempResult)
+                                        {
+                                            if (retainBB) tempResults.Add(new BrepBB(individualResult, subtractFrom.BoundingBox));
+                                            else tempResults.Add(new BrepBB(individualResult, accurate));
+                                        }
+                                    }
+                                    else
+                                    {
+                                        tempResults.Add(result);
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                if (!Excludes(result.BoundingBox, cutter.BoundingBox))
+                                {
+                                    tempResults.Remove(result);
+                                    Brep[] tempResult = Brep.CreateBooleanDifference(result.Brep, cutter.Brep, tolerance);
+                                    if (tempResult != null)
+                                    {
+                                        if (tempResult.Length != 0)
+                                        {
+                                            foreach (Brep individualResult in tempResult)
+                                            {
+                                                if (retainBB) tempResults.Add(new BrepBB(individualResult, subtractFrom.BoundingBox));
+                                                else tempResults.Add(new BrepBB(individualResult, accurate));
+                                            }
+                                        }
+                                        else if (cutter.Brep.IsPointInside(result.Brep.Edges[0].PointAtStart, tolerance, true) == false)
+                                        {
+                                            tempResults.Add(result);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        results.Subtracted = new List<BrepBB>(tempResults);
+                    }
+                    
+                }
+            }
+
+            return results;
+        }
+
+        /// <summary>
+        /// This is the method that actually does the work.
+        /// </summary>
+        /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
+        protected override void SolveInstance(IGH_DataAccess DA)
+        {
+
+            if (InPreSolve)
+            {
+                //Fist Pass; collect input data
+                Brep subtractFromTemp = new Brep();
+                DA.GetData(0, ref subtractFromTemp);
+
+                List<Brep> subtractWithTemp = new List<Brep>();
+                var wrapped_breps = new List<GH_Brep>();
+                DA.GetDataList(1, wrapped_breps);
+                foreach (GH_Brep wrapped_brep in wrapped_breps) subtractWithTemp.Add(wrapped_brep.Value);
+
+                double tol = DocumentTolerance();
+                DA.GetData(2, ref tol);
+
+                bool strict = trueIntersection;
+                //DA.GetData(3, ref strict);
+
+                bool accurate = strictBounding;
+                //DA.GetData(4, ref accurate);
+
+                BrepBB subtractFrom = new BrepBB(subtractFromTemp, accurate);
+
+                List<BrepBB> subtractWith = new List<BrepBB>();
+                {
+                    foreach (Brep brep in subtractWithTemp)
+                    {
+                        if (bb_cache.ContainsKey(brep))
+                        {
+                            subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
+                        }
+                        else
+                        {
+                            BoundingBox box = brep.GetBoundingBox(accurate);
+                            subtractWith.Add(new BrepBB(brep, box));
+                            bb_cache.Add(brep, box);
+                        }
+                    }
+                }
+
+                //Queue up the task
+                Task<SolveResults> task = Task.Run(() => ComputeDifference(subtractFrom, subtractWith, tol, strict, accurate, retainBB), CancelToken);
+                TaskList.Add(task);
+                return;
+            }
+
+            if (!GetSolveResults(DA, out SolveResults result))
+            {
+                //Compute right here; collect input data
+                Brep subtractFromTemp = new Brep();
+                DA.GetData(0, ref subtractFromTemp);
+
+                List<Brep> subtractWithTemp = new List<Brep>();
+                var wrapped_breps = new List<GH_Brep>();
+                DA.GetDataList(1, wrapped_breps);
+                foreach (GH_Brep wrapped_brep in wrapped_breps) subtractWithTemp.Add(wrapped_brep.Value);
+
+                double tol = DocumentTolerance();
+                DA.GetData(2, ref tol);
+
+                bool strict = trueIntersection;
+                //DA.GetData(3, ref strict);
+
+                bool accurate = strictBounding;
+                //DA.GetData(4, ref accurate);
+
+                BrepBB subtractFrom = new BrepBB(subtractFromTemp, accurate);
+
+                List<BrepBB> subtractWith = new List<BrepBB>();
+                {
+                    foreach (Brep brep in subtractWithTemp)
+                    {
+                        if (bb_cache.ContainsKey(brep))
+                        {
+                            subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
+                        }
+                        else
+                        {
+                            BoundingBox box = brep.GetBoundingBox(accurate);
+                            subtractWith.Add(new BrepBB(brep, box));
+                            bb_cache.Add(brep, box);
+                        }
+                    }
+                }
+
+                //Compute results on given data
+                result = ComputeDifference(subtractFrom, subtractWith, tol, strict, accurate, retainBB);
+            }
+
+            //Set output data
+            if (result != null)
+            {
+                List<Brep> brepResults = new List<Brep>();
+                foreach(BrepBB brepResult in result.Subtracted)
+                {
+                    brepResults.Add(brepResult.Brep);
+                }
+                DA.SetDataList("Result", brepResults);
+            }
+        }
+
+        protected override void AfterSolveInstance()
+        {
+            base.AfterSolveInstance();
+            bb_cache.Clear();
+        }
+
+        private enum Relation
+        {
+            None = -1,
+            Inside,
+            Intersecting,
+            Outside
+        }
+
+        private static Relation BrepBrep(Brep brep, BoundingBox bbox, Brep b2, BoundingBox bbox2)
+        {
+            BoundingBox boundingBox = bbox2;
+            if (!Excludes(bbox, boundingBox))
+            {
+                Intersection.BrepBrep(brep, b2, 0.0001, out Curve[] array, out Point3d[] array2);
+                if (array != null && array.Length > 0)
+                {
+                    return Relation.Intersecting;
+                }
+                if (array2 != null && array2.Length > 0)
+                {
+                    return Relation.Intersecting;
+                }
+                if (!brep.IsPointInside(b2.Edges[0].PointAtStart, 1E-05, false))
+                {
+                    return Relation.Outside;
+                }
+                return Relation.Inside;
+            }
+            return Relation.Outside;
+        }
+
+        private static bool Excludes(BoundingBox b0, BoundingBox b1)
+        {
+            Point3d val = b1.Max;
+            double x = val.X;
+            val = b0.Min;
+            if (!(x < val.X))
+            {
+                val = b1.Min;
+                double x2 = val.X;
+                val = b0.Max;
+                if (!(x2 > val.X))
+                {
+                    val = b1.Max;
+                    double y = val.Y;
+                    val = b0.Min;
+                    if (!(y < val.Y))
+                    {
+                        val = b1.Min;
+                        double y2 = val.Y;
+                        val = b0.Max;
+                        if (!(y2 > val.Y))
+                        {
+                            val = b1.Max;
+                            double z = val.Z;
+                            val = b0.Min;
+                            if (!(z < val.Z))
+                            {
+                                val = b1.Min;
+                                double z2 = val.Z;
+                                val = b0.Max;
+                                if (!(z2 > val.Z))
+                                {
+                                    return false;
+                                }
+                                return true;
+                            }
+                            return true;
+                        }
+                        return true;
+                    }
+                    return true;
+                }
+                return true;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Provides an Icon for the component.
+        /// </summary>
+        protected override System.Drawing.Bitmap Icon
+        {
+            get
+            {
+                //You can add image files to your project resources and access them like this:
+                // return Resources.IconForThisComponent;
+                return Properties.Resource.FastSolidDiff;
+            }
+        }
+
+        /// <summary>
+        /// Gets the unique ID for this component. Do not change this ID after release.
+        /// </summary>
+        public override Guid ComponentGuid
+        {
+            get { return new Guid("5f99df5a-ead5-42ce-9472-b9ce0aa946ff"); }
+        }
+    }
+}

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.27130.2027
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sasquatch", "Sasquatch\Sasquatch.csproj", "{5227EFB7-EFF9-4BAD-8296-5E1E8B7F5F33}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5227EFB7-EFF9-4BAD-8296-5E1E8B7F5F33}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5227EFB7-EFF9-4BAD-8296-5E1E8B7F5F33}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5227EFB7-EFF9-4BAD-8296-5E1E8B7F5F33}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5227EFB7-EFF9-4BAD-8296-5E1E8B7F5F33}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4E878124-3001-4C22-AFF1-351B430B5DCD}
+	EndGlobalSection
+EndGlobal
