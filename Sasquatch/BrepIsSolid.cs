@@ -14,7 +14,7 @@ namespace Sasquatch
         public BrepIsSolid()
           : base("Brep Is Solid", "IsSolid",
               "Checks if brep is a closed solid",
-              "Sasquatch", "Utilities")
+              "Sasquatch", "Analysis")
         {
         }
 

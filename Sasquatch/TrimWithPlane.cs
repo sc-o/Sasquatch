@@ -15,7 +15,7 @@ namespace Sasquatch
         public TrimWithPlane()
           : base("Trim With Plane", "TrimPl",
               "Trim breps using a plane",
-              "Sasquatch", "Utilities")
+              "Sasquatch", "Shape Edit")
         {
         }
 

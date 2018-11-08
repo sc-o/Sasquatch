@@ -3,20 +3,28 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 
 using Grasshopper.Kernel;
+using Grasshopper.Kernel.Types;
 using Rhino.Geometry;
+using System.Windows.Forms;
 
 namespace Sasquatch
 {
     public class FastMeshRayIntersect : GH_TaskCapableComponent<FastMeshRayIntersect.SolveResults>
     {
+        Dictionary<Mesh, BoundingBox> bbCache;
+        bool accurate;
+        bool computeBB;
         /// <summary>
         /// Initializes a new instance of the MyComponent1 class.
         /// </summary>
         public FastMeshRayIntersect()
           : base("Fast Mesh-Ray Intersect", "FastMeshRay",
-              "Milti-threaded mesh-ray intersection with bounding box check",
-              "Sasquatch", "Utilities")
+              "Multi-threaded mesh-ray intersection with bounding box check",
+              "Sasquatch", "Analysis")
         {
+            bbCache = new Dictionary<Mesh, BoundingBox>();
+            accurate = true;
+            computeBB = true;
         }
 
         /// <summary>
@@ -24,9 +32,9 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
         {
-            pManager.AddMeshParameter("Meshes", "M", "Meshes as list. Do not join disjointed meshes for fastest calculations", GH_ParamAccess.list);
-            pManager.AddPointParameter("Ray Start", "P", "Start point of ray", GH_ParamAccess.item);
-            pManager.AddVectorParameter("Ray Direction", "V", "Direction of ray", GH_ParamAccess.item);
+            pManager.AddMeshParameter("Meshes", "M", "Meshes as list. Do not join disjointed meshes if computing bounding boxes for fastest calculations.", GH_ParamAccess.list);
+            pManager.AddPointParameter("Ray Start", "P", "Start point of ray. Each list acts as a bucket calculated on a single thread.", GH_ParamAccess.list);
+            pManager.AddVectorParameter("Ray Direction", "V", "Direction of ray. Each list acts as a bucket calculated on a single thread.", GH_ParamAccess.list);
         }
 
         /// <summary>
@@ -34,84 +42,93 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
         {
-            pManager.AddBooleanParameter("Hit", "H", "Boolean indicating hit or miss", GH_ParamAccess.item);
-            pManager.AddIntegerParameter("Collision Index", "I", "Index of mesh which the ray colides with", GH_ParamAccess.item);
-            pManager.AddNumberParameter("Ray Parameter", "T", "Distance to nearest intersection. -1 on miss", GH_ParamAccess.item);
+            pManager.AddBooleanParameter("Hit", "H", "Boolean indicating hit or miss", GH_ParamAccess.list);
+            pManager.AddIntegerParameter("Collision Index", "I", "Index of mesh which the ray colides with", GH_ParamAccess.list);
+            pManager.AddNumberParameter("Ray Parameter", "T", "Distance to nearest intersection. -1 on miss", GH_ParamAccess.list);
+        }
+
+        public override void AppendAdditionalMenuItems(ToolStripDropDown menu)
+        {
+            base.AppendAdditionalMenuItems(menu);
+            Menu_AppendItem(menu, "Accurate Bounding Boxes", Menu_BoundingClicked, true, accurate);
+            Menu_AppendItem(menu, "Don't Compute Bounding Boxes", Menu_ComputeClicked, true, !computeBB);
+        }
+
+        private void Menu_BoundingClicked(Object sender, EventArgs e)
+        {
+            accurate = !accurate;
+            this.ExpireSolution(true);
+        }
+        private void Menu_ComputeClicked(Object sender, EventArgs e)
+        {
+            computeBB = !computeBB;
+            this.ExpireSolution(true);
         }
 
         public class SolveResults
         {
-            public bool Hit { get; set; }
-            public int Index { get; set; }
-            public double Parameter { get; set; }
+            public List<bool> Hit { get; set; }
+            public List<int> Index { get; set; }
+            public List<double> Parameter { get; set; }
         }
 
-        /**
-        private static SolveResults ComputeIntersection(List<Mesh> meshes, Ray3d ray)
+        private static SolveResults ComputeIntersection(List<Mesh> meshes, List<Point3d> rayStart, List<Vector3d> rayDirection, List<BoundingBox> boxes, bool useBoundingBoxes)
         {
             SolveResults results = new SolveResults();
-            PreRay myRay = new PreRay(ray);
-            double t = -1;
-            int meshIndex = -1;
-            foreach(Mesh mesh in meshes)
+            if (rayStart.Count != rayDirection.Count) return results;
+            if (useBoundingBoxes && meshes.Count != boxes.Count) return results;
+
+            var rays = new List<PreRay>();
+            var t = new List<double>();
+            var meshIndex = new List<int>();
+            for(int i = 0; i < rayStart.Count; i++)
             {
-                BoundingBox box = mesh.GetBoundingBox(false);
-                if(RayBoxIntersect(myRay, box) == true)
+                rays.Add(new PreRay(new Ray3d(rayStart[i], rayDirection[i])));
+                t.Add(-1);
+                meshIndex.Add(-1);
+            }
+
+            var box = boxes[0];
+
+            for (int i = 0; i < meshes.Count; i++)
+            {
+                var mesh = meshes[i];
+                if(useBoundingBoxes) box = boxes[i];
+                for (int j = 0; j < rays.Count; j++)
                 {
-                    double tTemp = Rhino.Geometry.Intersect.Intersection.MeshRay(mesh, ray);
-                    if(tTemp >= 0)
+                    if (!useBoundingBoxes || RayBoxIntersect(rays[j], box))
                     {
-                        if(tTemp < t || t == -1){
-                            t = tTemp;
-                            meshIndex = meshes.IndexOf(mesh);
+                        double tTemp = Rhino.Geometry.Intersect.Intersection.MeshRay(mesh, rays[j].Ray);
+                        if (tTemp >= 0)
+                        {
+                            if (tTemp < t[j] || t[j] == -1)
+                            {
+                                t[j] = tTemp;
+                                meshIndex[j] = i;
+                            }
                         }
                     }
+
                 }
             }
 
             results.Parameter = t;
-            if (t >= 0)
-            {
-                results.Hit = true;
-            } else
-            {
-                results.Hit = false;
-            }
-            results.Index = meshIndex;
 
-            return results;
-        }
-        **/
-
-        private static SolveResults ComputeIntersection(List<Mesh> meshes, Ray3d ray)
-        {
-            SolveResults results = new SolveResults();
-            double t = -1;
-            int meshIndex = -1;
-            foreach (Mesh mesh in meshes)
+            List<bool> hits = new List<bool>();
+            foreach (double parameter in t)
             {
-                
-                double tTemp = Rhino.Geometry.Intersect.Intersection.MeshRay(mesh, ray);
-                if (tTemp >= 0)
+                if (parameter >= 0)
                 {
-                    if (tTemp < t || t == -1)
-                    {
-                        t = tTemp;
-                        meshIndex = meshes.IndexOf(mesh);
-                    }
+                    hits.Add(true);
                 }
-                
+                else
+                {
+                    hits.Add(false);
+                }
             }
 
-            results.Parameter = t;
-            if (t >= 0)
-            {
-                results.Hit = true;
-            }
-            else
-            {
-                results.Hit = false;
-            }
+            results.Hit = hits;
+
             results.Index = meshIndex;
 
             return results;
@@ -125,39 +142,116 @@ namespace Sasquatch
         {
             if (InPreSolve)
             {
-                List<Mesh> meshes = new List<Mesh>();
-                DA.GetDataList(0, meshes);
+                var meshes = new List<Mesh>();
+                var boxes = new List<BoundingBox>();
+                var ghMeshes = new List<GH_Mesh>();
+                DA.GetDataList(0, ghMeshes);
 
-                Point3d rayStart = new Point3d();
-                DA.GetData(1, ref rayStart);
+                foreach (GH_Mesh ghMesh in ghMeshes)
+                {
+                    var mesh = ghMesh.Value;
+                    meshes.Add(mesh);
 
-                Vector3d rayDirection = new Vector3d();
-                DA.GetData(2, ref rayDirection);
+                    if (computeBB)
+                    {
+                        if (bbCache.ContainsKey(mesh))
+                        {
+                            boxes.Add(bbCache[mesh]);
+                        }
+                        else
+                        {
+                            var box = mesh.GetBoundingBox(accurate);
+                            boxes.Add(box);
+                            bbCache.Add(mesh, box);
+                        }
+                    }
+                    else boxes.Add(new BoundingBox(0,0,0,1,1,1));
+                }
 
-                Task<SolveResults> task = Task.Run(() => ComputeIntersection(meshes, new Ray3d(rayStart, rayDirection)), CancelToken);
+                List<Point3d> rayStart = new List<Point3d>();
+                DA.GetDataList(1, rayStart);
+
+                List<Vector3d> rayDirection = new List<Vector3d>();
+                DA.GetDataList(2, rayDirection);
+
+                if (rayStart.Count > rayDirection.Count)
+                {
+                    for(int i = rayDirection.Count; i < rayStart.Count; i++)
+                    {
+                        rayDirection.Add(rayDirection[i - 1]);
+                    }
+                }
+                else if(rayStart.Count < rayDirection.Count)
+                {
+                    for (int i = rayStart.Count; i < rayDirection.Count; i++)
+                    {
+                        rayStart.Add(rayStart[i - 1]);
+                    }
+                }
+
+                Task<SolveResults> task = Task.Run(() => ComputeIntersection(meshes, rayStart, rayDirection, boxes, computeBB), CancelToken);
                 TaskList.Add(task);
                 return;
             }
 
             if (!GetSolveResults(DA, out SolveResults result))
             {
-                List<Mesh> meshes = new List<Mesh>();
-                DA.GetDataList(0, meshes);
+                var meshes = new List<Mesh>();
+                var boxes = new List<BoundingBox>();
+                var ghMeshes = new List<GH_Mesh>();
+                DA.GetDataList(0, ghMeshes);
 
-                Point3d rayStart = new Point3d();
-                DA.GetData(1, ref rayStart);
+                foreach(GH_Mesh ghMesh in ghMeshes)
+                {
+                    var mesh = ghMesh.Value;
+                    meshes.Add(mesh);
 
-                Vector3d rayDirection = new Vector3d();
-                DA.GetData(2, ref rayDirection);
+                    if (computeBB)
+                    {
+                        if (bbCache.ContainsKey(mesh))
+                        {
+                            boxes.Add(bbCache[mesh]);
+                        }
+                        else
+                        {
+                            var box = mesh.GetBoundingBox(accurate);
+                            boxes.Add(box);
+                            bbCache.Add(mesh, box);
+                        }
+                    }
+                    else boxes.Add(new BoundingBox(0, 0, 0, 1, 1, 1));
+                }
 
-                result = ComputeIntersection(meshes, new Ray3d(rayStart, rayDirection));
+                var rayStart = new List<Point3d>();
+                DA.GetDataList(1, rayStart);
+
+                var rayDirection = new List<Vector3d>();
+                DA.GetDataList(2, rayDirection);
+
+
+                if (rayStart.Count > rayDirection.Count)
+                {
+                    for (int i = rayDirection.Count; i < rayStart.Count; i++)
+                    {
+                        rayDirection.Add(rayDirection[i - 1]);
+                    }
+                }
+                else if (rayStart.Count < rayDirection.Count)
+                {
+                    for (int i = rayStart.Count; i < rayDirection.Count; i++)
+                    {
+                        rayStart.Add(rayStart[i - 1]);
+                    }
+                }
+
+                result = ComputeIntersection(meshes, rayStart, rayDirection, boxes, computeBB);
             }
 
             if (result != null)
             {
-                DA.SetData(0, result.Hit);
-                DA.SetData(1, result.Index);
-                DA.SetData(2, result.Parameter);
+                DA.SetDataList(0, result.Hit);
+                DA.SetDataList(1, result.Index);
+                DA.SetDataList(2, result.Parameter);
             }
         }
 
@@ -180,10 +274,10 @@ namespace Sasquatch
         {
             double t1 = (box.Corner(true, true, true).X - ray.Ray.Position.X) * ray.XFrac;
             double t2 = (box.Corner(false, false, false).X - ray.Ray.Position.X) * ray.XFrac;
-            double t3 = (box.Corner(true, true, true).Y - ray.Ray.Position.X) * ray.YFrac;
-            double t4 = (box.Corner(false, false, false).Y - ray.Ray.Position.X) * ray.YFrac;
-            double t5 = (box.Corner(true, true, true).Z - ray.Ray.Position.X) * ray.ZFrac;
-            double t6 = (box.Corner(false, false, false).Z - ray.Ray.Position.X) * ray.ZFrac;
+            double t3 = (box.Corner(true, true, true).Y - ray.Ray.Position.Y) * ray.YFrac;
+            double t4 = (box.Corner(false, false, false).Y - ray.Ray.Position.Y) * ray.YFrac;
+            double t5 = (box.Corner(true, true, true).Z - ray.Ray.Position.Z) * ray.ZFrac;
+            double t6 = (box.Corner(false, false, false).Z - ray.Ray.Position.Z) * ray.ZFrac;
 
             double tmin = Math.Max(Math.Max(Math.Min(t1, t2), Math.Min(t3, t4)), Math.Min(t5, t6));
             double tmax = Math.Min(Math.Min(Math.Max(t1, t2), Math.Max(t3, t4)), Math.Max(t5, t6));

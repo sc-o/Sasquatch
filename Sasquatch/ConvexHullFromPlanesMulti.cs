@@ -17,9 +17,9 @@ namespace Sasquatch
         /// new tabs/panels will automatically be created.
         /// </summary>
         public ConvexHullFromPlanesMulti()
-          : base("Convex Hull From Planes Multi", "ConvHullPlMulti",
+          : base("3D Convex Hull From Planes", "ConvHullPlMulti",
               "Brep convex hull from a collection of Planes",
-              "Sasquatch", "Utilities")
+              "Sasquatch", "Shape Edit")
         {
         }
 

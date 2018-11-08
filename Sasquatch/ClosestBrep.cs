@@ -21,7 +21,7 @@ namespace Sasquatch
         public ClosestBrep()
           : base("Closest Brep", "ClosestB",
               "Find the closest Brep to a Point",
-              "Sasquatch", "Utilities")
+              "Sasquatch", "Analysis")
         {
             bb_cache = new Dictionary<Brep, BoundingBox>();
             computeNormal = true;
