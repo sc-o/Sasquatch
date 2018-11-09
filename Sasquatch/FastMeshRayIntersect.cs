@@ -255,6 +255,12 @@ namespace Sasquatch
             }
         }
 
+        protected override void AfterSolveInstance()
+        {
+            base.AfterSolveInstance();
+            bbCache.Clear();
+        }
+
         public class PreRay
         {
             public Ray3d Ray;
