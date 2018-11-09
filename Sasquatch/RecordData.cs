@@ -8,6 +8,10 @@ namespace Sasquatch
 {
     public class RecordData : GH_Component
     {
+
+        List<object> recordedData;
+        bool toggle;
+        int count;
         /// <summary>
         /// Initializes a new instance of the RecordData class.
         /// </summary>
@@ -16,6 +20,9 @@ namespace Sasquatch
               "Records Data",
               "Sasquatch", "Utilities")
         {
+            recordedData = new List<object>();
+            toggle = false;
+            count = 0;
         }
 
         /// <summary>
@@ -36,10 +43,6 @@ namespace Sasquatch
         {
             pManager.AddGenericParameter("Recorded Data", "D", "Recorded Data", GH_ParamAccess.list);
         }
-
-        public List<object> tempTree = new List<object>();
-        public bool toggle = false;
-        public int count = 0;
 
         /// <summary>
         /// This is the method that actually does the work.
