@@ -40,7 +40,7 @@ namespace Sasquatch
         protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
         {
             pManager.AddBrepParameter("Extrusion", "E", "Extrusion result", GH_ParamAccess.list);
-            //pManager.AddGenericParameter("Debug", "D", "Debug", GH_ParamAccess.item);
+            pManager.AddGenericParameter("Debug", "D", "Debug", GH_ParamAccess.item);
         }
 
         public class SolveResults
@@ -85,7 +85,7 @@ namespace Sasquatch
                 var xForm = Transform.Identity;
                 var xVec = Vector3d.Zero;
 
-                if (opposite != null)
+                if (opposite != Plane.Unset)
                 {
                     double? oppositeParam = null;
                     Line oppositeLine = testLines[0];
@@ -218,9 +218,9 @@ namespace Sasquatch
                         baseExtrude = baseBrep;
                     }
                 }
-                else if(toExtrude.ObjectType == Rhino.DocObjects.ObjectType.Brep || toExtrude.ObjectType == Rhino.DocObjects.ObjectType.Surface)
+                else if(toExtrude.HasBrepForm)
                 {
-                    baseBrep = toExtrude as Brep;
+                    baseBrep = Brep.TryConvertBrep(toExtrude);
                     baseBrep.Transform(xForm);
                     baseBrep = ExtrudeBrep(baseBrep, extrudeVec);
                     if (baseBrep != null)
@@ -229,73 +229,83 @@ namespace Sasquatch
                     }
                 }
 
-                //results.Debug = baseExtrude;
+                results.Debug = baseExtrude;
 
                 var resultList = new List<Brep>();
                 var oppositeResults = new List<Brep>();
 
                 if (baseExtrude != null)
                 {
-                    //flip plane if it is facing wrong direction
-                    if (Vector3d.VectorAngle(direction, plane.Normal) > Math.PI * 0.5)
+                    double planeAngle = Vector3d.VectorAngle(direction, plane.Normal);
+                    if (!(addDist == 0 && (planeAngle == 0 || planeAngle == Math.PI)))
                     {
-                        plane.Flip();
-                    }
-                    //make capped result if input is solid
-                    if (baseExtrude.IsSolid)
-                    {
-                        Brep[] trimmedResults = baseExtrude.Trim(plane, tolerance);
-                        foreach (Brep trimmedResult in trimmedResults)
+                        //flip plane if it is facing wrong direction
+                        if (planeAngle > Math.PI * 0.5)
                         {
-                            var cappedResult = trimmedResult.CapPlanarHoles(tolerance);
-                            if (cappedResult != null) resultList.Add(cappedResult);
-                            else resultList.Add(trimmedResult);
+                            plane.Flip();
+                        }
+                        //make capped result if input is solid
+                        if (baseExtrude.IsSolid)
+                        {
+                            Brep[] trimmedResults = baseExtrude.Trim(plane, tolerance);
+                            foreach (Brep trimmedResult in trimmedResults)
+                            {
+                                var cappedResult = trimmedResult.CapPlanarHoles(tolerance);
+                                if (cappedResult != null) resultList.Add(cappedResult);
+                                else resultList.Add(trimmedResult);
+                            }
+                        }
+                        //otherwise make open result
+                        else
+                        {
+                            Brep[] trimmedResults = baseExtrude.Trim(plane, tolerance);
+                            resultList.AddRange(trimmedResults);
                         }
                     }
-                    //otherwise make open result
-                    else
-                    {
-                        Brep[] trimmedResults = baseExtrude.Trim(plane, tolerance);
-                        resultList.AddRange(trimmedResults);
-                    }
+                    else resultList.Add(baseExtrude);
                 }
 
                 //if there is an opposite plane, execute second trim
-                if (opposite != null)
+                if (opposite != Plane.Unset)
                 {
-                    //flip plane if it is facing wrong direction
-                    if (Vector3d.VectorAngle(direction, opposite.Normal) < Math.PI * 0.5)
+                    double planeAngle = Vector3d.VectorAngle(direction, opposite.Normal);
+                    if (!(addDist == 0 && (planeAngle == 0 || planeAngle == Math.PI)))
                     {
-                        opposite.Flip();
-                    }
-
-                    foreach(Brep firstTrim in resultList)
-                    {
-                        if (firstTrim != null)
+                        //flip plane if it is facing wrong direction
+                        if (planeAngle < Math.PI * 0.5)
                         {
-                            //make capped result if input is solid
-                            if (firstTrim.IsSolid)
+                            opposite.Flip();
+                        }
+
+                        foreach (Brep firstTrim in resultList)
+                        {
+                            if (firstTrim != null)
                             {
-                                Brep[] trimmedResults = firstTrim.Trim(opposite, tolerance);
-                                foreach (Brep trimmedResult in trimmedResults)
+                                //make capped result if input is solid
+                                if (firstTrim.IsSolid)
                                 {
-                                    var cappedResult = trimmedResult.CapPlanarHoles(tolerance);
-                                    if (cappedResult != null) oppositeResults.Add(cappedResult);
-                                    else oppositeResults.Add(trimmedResult);
+                                    Brep[] trimmedResults = firstTrim.Trim(opposite, tolerance);
+                                    foreach (Brep trimmedResult in trimmedResults)
+                                    {
+                                        var cappedResult = trimmedResult.CapPlanarHoles(tolerance);
+                                        if (cappedResult != null) oppositeResults.Add(cappedResult);
+                                        else oppositeResults.Add(trimmedResult);
+                                    }
                                 }
-                            }
-                            //otherwise make open result
-                            else
-                            {
-                                Brep[] trimmedResults = firstTrim.Trim(opposite, tolerance);
-                                oppositeResults.AddRange(trimmedResults);
+                                //otherwise make open result
+                                else
+                                {
+                                    Brep[] trimmedResults = firstTrim.Trim(opposite, tolerance);
+                                    oppositeResults.AddRange(trimmedResults);
+                                }
                             }
                         }
                     }
+                    else oppositeResults.AddRange(resultList);
 
                 }
 
-                if (opposite == null) results.Extrusion = resultList;
+                if (opposite == Plane.Unset) results.Extrusion = resultList;
                 else results.Extrusion = oppositeResults;
             }
             return results;
@@ -428,7 +438,7 @@ namespace Sasquatch
         {
             if (InPreSolve)
             {
-                GeometryBase toExtrude = null;
+                IGH_GeometricGoo toExtrude = null;
                 DA.GetData(0, ref toExtrude);
 
                 Vector3d direction = Vector3d.Unset;
@@ -443,14 +453,23 @@ namespace Sasquatch
                 double tolerance = new double();
                 DA.GetData(4, ref tolerance);
 
-                Task<SolveResults> task = Task.Run(() => ComputeExtrusion(toExtrude, direction, plane, oppositePlane, tolerance), CancelToken);
+                Curve exCurve = null;
+                Brep exBrep = null;
+                GeometryBase exGeo = null;
+
+                if (GH_Convert.ToCurve_Primary(toExtrude, ref exCurve)) exGeo = exCurve.Duplicate() as GeometryBase;
+                else if (GH_Convert.ToBrep_Primary(toExtrude, ref exBrep)) exGeo = exBrep.Duplicate() as GeometryBase;
+                else if (GH_Convert.ToCurve_Secondary(toExtrude, ref exCurve)) exGeo = exCurve.Duplicate() as GeometryBase;
+                else if (GH_Convert.ToBrep_Secondary(toExtrude, ref exBrep)) exGeo = exBrep.Duplicate() as GeometryBase;
+
+                Task<SolveResults> task = Task.Run(() => ComputeExtrusion(exGeo, direction, plane, oppositePlane, tolerance), CancelToken);
                 TaskList.Add(task);
                 return;
             }
 
             if (!GetSolveResults(DA, out SolveResults result))
             {
-                GeometryBase toExtrude = null;
+                IGH_GeometricGoo toExtrude = null;
                 DA.GetData(0, ref toExtrude);
 
                 Vector3d direction = Vector3d.Unset;
@@ -465,13 +484,22 @@ namespace Sasquatch
                 double tolerance = new double();
                 DA.GetData(4, ref tolerance);
 
-                result = ComputeExtrusion(toExtrude, direction, plane, oppositePlane, tolerance);
+                Curve exCurve = null;
+                Brep exBrep = null;
+                GeometryBase exGeo = null;
+
+                if (GH_Convert.ToCurve_Primary(toExtrude, ref exCurve)) exGeo = exCurve.Duplicate() as GeometryBase;
+                else if (GH_Convert.ToBrep_Primary(toExtrude, ref exBrep)) exGeo = exBrep.Duplicate() as GeometryBase;
+                else if (GH_Convert.ToCurve_Secondary(toExtrude, ref exCurve)) exGeo = exCurve.Duplicate() as GeometryBase;
+                else if (GH_Convert.ToBrep_Secondary(toExtrude, ref exBrep)) exGeo = exBrep.Duplicate() as GeometryBase;
+
+                result = ComputeExtrusion(exGeo, direction, plane, oppositePlane, tolerance);
             }
 
             if(result != null)
             {
                 DA.SetDataList(0, result.Extrusion);
-                //DA.SetData(1, result.Debug);
+                DA.SetData(1, result.Debug);
             }
 
         }
