@@ -279,7 +279,7 @@ namespace Sasquatch
                 {
                     brepResults.Add(brepResult.Brep);
                 }
-                DA.SetDataList("Result", brepResults);
+                DA.SetDataList(0, brepResults);
             }
         }
 

@@ -93,6 +93,16 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap ExtrudeToPlane {
+            get {
+                object obj = ResourceManager.GetObject("ExtrudeToPlane", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap FastMeshIntersection {
             get {
                 object obj = ResourceManager.GetObject("FastMeshIntersection", resourceCulture);
