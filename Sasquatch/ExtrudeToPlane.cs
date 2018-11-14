@@ -49,17 +49,26 @@ namespace Sasquatch
             //public object Debug { get; set; }
         }
 
-        private static SolveResults ComputeExtrusion(GeometryBase toExtrude, Vector3d direction, Plane plane, Plane opposite, Double tolerance)
+        private static SolveResults ComputeExtrusion(IGH_GeometricGoo toExtrude, Vector3d direction, Plane plane, Plane opposite, Double tolerance)
         {
             SolveResults results = new SolveResults();
+
+            Curve exCurve = null;
+            Brep exBrep = null;
+            GeometryBase exGeo = null;
+
+            if (GH_Convert.ToCurve_Primary(toExtrude, ref exCurve)) exGeo = exCurve.Duplicate() as GeometryBase;
+            else if (GH_Convert.ToBrep_Primary(toExtrude, ref exBrep)) exGeo = exBrep.Duplicate() as GeometryBase;
+            else if (GH_Convert.ToCurve_Secondary(toExtrude, ref exCurve)) exGeo = exCurve.Duplicate() as GeometryBase;
+            else if (GH_Convert.ToBrep_Secondary(toExtrude, ref exBrep)) exGeo = exBrep.Duplicate() as GeometryBase;
 
             direction.Unitize();
             var extrudeVec = new Vector3d(direction);
             var basePlane = new Plane(Point3d.Origin, direction);
 
-            if (toExtrude != null)
+            if (exGeo != null)
             {
-                var bounding = new Box(basePlane, toExtrude);
+                var bounding = new Box(basePlane, exGeo);
                 //var xform = Transform.ChangeBasis(Plane.WorldXY, basePlane);
                 //var bounding = toExtrude.GetBoundingBox(xform);
                 var testPoints = new List<Point3d>
@@ -206,9 +215,9 @@ namespace Sasquatch
                 }
                 **/
 
-                if (toExtrude.ObjectType == Rhino.DocObjects.ObjectType.Curve)
+                if (exGeo.ObjectType == Rhino.DocObjects.ObjectType.Curve)
                 {
-                    baseCurve = toExtrude as Curve;
+                    baseCurve = exGeo as Curve;
                     baseCurve.Transform(xForm);
                     Surface val = Surface.CreateExtrusion(baseCurve, extrudeVec);
                     if (val != null)
@@ -218,9 +227,9 @@ namespace Sasquatch
                         baseExtrude = baseBrep;
                     }
                 }
-                else if(toExtrude.HasBrepForm)
+                else if(exGeo.HasBrepForm)
                 {
-                    baseBrep = Brep.TryConvertBrep(toExtrude);
+                    baseBrep = Brep.TryConvertBrep(exGeo);
                     baseBrep.Transform(xForm);
                     baseBrep = ExtrudeBrep(baseBrep, extrudeVec);
                     if (baseBrep != null)
@@ -453,16 +462,7 @@ namespace Sasquatch
                 double tolerance = new double();
                 DA.GetData(4, ref tolerance);
 
-                Curve exCurve = null;
-                Brep exBrep = null;
-                GeometryBase exGeo = null;
-
-                if (GH_Convert.ToCurve_Primary(toExtrude, ref exCurve)) exGeo = exCurve.Duplicate() as GeometryBase;
-                else if (GH_Convert.ToBrep_Primary(toExtrude, ref exBrep)) exGeo = exBrep.Duplicate() as GeometryBase;
-                else if (GH_Convert.ToCurve_Secondary(toExtrude, ref exCurve)) exGeo = exCurve.Duplicate() as GeometryBase;
-                else if (GH_Convert.ToBrep_Secondary(toExtrude, ref exBrep)) exGeo = exBrep.Duplicate() as GeometryBase;
-
-                Task<SolveResults> task = Task.Run(() => ComputeExtrusion(exGeo, direction, plane, oppositePlane, tolerance), CancelToken);
+                Task<SolveResults> task = Task.Run(() => ComputeExtrusion(toExtrude, direction, plane, oppositePlane, tolerance), CancelToken);
                 TaskList.Add(task);
                 return;
             }
@@ -484,16 +484,7 @@ namespace Sasquatch
                 double tolerance = new double();
                 DA.GetData(4, ref tolerance);
 
-                Curve exCurve = null;
-                Brep exBrep = null;
-                GeometryBase exGeo = null;
-
-                if (GH_Convert.ToCurve_Primary(toExtrude, ref exCurve)) exGeo = exCurve.Duplicate() as GeometryBase;
-                else if (GH_Convert.ToBrep_Primary(toExtrude, ref exBrep)) exGeo = exBrep.Duplicate() as GeometryBase;
-                else if (GH_Convert.ToCurve_Secondary(toExtrude, ref exCurve)) exGeo = exCurve.Duplicate() as GeometryBase;
-                else if (GH_Convert.ToBrep_Secondary(toExtrude, ref exBrep)) exGeo = exBrep.Duplicate() as GeometryBase;
-
-                result = ComputeExtrusion(exGeo, direction, plane, oppositePlane, tolerance);
+                result = ComputeExtrusion(toExtrude, direction, plane, oppositePlane, tolerance);
             }
 
             if(result != null)
