@@ -6,6 +6,7 @@ using Grasshopper.Kernel;
 using Grasshopper.Kernel.Types;
 using Rhino.Geometry;
 using System.Windows.Forms;
+using GH_IO.Serialization;
 
 namespace Sasquatch
 {
@@ -13,7 +14,7 @@ namespace Sasquatch
     {
         Dictionary<Brep, BoundingBox> bb_cache;
         private readonly bool computeNormal;
-        bool strictBounding;
+        public bool strictBounding;
 
         /// <summary>
         /// Initializes a new instance of the ClosestBrep class.
@@ -28,14 +29,28 @@ namespace Sasquatch
             strictBounding = true;
         }
 
+        public override bool Write(GH_IWriter writer)
+        {
+            writer.SetBoolean("strictClosestBrep", strictBounding);
+            return base.Write(writer);
+        }
+
+        public override bool Read(GH_IReader reader)
+        {
+            reader.TryGetBoolean("strictClosestBrep", ref strictBounding);
+            return base.Read(reader);
+        }
+
         public override void AppendAdditionalMenuItems(ToolStripDropDown menu)
         {
             base.AppendAdditionalMenuItems(menu);
-            Menu_AppendItem(menu, "Accurate Bounding Boxes", Menu_BoundingClicked, true, strictBounding);
+            ToolStripMenuItem boundingMenuItem = Menu_AppendItem(menu, "Accurate Bounding Boxes", Menu_BoundingClicked, true, strictBounding);
+            boundingMenuItem.ToolTipText = "When checked computes accurate bounding boxes to narrow down closest brep results. Unchecking computes loose bounding boxes, which may be faster in some siuations.";
         }
 
         private void Menu_BoundingClicked(Object sender, EventArgs e)
         {
+            this.RecordUndoEvent("Accurate Bounding");
             strictBounding = !strictBounding;
             this.ExpireSolution(true);
         }

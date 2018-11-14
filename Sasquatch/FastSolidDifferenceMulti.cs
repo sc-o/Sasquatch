@@ -7,15 +7,16 @@ using Grasshopper.Kernel.Types;
 using Rhino.Geometry;
 using Rhino.Geometry.Intersect;
 using System.Windows.Forms;
+using GH_IO.Serialization;
 
 namespace Sasquatch
 {
     public class FastSolidDifferenceMulti : GH_TaskCapableComponent<FastSolidDifferenceMulti.SolveResults>
     {
         Dictionary<Brep, BoundingBox> bb_cache;
-        bool strictBounding;
-        bool trueIntersection;
-        bool retainBB;
+        public bool strictBounding;
+        public bool trueIntersection;
+        public bool retainBB;
 
         /// <summary>
         /// Initializes a new instance of the MyComponent1 class.
@@ -31,28 +32,50 @@ namespace Sasquatch
             retainBB = true;
         }
 
+        public override bool Write(GH_IWriter writer)
+        {
+            writer.SetBoolean("strictFastSolidDiff", strictBounding);
+            writer.SetBoolean("trueIntFastSolidDiff", trueIntersection);
+            writer.SetBoolean("retainFastSolidDiff", retainBB);
+            return base.Write(writer);
+        }
+
+        public override bool Read(GH_IReader reader)
+        {
+            reader.TryGetBoolean("strictFastSolidDiff", ref strictBounding);
+            reader.TryGetBoolean("trueIntFastSolidDiff", ref trueIntersection);
+            reader.TryGetBoolean("retainFastSolidDiff", ref retainBB);
+            return base.Read(reader);
+        }
+
         public override void AppendAdditionalMenuItems(ToolStripDropDown menu)
         {
             base.AppendAdditionalMenuItems(menu);
-            Menu_AppendItem(menu, "Accurate Bounding Boxes", Menu_BoundingClicked, true, strictBounding);
-            Menu_AppendItem(menu, "Strict Intersection Check", Menu_IntersectionClicked, true, trueIntersection);
-            Menu_AppendItem(menu, "Recompute Bounds of Cut Objects", Menu_RetainBBClicked, true, !retainBB);
+            ToolStripMenuItem boundingMenuItem = Menu_AppendItem(menu, "Accurate Bounding Boxes", Menu_BoundingClicked, true, strictBounding);
+            ToolStripMenuItem strictIntMenuItem = Menu_AppendItem(menu, "Strict Intersection Check", Menu_IntersectionClicked, true, trueIntersection);
+            ToolStripMenuItem retainMenuItem = Menu_AppendItem(menu, "Recompute Bounds of Cut Objects", Menu_RetainBBClicked, true, !retainBB);
+            boundingMenuItem.ToolTipText = "When checked computes accurate bounding boxes to check if boolean difference computing should occur. Unchecking computes loose bounding boxes, which may be faster in some siuations.";
+            strictIntMenuItem.ToolTipText = "When checked computes if objects truly intersect before computing boolean difference. May speed up calculations in certain cases.";
+            retainMenuItem.ToolTipText = "When checked the bounding box is recomputed every time an object is cut by another object. May speed up calculations in certain cases.";
         }
 
         private void Menu_BoundingClicked(Object sender, EventArgs e)
         {
+            this.RecordUndoEvent("Accurate Bounding");
             strictBounding = !strictBounding;
             this.ExpireSolution(true);
         }
 
         private void Menu_IntersectionClicked(Object sender, EventArgs e)
         {
+            this.RecordUndoEvent("True Intersection");
             trueIntersection = !trueIntersection;
             this.ExpireSolution(true);
         }
 
         private void Menu_RetainBBClicked(Object sender, EventArgs e)
         {
+            this.RecordUndoEvent("Retain Bounding");
             retainBB = !retainBB;
             this.ExpireSolution(true);
         }

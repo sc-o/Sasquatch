@@ -6,14 +6,15 @@ using Grasshopper.Kernel;
 using Grasshopper.Kernel.Types;
 using Rhino.Geometry;
 using System.Windows.Forms;
+using GH_IO.Serialization;
 
 namespace Sasquatch
 {
     public class FastMeshRayIntersect : GH_TaskCapableComponent<FastMeshRayIntersect.SolveResults>
     {
         Dictionary<Mesh, BoundingBox> bbCache;
-        bool accurate;
-        bool computeBB;
+        public bool accurate;
+        public bool computeBB;
         /// <summary>
         /// Initializes a new instance of the MyComponent1 class.
         /// </summary>
@@ -25,6 +26,20 @@ namespace Sasquatch
             bbCache = new Dictionary<Mesh, BoundingBox>();
             accurate = true;
             computeBB = true;
+        }
+
+        public override bool Write(GH_IWriter writer)
+        {
+            writer.SetBoolean("accurateMeshRay", accurate);
+            writer.SetBoolean("computeBBMeshRay", computeBB);
+            return base.Write(writer);
+        }
+
+        public override bool Read(GH_IReader reader)
+        {
+            reader.TryGetBoolean("accurateMeshRay", ref accurate);
+            reader.TryGetBoolean("computeBBMeshRay", ref computeBB);
+            return base.Read(reader);
         }
 
         /// <summary>
@@ -50,17 +65,21 @@ namespace Sasquatch
         public override void AppendAdditionalMenuItems(ToolStripDropDown menu)
         {
             base.AppendAdditionalMenuItems(menu);
-            Menu_AppendItem(menu, "Accurate Bounding Boxes", Menu_BoundingClicked, true, accurate);
-            Menu_AppendItem(menu, "Don't Compute Bounding Boxes", Menu_ComputeClicked, true, !computeBB);
+            ToolStripMenuItem boundingMenuItem = Menu_AppendItem(menu, "Accurate Bounding Boxes", Menu_BoundingClicked, true, accurate);
+            ToolStripMenuItem computeBBMenuItem = Menu_AppendItem(menu, "Don't Compute Bounding Boxes", Menu_ComputeClicked, true, !computeBB);
+            boundingMenuItem.ToolTipText = "When checked computes accurate bounding boxes to check if boolean difference computing should occur. Unchecking computes loose bounding boxes, which may be faster in some siuations.";
+            computeBBMenuItem.ToolTipText = "When checked bounding boxes won't be computed. May be faster in some situations, like when the input mesh is a single large mesh rather than smaller disjointed meshes.";
         }
 
         private void Menu_BoundingClicked(Object sender, EventArgs e)
         {
+            this.RecordUndoEvent("Accurate Bounding");
             accurate = !accurate;
             this.ExpireSolution(true);
         }
         private void Menu_ComputeClicked(Object sender, EventArgs e)
         {
+            this.RecordUndoEvent("Compute Bounding");
             computeBB = !computeBB;
             this.ExpireSolution(true);
         }
