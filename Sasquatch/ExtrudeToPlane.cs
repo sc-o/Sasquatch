@@ -40,13 +40,13 @@ namespace Sasquatch
         protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
         {
             pManager.AddBrepParameter("Extrusion", "E", "Extrusion result", GH_ParamAccess.list);
-            pManager.AddGenericParameter("Debug", "D", "Debug", GH_ParamAccess.item);
+            //pManager.AddGenericParameter("Debug", "D", "Debug", GH_ParamAccess.item);
         }
 
         public class SolveResults
         {
             public List<Brep> Extrusion { get; set; }
-            public object Debug { get; set; }
+            //public object Debug { get; set; }
         }
 
         private static SolveResults ComputeExtrusion(GeometryBase toExtrude, Vector3d direction, Plane plane, Plane opposite, Double tolerance)
@@ -229,7 +229,7 @@ namespace Sasquatch
                     }
                 }
 
-                results.Debug = baseExtrude;
+                //results.Debug = baseExtrude;
 
                 var resultList = new List<Brep>();
                 var oppositeResults = new List<Brep>();
@@ -499,7 +499,7 @@ namespace Sasquatch
             if(result != null)
             {
                 DA.SetDataList(0, result.Extrusion);
-                DA.SetData(1, result.Debug);
+                //DA.SetData(1, result.Debug);
             }
 
         }
