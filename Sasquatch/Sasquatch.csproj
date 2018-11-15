@@ -63,6 +63,7 @@
     <Compile Include="ConvexHullFromPlanesMulti.cs" />
     <Compile Include="FastMeshRayIntersect.cs" />
     <Compile Include="BrepIsSolid.cs" />
+    <Compile Include="FlipCurveClockwise.cs" />
     <Compile Include="Properties\Resource.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -126,6 +127,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\ExtrudeToPlane.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\FlipCurveClockwise.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
