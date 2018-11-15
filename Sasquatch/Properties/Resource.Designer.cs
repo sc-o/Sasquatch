@@ -153,6 +153,16 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap SelectObjects {
+            get {
+                object obj = ResourceManager.GetObject("SelectObjects", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap SortPolar {
             get {
                 object obj = ResourceManager.GetObject("SortPolar", resourceCulture);
