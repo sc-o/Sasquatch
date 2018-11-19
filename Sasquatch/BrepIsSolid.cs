@@ -12,7 +12,7 @@ namespace Sasquatch
         /// Initializes a new instance of the MyComponent1 class.
         /// </summary>
         public BrepIsSolid()
-          : base("Brep Is Solid", "IsSolid",
+          : base("Brep is Solid", "IsSolid",
               "Checks if brep is a closed solid",
               "Sasquatch", "Analysis")
         {
@@ -40,7 +40,7 @@ namespace Sasquatch
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void SolveInstance(IGH_DataAccess DA)
         {
-            Brep b = new Brep();
+            Brep b = null;
             DA.GetData(0, ref b);
 
             DA.SetData(0, b.IsSolid);

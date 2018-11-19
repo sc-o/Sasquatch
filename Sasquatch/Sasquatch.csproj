@@ -58,13 +58,20 @@
   <ItemGroup>
     <Compile Include="ClosestBrep.cs" />
     <Compile Include="ConvexHullFromPlanes2D.cs" />
+    <Compile Include="CurveIsPlanarTolerance.cs" />
     <Compile Include="ExtrudeToPlane.cs" />
     <Compile Include="FastSolidDifferenceMulti.cs" />
     <Compile Include="ConvexHullFromPlanesMulti.cs" />
     <Compile Include="FastMeshRayIntersect.cs" />
     <Compile Include="BrepIsSolid.cs" />
+    <Compile Include="FastSolidIntersectMulti.cs" />
+    <Compile Include="FastSolidUnionMulti.cs" />
+    <Compile Include="FindReplaceText.cs" />
     <Compile Include="FlipCurveClockwise.cs" />
     <Compile Include="GroupDocObjects.cs" />
+    <Compile Include="BrepIsSurface.cs" />
+    <Compile Include="Null.cs" />
+    <Compile Include="OffsetBrep.cs" />
     <Compile Include="Properties\Resource.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -79,9 +86,12 @@
     <Compile Include="RenameBlock.cs" />
     <Compile Include="SelectInDocument.cs" />
     <Compile Include="SortPtPolar.cs" />
+    <Compile Include="SurfaceBorder.cs" />
+    <Compile Include="SurfaceIsPlanarTolerance.cs" />
     <Compile Include="TakeScreenshot.cs" />
     <Compile Include="SasquatchInfo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TextRegexSplit.cs" />
     <Compile Include="TrimWithPlane.cs" />
     <Compile Include="TrimWithManyPlanes.cs" />
   </ItemGroup>
