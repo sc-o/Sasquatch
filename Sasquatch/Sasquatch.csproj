@@ -56,6 +56,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DocumentAngleTolerance.cs" />
+    <Compile Include="DocumentTolerance.cs" />
+    <Compile Include="DocumentUnits.cs" />
+    <Compile Include="SasquatchLicense.cs" />
     <Compile Include="ClosestBrep.cs" />
     <Compile Include="ConvexHullFromPlanes2D.cs" />
     <Compile Include="CurveIsPlanarTolerance.cs" />

@@ -6,9 +6,9 @@ using System.Runtime.InteropServices;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 [assembly: AssemblyTitle("Sasquatch")]
-[assembly: AssemblyDescription("")]
-[assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
+[assembly: AssemblyDescription("Assorted Tools for Grasshopper created by SHoP Architects")]
+[assembly: AssemblyConfiguration("Limited Release")]
+[assembly: AssemblyCompany("SHoP Architects")]
 [assembly: AssemblyProduct("Sasquatch")]
 [assembly: AssemblyCopyright("Copyright ©  2018")]
 [assembly: AssemblyTrademark("")]
