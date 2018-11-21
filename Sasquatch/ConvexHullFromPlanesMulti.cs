@@ -164,7 +164,7 @@ namespace Sasquatch
                 {
                     if (pointsByPlane[i].Count > 2)
                     {
-                        Brep[] tempFaces = Brep.CreatePlanarBreps(OrderPointsToPolyline(pointsByPlane[i], myPlanes[i]).ToPolylineCurve(), DocumentTolerance());
+                        Brep[] tempFaces = Brep.CreatePlanarBreps(OrderPointsToPolyline(pointsByPlane[i], myPlanes[i], tolerance*0.1).ToPolylineCurve(), tolerance);
                         if (tempFaces != null)
                         {
                             faces.AddRange(tempFaces);
@@ -293,7 +293,7 @@ namespace Sasquatch
                 return hullBorder;
             }
 
-            private static Polyline OrderPointsToPolyline(List<Point3d> points, Plane refPlane)
+            private static Polyline OrderPointsToPolyline(List<Point3d> points, Plane refPlane, double tolerance)
             {
                 Point3d[] orderedPoints = points.ToArray();
                 Plane projectionPlane = new Plane(refPlane);
@@ -325,6 +325,8 @@ namespace Sasquatch
                 {
                     orderedPoints[0]
                 };
+
+                hullBorder.DeleteShortSegments(tolerance);
 
                 return hullBorder;
             }
