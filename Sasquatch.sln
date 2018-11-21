@@ -8,11 +8,14 @@ EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
+		LimitedLicense|Any CPU = LimitedLicense|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{5227EFB7-EFF9-4BAD-8296-5E1E8B7F5F33}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{5227EFB7-EFF9-4BAD-8296-5E1E8B7F5F33}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5227EFB7-EFF9-4BAD-8296-5E1E8B7F5F33}.LimitedLicense|Any CPU.ActiveCfg = LimitedLicense|Any CPU
+		{5227EFB7-EFF9-4BAD-8296-5E1E8B7F5F33}.LimitedLicense|Any CPU.Build.0 = LimitedLicense|Any CPU
 		{5227EFB7-EFF9-4BAD-8296-5E1E8B7F5F33}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5227EFB7-EFF9-4BAD-8296-5E1E8B7F5F33}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
