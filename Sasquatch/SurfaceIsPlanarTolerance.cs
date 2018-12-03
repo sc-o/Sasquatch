@@ -32,7 +32,8 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
         {
-            pManager.AddBooleanParameter("Is Planar", "P", "True if surface is planar within tolerance.", GH_ParamAccess.item);
+            pManager.AddBooleanParameter("Is Planar", "I", "True if surface is planar within tolerance.", GH_ParamAccess.item);
+            pManager.AddPlaneParameter("Plane", "P", "Surface plane if planar.", GH_ParamAccess.item);
         }
 
         /// <summary>
@@ -47,7 +48,13 @@ namespace Sasquatch
             double tol = 0.001;
             DA.GetData(1, ref tol);
 
-            DA.SetData(0, srf.IsPlanar(tol));
+            Plane plane = Plane.Unset;
+            bool planar = srf.TryGetPlane(out plane, tol);
+
+            DA.SetData(0, planar);
+
+            if (planar) DA.SetData(1, plane);
+            else DA.SetData(1, null);
         }
 
         /// <summary>

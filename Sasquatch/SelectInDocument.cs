@@ -73,7 +73,7 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             IGH_GeometricGoo geo = null;
-            DA.GetData(0, ref geo);
+            bool data = DA.GetData(0, ref geo);
 
             bool run = false;
             DA.GetData(1, ref run);
@@ -83,7 +83,7 @@ namespace Sasquatch
                 RhinoDocument.Objects.UnselectAll();
             }
 
-            if(run && DA.GetData(0, ref geo))
+            if(run && data)
             {
                 RhinoDocument.Objects.Select(geo.ReferenceID);
             }
@@ -91,7 +91,7 @@ namespace Sasquatch
             bool ran = false;
             if (run) ran = true;
 
-            DA.SetData(1, ran);
+            DA.SetData(0, ran);
         }
 
         /// <summary>

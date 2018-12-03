@@ -23,11 +23,11 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
         {
-            pManager.AddBooleanParameter("Run", "R", "Set to true to take screenshot.", GH_ParamAccess.item, false);
             pManager.AddTextParameter("Path", "P", "Filepath of .jpg, .png, or .bmp bitmap to save image to.", GH_ParamAccess.item);
             pManager.AddTextParameter("Viewport", "V", "Viewport to take screenshot of.", GH_ParamAccess.item);
             pManager.AddIntegerParameter("Width", "W", "Width of output bitmap.", GH_ParamAccess.item, 1920);
             pManager.AddIntegerParameter("Height", "H", "Height of output bitmap.", GH_ParamAccess.item, 1080);
+            pManager.AddBooleanParameter("Run", "R", "Set to true to take screenshot.", GH_ParamAccess.item, false);
         }
 
         /// <summary>
@@ -46,20 +46,20 @@ namespace Sasquatch
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void SolveInstance(IGH_DataAccess DA)
         {
-            bool run = new bool();
-            DA.GetData(0, ref run);
-
-            string path = null;
-            DA.GetData(1, ref path);
+            string path = "";
+            DA.GetData(0, ref path);
 
             string viewport = null;
-            DA.GetData(2, ref viewport);
+            DA.GetData(1, ref viewport);
 
-            int width = new int();
-            DA.GetData(3, ref width);
+            int width = 1920;
+            DA.GetData(2, ref width);
 
-            int height = new int();
-            DA.GetData(4, ref height);
+            int height = 1080;
+            DA.GetData(3, ref height);
+
+            bool run = false;
+            DA.GetData(4, ref run);
 
             bool success = false;
             Rhino.Display.RhinoView ssView = RhinoDocument.Views.Find(viewport, false);

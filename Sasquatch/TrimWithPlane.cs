@@ -66,6 +66,15 @@ namespace Sasquatch
             foreach (var b in brepList)
             {
                 var tempResults = b.Trim(plane, tolerance);
+
+                //if plane does not intersect brep, no results will be output. check to see what side of the plane the original brep is on to see if it should be retained.
+                if(tempResults.Length == 0)
+                {
+                    var testPt = b.Edges[0].PointAtStart;
+                    if(plane.DistanceTo(testPt) <= tolerance) tempResults = new Brep[] { b };
+                }
+
+                //add to results if cap is off, perform capping if cap is on.
                 if (!trueCap) resultList.AddRange(tempResults);
                 else
                 {

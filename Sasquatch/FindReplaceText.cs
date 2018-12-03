@@ -13,7 +13,7 @@ namespace Sasquatch
         /// </summary>
         public FindReplaceText()
           : base("Replace Text List", "FindReplace",
-              "A list compatible componet for finsing and replacing text",
+              "A list compatible componet for finding and replacing text",
               "Sasquatch", "Utilities")
         {
         }
@@ -45,10 +45,10 @@ namespace Sasquatch
             string text = "";
             DA.GetData(0, ref text);
 
-            List<string> find = null;
+            List<string> find = new List<string>();
             DA.GetDataList(1, find);
 
-            List<string> replace = null;
+            List<string> replace = new List<string>();
             DA.GetDataList(2, replace);
 
             int count = Math.Min(find.Count, replace.Count);
@@ -56,7 +56,8 @@ namespace Sasquatch
             for (int i = 0; i < count; i++)
             {
                 newText = text.Replace(find[i], replace[i]);
-                if (newText != text) break;
+                //if (newText != text) break;
+                text = newText;
             }
 
             DA.SetData(0, newText);
