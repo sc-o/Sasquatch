@@ -63,6 +63,16 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap BrepIsSurface {
+            get {
+                object obj = ResourceManager.GetObject("BrepIsSurface", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap ClosestBrep {
             get {
                 object obj = ResourceManager.GetObject("ClosestBrep", resourceCulture);
@@ -86,6 +96,16 @@ namespace Sasquatch.Properties {
         internal static System.Drawing.Bitmap ConvexHullPlanes2d {
             get {
                 object obj = ResourceManager.GetObject("ConvexHullPlanes2d", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CurveIsPlanarTolerance {
+            get {
+                object obj = ResourceManager.GetObject("CurveIsPlanarTolerance", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -123,6 +143,26 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap FastSolidIntersect {
+            get {
+                object obj = ResourceManager.GetObject("FastSolidIntersect", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap FastSolidUnion {
+            get {
+                object obj = ResourceManager.GetObject("FastSolidUnion", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap FlipCurveClockwise {
             get {
                 object obj = ResourceManager.GetObject("FlipCurveClockwise", resourceCulture);
@@ -136,6 +176,16 @@ namespace Sasquatch.Properties {
         internal static System.Drawing.Bitmap IsSolid {
             get {
                 object obj = ResourceManager.GetObject("IsSolid", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap OffsetBrep {
+            get {
+                object obj = ResourceManager.GetObject("OffsetBrep", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -166,6 +216,26 @@ namespace Sasquatch.Properties {
         internal static System.Drawing.Bitmap SortPolar {
             get {
                 object obj = ResourceManager.GetObject("SortPolar", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap SurfaceBorder {
+            get {
+                object obj = ResourceManager.GetObject("SurfaceBorder", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap SurfaceIsPlanarTolerance {
+            get {
+                object obj = ResourceManager.GetObject("SurfaceIsPlanarTolerance", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

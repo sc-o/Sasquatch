@@ -118,6 +118,9 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="BrepIsSurface" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\BrepIsSurface.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="ClosestBrep" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ClosestBrep.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -126,6 +129,9 @@
   </data>
   <data name="ConvexHullPlanes2d" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ConvexHullPlanes2d.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="CurveIsPlanarTolerance" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\CurveIsPlanarTolerance.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ExtrudeToPlane" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ExtrudeToPlane.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -136,11 +142,20 @@
   <data name="FastSolidDiff" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FastSolidDiff.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="FastSolidIntersect" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FastSolidIntersect.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="FastSolidUnion" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FastSolidUnion.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="FlipCurveClockwise" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FlipCurveClockwise.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="IsSolid" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\IsSolid.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="OffsetBrep" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\OffsetBrep.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="RecordData" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\RecordData.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -150,6 +165,12 @@
   </data>
   <data name="SortPolar" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\SortPolar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="SurfaceBorder" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\SurfaceBorder.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="SurfaceIsPlanarTolerance" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\SurfaceIsPlanarTolerance.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="TakeScreenshot" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\TakeScreenshot.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>

@@ -160,6 +160,27 @@
   <ItemGroup>
     <None Include="Resources\SelectObjects.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\BrepIsSurface.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\CurveIsPlanarTolerance.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\FastSolidIntersect.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\FastSolidUnion.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\OffsetBrep.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SurfaceBorder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SurfaceIsPlanarTolerance.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
