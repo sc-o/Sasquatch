@@ -13,7 +13,7 @@ namespace Sasquatch.InProgress
         /// </summary>
         public SunAngle()
           : base("Sun Angle", "SunAngle",
-              "Fast sun angle solver.",
+              "Lightweight sun angle solver.",
               "Sasquatch", "In Progress")
         {
         }
