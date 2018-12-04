@@ -186,6 +186,30 @@
   <ItemGroup>
     <None Include="Resources\SurfaceIsPlanarTolerance.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DocumentAbsoluteTolerance.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DocumentAngleTolerance.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DocumentUnits.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\FindReplaceText.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\GroupInDocument.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\NullItem.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\RenameBlock.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\TextRegexSplit.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

@@ -133,6 +133,15 @@
   <data name="CurveIsPlanarTolerance" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\CurveIsPlanarTolerance.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="DocumentAbsoluteTolerance" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\DocumentAbsoluteTolerance.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="DocumentAngleTolerance" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\DocumentAngleTolerance.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="DocumentUnits" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\DocumentUnits.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="ExtrudeToPlane" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ExtrudeToPlane.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -148,17 +157,29 @@
   <data name="FastSolidUnion" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FastSolidUnion.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="FindReplaceText" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FindReplaceText.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="FlipCurveClockwise" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FlipCurveClockwise.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="GroupInDocument" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\GroupInDocument.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="IsSolid" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\IsSolid.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="NullItem" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\NullItem.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="OffsetBrep" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\OffsetBrep.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="RecordData" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\RecordData.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="RenameBlock" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\RenameBlock.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="SelectObjects" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\SelectObjects.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -174,6 +195,9 @@
   </data>
   <data name="TakeScreenshot" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\TakeScreenshot.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="TextRegexSplit" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\TextRegexSplit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="TrimWithPlane" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\TrimWithPlane.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>

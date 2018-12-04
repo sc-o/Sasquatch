@@ -113,6 +113,36 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap DocumentAbsoluteTolerance {
+            get {
+                object obj = ResourceManager.GetObject("DocumentAbsoluteTolerance", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap DocumentAngleTolerance {
+            get {
+                object obj = ResourceManager.GetObject("DocumentAngleTolerance", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap DocumentUnits {
+            get {
+                object obj = ResourceManager.GetObject("DocumentUnits", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap ExtrudeToPlane {
             get {
                 object obj = ResourceManager.GetObject("ExtrudeToPlane", resourceCulture);
@@ -163,6 +193,16 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap FindReplaceText {
+            get {
+                object obj = ResourceManager.GetObject("FindReplaceText", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap FlipCurveClockwise {
             get {
                 object obj = ResourceManager.GetObject("FlipCurveClockwise", resourceCulture);
@@ -173,9 +213,29 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap GroupInDocument {
+            get {
+                object obj = ResourceManager.GetObject("GroupInDocument", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap IsSolid {
             get {
                 object obj = ResourceManager.GetObject("IsSolid", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap NullItem {
+            get {
+                object obj = ResourceManager.GetObject("NullItem", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -196,6 +256,16 @@ namespace Sasquatch.Properties {
         internal static System.Drawing.Bitmap RecordData {
             get {
                 object obj = ResourceManager.GetObject("RecordData", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap RenameBlock {
+            get {
+                object obj = ResourceManager.GetObject("RenameBlock", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -246,6 +316,16 @@ namespace Sasquatch.Properties {
         internal static System.Drawing.Bitmap TakeScreenshot {
             get {
                 object obj = ResourceManager.GetObject("TakeScreenshot", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap TextRegexSplit {
+            get {
+                object obj = ResourceManager.GetObject("TextRegexSplit", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
