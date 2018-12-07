@@ -59,7 +59,7 @@ namespace Sasquatch.InProgress
             var l1 = new Line(c1.PointAtStart, c2.PointAtStart).ToNurbsCurve() as Curve;
             var l2 = new Line(c1.PointAtEnd, c2.PointAtEnd).ToNurbsCurve() as Curve;
 
-            var curveList = new Curve[] {c1, c2, l1, l2};
+            var curveList = new Curve[] {c1, l2, c2, l1};
 
             var joinedCurves = Curve.JoinCurves(curveList);
 
