@@ -74,6 +74,7 @@
     <None Include="InProgress\KMeansRecursive.cs" />
     <None Include="InProgress\SunAngle.cs" />
     <Compile Include="InProgress\BisectCurveCorners.cs" />
+    <Compile Include="InProgress\ConnectCrvEnds.cs" />
     <Compile Include="SasquatchLicense.cs" />
     <Compile Include="Components\ClosestBrep.cs" />
     <Compile Include="Components\ConvexHullFromPlanes2D.cs" />

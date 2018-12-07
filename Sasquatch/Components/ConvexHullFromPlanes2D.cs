@@ -14,7 +14,7 @@ namespace Sasquatch
         public ConvexHullFromPlanes2D()
           : base("2D Convex Hull From Planes", "2DConvexHullPl",
               "2D convex hull bounded by planes",
-              "Sasquatch", "Shape Edit")
+              "Sasquatch", "Curve")
         {
         }
 

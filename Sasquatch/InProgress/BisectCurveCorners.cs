@@ -14,7 +14,7 @@ namespace Sasquatch.InProgress
         public BisectCurveCorners()
           : base("Bisect Curve Corners", "Bisect",
               "Bisects all corners of a curve at its vertices",
-              "Sasquatch", "Analysis")
+              "Sasquatch", "Curve")
         {
         }
 

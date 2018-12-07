@@ -14,7 +14,7 @@ namespace Sasquatch
         public FlipCurveClockwise()
           : base("Flip Curve Clockwise", "Clockwise",
               "Flips curves clockwise or counterclockwise relative to a base plane",
-              "Sasquatch", "Utilities")
+              "Sasquatch", "Curve")
         {
         }
 
