@@ -47,18 +47,16 @@ namespace Sasquatch.InProgress
             int items = 1;
             DA.GetData(1, ref items);
 
-            list.Reverse();
-
             if (list.Count != 0 && list != null)
             {
+                list.Reverse();
                 if (list.Count < items)
                 {
                     items = list.Count;
                 }
                 list.RemoveRange(0, items);
+                list.Reverse();
             }
-
-            list.Reverse();
 
             DA.SetDataList(0, list);
         }
