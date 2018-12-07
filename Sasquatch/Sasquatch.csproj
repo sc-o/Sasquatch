@@ -75,6 +75,9 @@
     <None Include="InProgress\SunAngle.cs" />
     <Compile Include="InProgress\BisectCurveCorners.cs" />
     <Compile Include="InProgress\ConnectCrvEnds.cs" />
+    <Compile Include="InProgress\CoPlanar.cs" />
+    <Compile Include="InProgress\ParallelPlanes.cs" />
+    <Compile Include="InProgress\ParallelVectors.cs" />
     <Compile Include="InProgress\RemoveFirstItem.cs" />
     <Compile Include="InProgress\RemoveLastItem.cs" />
     <Compile Include="SasquatchLicense.cs" />
