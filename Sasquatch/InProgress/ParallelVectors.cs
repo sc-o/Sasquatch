@@ -43,10 +43,10 @@ namespace Sasquatch.InProgress
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             var v1 = Vector3d.Unset;
-            DA.GetData(0, ref v1);
+            if(!DA.GetData(0, ref v1)) return;
 
             var v2 = Vector3d.Unset;
-            DA.GetData(1, ref v2);
+            if(!DA.GetData(1, ref v2)) return;
 
             double aTol = 0.01;
             DA.GetData(2, ref aTol);

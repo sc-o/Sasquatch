@@ -49,10 +49,10 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             string oldName = null;
-            DA.GetData(0, ref oldName);
+            if(!DA.GetData(0, ref oldName)) return;
 
             string newName = null;
-            DA.GetData(1, ref newName);
+            if(!DA.GetData(1, ref newName)) return;
 
             string newDescription = null;
             bool description = DA.GetData(2, ref newDescription);

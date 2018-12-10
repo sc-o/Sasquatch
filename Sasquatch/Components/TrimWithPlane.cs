@@ -101,10 +101,10 @@ namespace Sasquatch
             if (InPreSolve)
             {
                 var brep = new Brep();
-                DA.GetData(0, ref brep);
+                if(!DA.GetData(0, ref brep)) return;
 
                 var plane = new Plane();
-                DA.GetData(1, ref plane);
+                if(!DA.GetData(1, ref plane)) return;
 
                 var direction = true;
                 DA.GetData(2, ref direction);
@@ -123,10 +123,10 @@ namespace Sasquatch
             if (!GetSolveResults(DA, out SolveResults result))
             {
                 var brep = new Brep();
-                DA.GetData(0, ref brep);
+                if (!DA.GetData(0, ref brep)) return;
 
                 var plane = new Plane();
-                DA.GetData(1, ref plane);
+                if (!DA.GetData(1, ref plane)) return;
 
                 var direction = true;
                 DA.GetData(2, ref direction);

@@ -43,7 +43,7 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             GH_Surface srf = null;
-            DA.GetData(0, ref srf);
+            if(!DA.GetData(0, ref srf)) return;
 
             Brep brep = null;
             GH_Convert.ToBrep(srf, ref brep, GH_Conversion.Both);

@@ -45,10 +45,10 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             List<Point3d> points = new List<Point3d>();
-            DA.GetDataList(0, points);
+            if(!DA.GetDataList(0, points)) return;
 
             Plane plane = new Plane();
-            DA.GetData(1, ref plane);
+            if(!DA.GetData(1, ref plane)) return;
 
             List<Object> values = new List<Object>();
             DA.GetDataList(2, values);

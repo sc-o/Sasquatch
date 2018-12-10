@@ -43,7 +43,7 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             Surface srf = null;
-            DA.GetData(0, ref srf);
+            if(!DA.GetData(0, ref srf)) return;
 
             double tol = 0.001;
             DA.GetData(1, ref tol);

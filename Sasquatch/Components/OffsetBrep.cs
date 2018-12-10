@@ -72,7 +72,7 @@ namespace Sasquatch
             if (InPreSolve)
             {
                 Brep brep = null;
-                DA.GetData(0, ref brep);
+                if(!DA.GetData(0, ref brep)) return;
 
                 double offset = 0.0;
                 DA.GetData(1, ref offset);
@@ -94,7 +94,7 @@ namespace Sasquatch
             if (!GetSolveResults(DA, out SolveResults result))
             {
                 Brep brep = null;
-                DA.GetData(0, ref brep);
+                if (!DA.GetData(0, ref brep)) return;
 
                 double offset = 0.0;
                 DA.GetData(1, ref offset);

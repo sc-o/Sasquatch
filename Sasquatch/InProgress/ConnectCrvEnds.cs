@@ -43,10 +43,10 @@ namespace Sasquatch.InProgress
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             Curve c1 = null;
-            DA.GetData(0, ref c1);
+            if(!DA.GetData(0, ref c1)) return;
 
             Curve c2 = null;
-            DA.GetData(1, ref c2);
+            if(!DA.GetData(1, ref c2)) return;
 
             bool flip = false;
             DA.GetData(2, ref flip);

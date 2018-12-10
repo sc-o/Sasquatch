@@ -65,7 +65,7 @@ namespace Sasquatch
             if (InPreSolve)
             {
                 List<Brep> breps = new List<Brep>();
-                DA.GetDataList(0, breps);
+                if(!DA.GetDataList(0, breps)) return;
 
                 double tol = 0.001;
                 DA.GetData(1, ref tol);
@@ -78,7 +78,7 @@ namespace Sasquatch
             if (!GetSolveResults(DA, out SolveResults result))
             {
                 List<Brep> breps = new List<Brep>();
-                DA.GetDataList(0, breps);
+                if (!DA.GetDataList(0, breps)) return;
 
                 double tol = 0.001;
                 DA.GetData(1, ref tol);

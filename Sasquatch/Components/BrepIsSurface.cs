@@ -42,7 +42,7 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             Brep brep = null;
-            DA.GetData(0, ref brep);
+            if(!DA.GetData(0, ref brep)) return;
 
             DA.SetData(0, brep.Faces.Count == 1);
 

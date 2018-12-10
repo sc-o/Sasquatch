@@ -62,10 +62,10 @@ namespace Sasquatch
             if (InPreSolve)
             {
                 List<Brep> setA = new List<Brep>();
-                DA.GetDataList(0, setA);
+                if(!DA.GetDataList(0, setA)) return;
 
                 List<Brep> setB = new List<Brep>();
-                DA.GetDataList(1, setB);
+                if(!DA.GetDataList(1, setB)) return;
 
                 double tol = 0.001;
                 DA.GetData(2, ref tol);
@@ -78,10 +78,10 @@ namespace Sasquatch
             if (!GetSolveResults(DA, out SolveResults result))
             {
                 List<Brep> setA = new List<Brep>();
-                DA.GetDataList(0, setA);
+                if (!DA.GetDataList(0, setA)) return;
 
                 List<Brep> setB = new List<Brep>();
-                DA.GetDataList(1, setB);
+                if (!DA.GetDataList(1, setB)) return;
 
                 double tol = 0.001;
                 DA.GetData(2, ref tol);

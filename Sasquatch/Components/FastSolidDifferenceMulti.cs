@@ -210,11 +210,11 @@ namespace Sasquatch
             {
                 //Fist Pass; collect input data
                 Brep subtractFromTemp = new Brep();
-                DA.GetData(0, ref subtractFromTemp);
+                if(!DA.GetData(0, ref subtractFromTemp)) return;
 
                 List<Brep> subtractWithTemp = new List<Brep>();
                 var wrapped_breps = new List<GH_Brep>();
-                DA.GetDataList(1, wrapped_breps);
+                if(!DA.GetDataList(1, wrapped_breps)) return;
                 foreach (GH_Brep wrapped_brep in wrapped_breps) subtractWithTemp.Add(wrapped_brep.Value);
 
                 double tol = DocumentTolerance();
@@ -255,11 +255,11 @@ namespace Sasquatch
             {
                 //Compute right here; collect input data
                 Brep subtractFromTemp = new Brep();
-                DA.GetData(0, ref subtractFromTemp);
+                if (!DA.GetData(0, ref subtractFromTemp)) return;
 
                 List<Brep> subtractWithTemp = new List<Brep>();
                 var wrapped_breps = new List<GH_Brep>();
-                DA.GetDataList(1, wrapped_breps);
+                if (!DA.GetDataList(1, wrapped_breps)) return;
                 foreach (GH_Brep wrapped_brep in wrapped_breps) subtractWithTemp.Add(wrapped_brep.Value);
 
                 double tol = DocumentTolerance();

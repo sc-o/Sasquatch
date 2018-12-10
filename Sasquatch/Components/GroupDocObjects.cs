@@ -45,7 +45,7 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             List<IGH_GeometricGoo> objs = new List<IGH_GeometricGoo>();
-            DA.GetDataList(0, objs);
+            if(!DA.GetDataList(0, objs)) return;
 
             bool activate = false;
             DA.GetData(1, ref activate);

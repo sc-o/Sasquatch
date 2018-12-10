@@ -44,10 +44,10 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             Curve curve = null;
-            DA.GetData(0, ref curve);
+            if(!DA.GetData(0, ref curve)) return;
 
             var plane = Plane.Unset;
-            DA.GetData(1, ref plane);
+            if(!DA.GetData(1, ref plane)) return;
 
             bool clockwise = true;
             DA.GetData(2, ref clockwise);

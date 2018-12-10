@@ -60,7 +60,7 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             var data = new Object();
-            DA.GetData(0, ref data);
+            if(!DA.GetData(0, ref data)) return;
 
             DA.GetData(1, ref record);
 

@@ -67,7 +67,7 @@ namespace Sasquatch
         {
             if (InPreSolve) {
                 List<Plane> planes = new List<Plane>();
-                DA.GetDataList(0, planes);
+                if(!DA.GetDataList(0, planes)) return;
 
                 double tol = new double();
                 DA.GetData(1, ref tol);
@@ -86,7 +86,7 @@ namespace Sasquatch
             if(!GetSolveResults(DA, out SolveResults result))
             {
                 List<Plane> planes = new List<Plane>();
-                DA.GetDataList(0, planes);
+                if (!DA.GetDataList(0, planes)) return;
 
                 double tol = new double();
                 DA.GetData(1, ref tol);

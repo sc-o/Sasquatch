@@ -43,7 +43,7 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             Curve crv = null;
-            DA.GetData(0, ref crv);
+            if(!DA.GetData(0, ref crv)) return;
 
             double tol = 0.001;
             DA.GetData(1, ref tol);

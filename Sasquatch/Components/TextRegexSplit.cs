@@ -42,10 +42,10 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             string text = "";
-            DA.GetData(0, ref text);
+            if(!DA.GetData(0, ref text)) return;
 
             string pattern = "";
-            DA.GetData(1, ref pattern);
+            if(!DA.GetData(1, ref pattern)) return;
 
             DA.SetDataList(0, System.Text.RegularExpressions.Regex.Split(text, pattern));
         }

@@ -42,7 +42,7 @@ namespace Sasquatch.InProgress
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             var list = new List<Object>();
-            DA.GetDataList(0, list);
+            if(!DA.GetDataList(0, list)) return;
 
             int items = 1;
             DA.GetData(1, ref items);

@@ -46,10 +46,10 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             var basePlane = new Plane();
-            DA.GetData(0, ref basePlane);
+            if(!DA.GetData(0, ref basePlane)) return;
 
             var edgePlanes = new List<Plane>();
-            DA.GetDataList(1, edgePlanes);
+            if(!DA.GetDataList(1, edgePlanes)) return;
 
             var tol = new double();
             DA.GetData(2, ref tol);

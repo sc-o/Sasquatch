@@ -42,7 +42,7 @@ namespace Sasquatch.InProgress
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             Curve curve = null;
-            DA.GetData(0, ref curve);
+            if(!DA.GetData(0, ref curve)) return;
 
             var segments = curve.DuplicateSegments();
             var biPlanes = new List<Plane>();

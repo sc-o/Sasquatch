@@ -448,16 +448,16 @@ namespace Sasquatch
             if (InPreSolve)
             {
                 IGH_GeometricGoo toExtrude = null;
-                DA.GetData(0, ref toExtrude);
+                if(!DA.GetData(0, ref toExtrude)) return;
 
                 Vector3d direction = Vector3d.Unset;
-                DA.GetData(1, ref direction);
+                if(!DA.GetData(1, ref direction)) return;
 
                 Plane plane = Plane.Unset;
-                DA.GetData(2, ref plane);
+                if(!DA.GetData(2, ref plane)) return;
 
                 Plane oppositePlane = Plane.Unset;
-                DA.GetData(3, ref oppositePlane);
+                if(!DA.GetData(3, ref oppositePlane)) return;
 
                 double tolerance = new double();
                 DA.GetData(4, ref tolerance);
@@ -470,16 +470,16 @@ namespace Sasquatch
             if (!GetSolveResults(DA, out SolveResults result))
             {
                 IGH_GeometricGoo toExtrude = null;
-                DA.GetData(0, ref toExtrude);
+                if (!DA.GetData(0, ref toExtrude)) return;
 
                 Vector3d direction = Vector3d.Unset;
-                DA.GetData(1, ref direction);
+                if (!DA.GetData(1, ref direction)) return;
 
                 Plane plane = Plane.Unset;
-                DA.GetData(2, ref plane);
+                if (!DA.GetData(2, ref plane)) return;
 
                 Plane oppositePlane = Plane.Unset;
-                DA.GetData(3, ref oppositePlane);
+                if (!DA.GetData(3, ref oppositePlane)) return;
 
                 double tolerance = new double();
                 DA.GetData(4, ref tolerance);

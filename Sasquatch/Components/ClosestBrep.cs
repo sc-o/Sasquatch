@@ -212,13 +212,13 @@ namespace Sasquatch
                 List<Brep> breps = new List<Brep>();
 
                 var wrapped_breps = new List<GH_Brep>();
-                DA.GetDataList(0, wrapped_breps);
+                if(!DA.GetDataList(0, wrapped_breps)) return;
 
                 foreach (GH_Brep wrapped_brep in wrapped_breps) breps.Add(wrapped_brep.Value);
 
 
                 Point3d point = new Point3d();
-                DA.GetData(1, ref point);
+                if(!DA.GetData(1, ref point)) return;
 
                 List<BoundingBox> boxes = new List<BoundingBox>();
 

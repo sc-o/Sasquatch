@@ -44,10 +44,10 @@ namespace Sasquatch.InProgress
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             Plane p1 = Plane.Unset;
-            DA.GetData(0, ref p1);
+            if(!DA.GetData(0, ref p1)) return;
 
             Plane p2 = Plane.Unset;
-            DA.GetData(1, ref p2);
+            if(!DA.GetData(1, ref p2)) return;
 
             double tol = 0.01;
             DA.GetData(2, ref tol);

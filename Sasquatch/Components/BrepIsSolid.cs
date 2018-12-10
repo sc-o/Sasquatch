@@ -41,7 +41,7 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             Brep b = null;
-            DA.GetData(0, ref b);
+            if(!DA.GetData(0, ref b)) return;
 
             DA.SetData(0, b.IsSolid);
         }
