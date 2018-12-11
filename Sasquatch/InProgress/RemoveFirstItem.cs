@@ -45,7 +45,7 @@ namespace Sasquatch.InProgress
             if(!DA.GetDataList(0, list)) return;
 
             int items = 1;
-            DA.GetData(1, ref items);
+            if(!DA.GetData(1, ref items)) return;
 
             if (list.Count != 0 && list != null) {
                 if (list.Count < items)

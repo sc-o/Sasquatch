@@ -212,31 +212,34 @@ namespace Sasquatch
                 List<Brep> breps = new List<Brep>();
 
                 var wrapped_breps = new List<GH_Brep>();
-                if(!DA.GetDataList(0, wrapped_breps)) return;
-
-                foreach (GH_Brep wrapped_brep in wrapped_breps) breps.Add(wrapped_brep.Value);
-
+                //if(!DA.GetDataList(0, wrapped_breps)) return;
 
                 Point3d point = new Point3d();
-                if(!DA.GetData(1, ref point)) return;
+                //if(!DA.GetData(1, ref point)) return;
 
-                List<BoundingBox> boxes = new List<BoundingBox>();
-
-                foreach (Brep brep in breps)
+                Task<SolveResults> task = null;
+                if (DA.GetDataList(0, wrapped_breps) && DA.GetData(1, ref point))
                 {
-                    if (bb_cache.ContainsKey(brep))
-                    {
-                        boxes.Add(bb_cache[brep]);
-                    }
-                    else
-                    {
-                        BoundingBox box = brep.GetBoundingBox(strictBounding);
-                        boxes.Add(box);
-                        bb_cache.Add(brep, box);
-                    }
-                }
+                    foreach (GH_Brep wrapped_brep in wrapped_breps) breps.Add(wrapped_brep.Value);
 
-                Task<SolveResults> task = Task.Run(() => ComputeClosest(breps, boxes, point, computeNormal), CancelToken);
+                    List<BoundingBox> boxes = new List<BoundingBox>();
+
+                    foreach (Brep brep in breps)
+                    {
+                        if (bb_cache.ContainsKey(brep))
+                        {
+                            boxes.Add(bb_cache[brep]);
+                        }
+                        else
+                        {
+                            BoundingBox box = brep.GetBoundingBox(strictBounding);
+                            boxes.Add(box);
+                            bb_cache.Add(brep, box);
+                        }
+                    }
+
+                    task = Task.Run(() => ComputeClosest(breps, boxes, point, computeNormal), CancelToken);
+                }
                 TaskList.Add(task);
                 return;
             }
@@ -246,11 +249,12 @@ namespace Sasquatch
                 List<Brep> breps = new List<Brep>();
 
                 var wrapped_breps = new List<GH_Brep>();
-                DA.GetDataList(0, wrapped_breps);
-                foreach (GH_Brep wrapped_brep in wrapped_breps) breps.Add(wrapped_brep.Value);
+                if (!DA.GetDataList(0, wrapped_breps)) return;
 
                 Point3d point = new Point3d();
-                DA.GetData(1, ref point);
+                if (!DA.GetData(1, ref point)) return;
+
+                foreach (GH_Brep wrapped_brep in wrapped_breps) breps.Add(wrapped_brep.Value);
 
                 List<BoundingBox> boxes = new List<BoundingBox>();
 

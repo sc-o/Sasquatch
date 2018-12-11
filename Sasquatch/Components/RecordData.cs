@@ -62,11 +62,11 @@ namespace Sasquatch
             var data = new Object();
             if(!DA.GetData(0, ref data)) return;
 
-            DA.GetData(1, ref record);
+            if(!DA.GetData(1, ref record)) return;
 
-            DA.GetData(2, ref reset);
+            if(!DA.GetData(2, ref reset)) return;
 
-            DA.GetData(3, ref recOnReset);
+            if(!DA.GetData(3, ref recOnReset)) return;
 
             int count = DA.Iteration;
 

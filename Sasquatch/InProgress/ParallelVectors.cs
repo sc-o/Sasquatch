@@ -49,7 +49,7 @@ namespace Sasquatch.InProgress
             if(!DA.GetData(1, ref v2)) return;
 
             double aTol = 0.01;
-            DA.GetData(2, ref aTol);
+            if(!DA.GetData(2, ref aTol)) return;
 
             int relation = v1.IsParallelTo(v2, aTol);
 

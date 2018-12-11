@@ -41,7 +41,7 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             int count = 1;
-            DA.GetData(0, ref count);
+            if(!DA.GetData(0, ref count)) return;
 
             List<Object> nulls = new List<Object>();
 

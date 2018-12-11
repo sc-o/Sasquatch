@@ -46,7 +46,7 @@ namespace Sasquatch
             if(!DA.GetData(0, ref crv)) return;
 
             double tol = 0.001;
-            DA.GetData(1, ref tol);
+            if(!DA.GetData(1, ref tol)) return;
 
             Plane plane = Plane.Unset;
             bool planar = crv.TryGetPlane(out plane, tol);

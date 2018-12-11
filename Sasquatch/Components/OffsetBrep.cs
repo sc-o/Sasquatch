@@ -72,21 +72,25 @@ namespace Sasquatch
             if (InPreSolve)
             {
                 Brep brep = null;
-                if(!DA.GetData(0, ref brep)) return;
+                //if(!DA.GetData(0, ref brep)) return;
 
                 double offset = 0.0;
-                DA.GetData(1, ref offset);
+                //DA.GetData(1, ref offset);
 
                 bool solid = false;
-                DA.GetData(2, ref solid);
+                //DA.GetData(2, ref solid);
 
                 bool sharp = true;
-                DA.GetData(3, ref sharp);
+                //DA.GetData(3, ref sharp);
 
                 double tolerance = 0.001;
-                DA.GetData(4, ref tolerance);
+                //DA.GetData(4, ref tolerance);
 
-                Task<SolveResults> task = Task.Run(() => ComputeOffset(brep, offset, solid, sharp, tolerance), CancelToken);
+                Task<SolveResults> task = null;
+                if (DA.GetData(0, ref brep) && DA.GetData(1, ref offset) && DA.GetData(2, ref solid) && DA.GetData(3, ref sharp) && DA.GetData(4, ref tolerance))
+                {
+                    task = Task.Run(() => ComputeOffset(brep, offset, solid, sharp, tolerance), CancelToken);
+                }
                 TaskList.Add(task);
                 return;
             }
@@ -97,16 +101,16 @@ namespace Sasquatch
                 if (!DA.GetData(0, ref brep)) return;
 
                 double offset = 0.0;
-                DA.GetData(1, ref offset);
+                if(!DA.GetData(1, ref offset)) return;
 
                 bool solid = false;
-                DA.GetData(2, ref solid);
+                if(!DA.GetData(2, ref solid)) return;
 
                 bool sharp = true;
-                DA.GetData(3, ref sharp);
+                if(!DA.GetData(3, ref sharp)) return;
 
                 double tolerance = 0.001;
-                DA.GetData(4, ref tolerance);
+                if(!DA.GetData(4, ref tolerance)) return;
 
                 result = ComputeOffset(brep, offset, solid, sharp, tolerance);
             }

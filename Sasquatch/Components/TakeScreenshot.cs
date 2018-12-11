@@ -47,19 +47,19 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             string path = "";
-            DA.GetData(0, ref path);
+            if(!DA.GetData(0, ref path)) return;
 
             string viewport = null;
-            DA.GetData(1, ref viewport);
+            if(!DA.GetData(1, ref viewport)) return;
 
             int width = 1920;
-            DA.GetData(2, ref width);
+            if(!DA.GetData(2, ref width)) return;
 
             int height = 1080;
-            DA.GetData(3, ref height);
+            if(!DA.GetData(3, ref height)) return;
 
             bool run = false;
-            DA.GetData(4, ref run);
+            if(!DA.GetData(4, ref run)) return;
 
             bool success = false;
             Rhino.Display.RhinoView ssView = RhinoDocument.Views.Find(viewport, false);

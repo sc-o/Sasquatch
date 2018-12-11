@@ -210,43 +210,46 @@ namespace Sasquatch
             {
                 //Fist Pass; collect input data
                 Brep subtractFromTemp = new Brep();
-                if(!DA.GetData(0, ref subtractFromTemp)) return;
+                //if(!DA.GetData(0, ref subtractFromTemp)) return;
 
-                List<Brep> subtractWithTemp = new List<Brep>();
                 var wrapped_breps = new List<GH_Brep>();
-                if(!DA.GetDataList(1, wrapped_breps)) return;
-                foreach (GH_Brep wrapped_brep in wrapped_breps) subtractWithTemp.Add(wrapped_brep.Value);
-
+                //if(!DA.GetDataList(1, wrapped_breps)) return;
+                
                 double tol = DocumentTolerance();
-                DA.GetData(2, ref tol);
+                //DA.GetData(2, ref tol);
 
-                bool strict = trueIntersection;
-                //DA.GetData(3, ref strict);
+                Task<SolveResults> task = null;
 
-                bool accurate = strictBounding;
-                //DA.GetData(4, ref accurate);
-
-                BrepBB subtractFrom = new BrepBB(subtractFromTemp, accurate);
-
-                List<BrepBB> subtractWith = new List<BrepBB>();
+                if (DA.GetData(0, ref subtractFromTemp) && DA.GetDataList(1, wrapped_breps) && DA.GetData(2, ref tol))
                 {
-                    foreach (Brep brep in subtractWithTemp)
+                    List<Brep> subtractWithTemp = new List<Brep>();
+                    foreach (GH_Brep wrapped_brep in wrapped_breps) subtractWithTemp.Add(wrapped_brep.Value);
+
+                    bool strict = trueIntersection;
+                    bool accurate = strictBounding;
+
+                    BrepBB subtractFrom = new BrepBB(subtractFromTemp, accurate);
+
+                    List<BrepBB> subtractWith = new List<BrepBB>();
                     {
-                        if (bb_cache.ContainsKey(brep))
+                        foreach (Brep brep in subtractWithTemp)
                         {
-                            subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
-                        }
-                        else
-                        {
-                            BoundingBox box = brep.GetBoundingBox(accurate);
-                            subtractWith.Add(new BrepBB(brep, box));
-                            bb_cache.Add(brep, box);
+                            if (bb_cache.ContainsKey(brep))
+                            {
+                                subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
+                            }
+                            else
+                            {
+                                BoundingBox box = brep.GetBoundingBox(accurate);
+                                subtractWith.Add(new BrepBB(brep, box));
+                                bb_cache.Add(brep, box);
+                            }
                         }
                     }
-                }
 
-                //Queue up the task
-                Task<SolveResults> task = Task.Run(() => ComputeDifference(subtractFrom, subtractWith, tol, strict, accurate, retainBB), CancelToken);
+                    //Queue up the task
+                    task = Task.Run(() => ComputeDifference(subtractFrom, subtractWith, tol, strict, accurate, retainBB), CancelToken);
+                }
                 TaskList.Add(task);
                 return;
             }
@@ -256,20 +259,18 @@ namespace Sasquatch
                 //Compute right here; collect input data
                 Brep subtractFromTemp = new Brep();
                 if (!DA.GetData(0, ref subtractFromTemp)) return;
-
-                List<Brep> subtractWithTemp = new List<Brep>();
+                
                 var wrapped_breps = new List<GH_Brep>();
                 if (!DA.GetDataList(1, wrapped_breps)) return;
-                foreach (GH_Brep wrapped_brep in wrapped_breps) subtractWithTemp.Add(wrapped_brep.Value);
 
                 double tol = DocumentTolerance();
-                DA.GetData(2, ref tol);
+                if(!DA.GetData(2, ref tol)) return;
+
+                List<Brep> subtractWithTemp = new List<Brep>();
+                foreach (GH_Brep wrapped_brep in wrapped_breps) subtractWithTemp.Add(wrapped_brep.Value);
 
                 bool strict = trueIntersection;
-                //DA.GetData(3, ref strict);
-
                 bool accurate = strictBounding;
-                //DA.GetData(4, ref accurate);
 
                 BrepBB subtractFrom = new BrepBB(subtractFromTemp, accurate);
 

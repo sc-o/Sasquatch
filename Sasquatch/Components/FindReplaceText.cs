@@ -43,13 +43,13 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             string text = "";
-            DA.GetData(0, ref text);
+            if(!DA.GetData(0, ref text)) return;
 
             List<string> find = new List<string>();
-            DA.GetDataList(1, find);
+            if(!DA.GetDataList(1, find)) return;
 
             List<string> replace = new List<string>();
-            DA.GetDataList(2, replace);
+            if(!DA.GetDataList(2, replace)) return;
 
             int count = Math.Min(find.Count, replace.Count);
             string newText = text;

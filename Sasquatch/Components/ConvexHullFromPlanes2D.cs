@@ -52,13 +52,13 @@ namespace Sasquatch
             if(!DA.GetDataList(1, edgePlanes)) return;
 
             var tol = new double();
-            DA.GetData(2, ref tol);
+            if(!DA.GetData(2, ref tol)) return;
 
             var angleTol = new double();
-            DA.GetData(3, ref angleTol);
+            if(!DA.GetData(3, ref angleTol)) return;
 
             var direction = new bool();
-            DA.GetData(4, ref direction);
+            if(!DA.GetData(4, ref direction)) return;
 
             Hull myHull = new Hull(basePlane, edgePlanes, tol, angleTol, direction);
 

@@ -58,7 +58,7 @@ namespace Sasquatch
             bool description = DA.GetData(2, ref newDescription);
 
             bool activate = false;
-            DA.GetData(3, ref activate);
+            if(!DA.GetData(3, ref activate)) return;
 
             InstanceDefinition block = RhinoDocument.InstanceDefinitions.Find(oldName);
 

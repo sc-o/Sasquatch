@@ -49,7 +49,7 @@ namespace Sasquatch.InProgress
             if(!DA.GetData(1, ref c2)) return;
 
             bool flip = false;
-            DA.GetData(2, ref flip);
+            if(!DA.GetData(2, ref flip)) return;
 
             if (flip)
             {

@@ -62,15 +62,19 @@ namespace Sasquatch
             if (InPreSolve)
             {
                 List<Brep> setA = new List<Brep>();
-                if(!DA.GetDataList(0, setA)) return;
+                //if(!DA.GetDataList(0, setA)) return;
 
                 List<Brep> setB = new List<Brep>();
-                if(!DA.GetDataList(1, setB)) return;
+                //if(!DA.GetDataList(1, setB)) return;
 
                 double tol = 0.001;
-                DA.GetData(2, ref tol);
+                //DA.GetData(2, ref tol);
 
-                Task<SolveResults> task = Task.Run(() => ComputeIntersection(setA, setB, tol), CancelToken);
+                Task<SolveResults> task = null;
+                if (DA.GetDataList(0, setA) && DA.GetDataList(1, setB) && DA.GetData(2, ref tol))
+                {
+                    task = Task.Run(() => ComputeIntersection(setA, setB, tol), CancelToken);
+                }
                 TaskList.Add(task);
                 return;
             }
@@ -84,7 +88,7 @@ namespace Sasquatch
                 if (!DA.GetDataList(1, setB)) return;
 
                 double tol = 0.001;
-                DA.GetData(2, ref tol);
+                if(!DA.GetData(2, ref tol)) return;
 
                 result = ComputeIntersection(setA, setB, tol);
             }

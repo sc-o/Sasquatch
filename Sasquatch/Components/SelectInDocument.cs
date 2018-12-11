@@ -76,7 +76,7 @@ namespace Sasquatch
             bool data = DA.GetData(0, ref geo);
 
             bool run = false;
-            DA.GetData(1, ref run);
+            if(!DA.GetData(1, ref run)) return;
 
             if(unselect && run && DA.Iteration == 0)
             {

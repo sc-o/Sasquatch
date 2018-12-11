@@ -110,21 +110,25 @@ namespace Sasquatch
             if (InPreSolve)
             {
                 var brep = new Brep();
-                if(!DA.GetData(0, ref brep)) return;
+                //if(!DA.GetData(0, ref brep)) return;
 
                 var planes = new List<Plane>();
-                if(!DA.GetDataList(1, planes)) return;
+                //if(!DA.GetDataList(1, planes)) return;
 
                 var direction = true;
-                DA.GetData(2, ref direction);
+                //DA.GetData(2, ref direction);
 
                 var cap = true;
-                DA.GetData(3, ref cap);
+                //DA.GetData(3, ref cap);
 
                 var tolerance = DocumentTolerance();
-                DA.GetData(4, ref tolerance);
+                //DA.GetData(4, ref tolerance);
 
-                Task<SolveResults> task = Task.Run(() => ComputeTrim(brep, planes, direction, cap, tolerance), CancelToken);
+                Task<SolveResults> task = null;
+                if (DA.GetData(0, ref brep) && DA.GetDataList(1, planes) && DA.GetData(2, ref direction) && DA.GetData(3, ref cap) && DA.GetData(4, ref tolerance))
+                {
+                    task = Task.Run(() => ComputeTrim(brep, planes, direction, cap, tolerance), CancelToken);
+                }
                 TaskList.Add(task);
                 return;
             }
@@ -138,13 +142,13 @@ namespace Sasquatch
                 if (!DA.GetDataList(1, planes)) return;
 
                 var direction = true;
-                DA.GetData(2, ref direction);
+                if(!DA.GetData(2, ref direction)) return;
 
                 var cap = true;
-                DA.GetData(3, ref cap);
+                if(!DA.GetData(3, ref cap)) return;
 
                 var tolerance = DocumentTolerance();
-                DA.GetData(4, ref tolerance);
+                if(!DA.GetData(4, ref tolerance)) return;
 
                 result = ComputeTrim(brep, planes, direction, cap, tolerance);
             }

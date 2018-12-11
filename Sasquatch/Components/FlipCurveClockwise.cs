@@ -50,7 +50,7 @@ namespace Sasquatch
             if(!DA.GetData(1, ref plane)) return;
 
             bool clockwise = true;
-            DA.GetData(2, ref clockwise);
+            if(!DA.GetData(2, ref clockwise)) return;
 
             bool reverse = false;
             

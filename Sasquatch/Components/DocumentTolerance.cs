@@ -41,7 +41,7 @@ namespace Sasquatch
         protected override void SolveInstance(IGH_DataAccess DA)
         {
             double factor = 1.0;
-            DA.GetData(0, ref factor);
+            if(!DA.GetData(0, ref factor)) return;
 
             DA.SetData(0, DocumentTolerance() * factor);
         }

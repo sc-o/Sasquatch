@@ -448,21 +448,25 @@ namespace Sasquatch
             if (InPreSolve)
             {
                 IGH_GeometricGoo toExtrude = null;
-                if(!DA.GetData(0, ref toExtrude)) return;
+                //if(!DA.GetData(0, ref toExtrude)) return;
 
                 Vector3d direction = Vector3d.Unset;
-                if(!DA.GetData(1, ref direction)) return;
+                //if(!DA.GetData(1, ref direction)) return;
 
                 Plane plane = Plane.Unset;
-                if(!DA.GetData(2, ref plane)) return;
+                //if(!DA.GetData(2, ref plane)) return;
 
                 Plane oppositePlane = Plane.Unset;
-                if(!DA.GetData(3, ref oppositePlane)) return;
+                //if(!DA.GetData(3, ref oppositePlane)) return;
 
                 double tolerance = new double();
-                DA.GetData(4, ref tolerance);
+                //DA.GetData(4, ref tolerance);
 
-                Task<SolveResults> task = Task.Run(() => ComputeExtrusion(toExtrude, direction, plane, oppositePlane, tolerance), CancelToken);
+                Task<SolveResults> task = null;
+                if (DA.GetData(0, ref toExtrude) && DA.GetData(1, ref direction) && DA.GetData(2, ref plane) && DA.GetData(3, ref oppositePlane) && DA.GetData(4, ref tolerance))
+                {
+                    task = Task.Run(() => ComputeExtrusion(toExtrude, direction, plane, oppositePlane, tolerance), CancelToken);
+                }
                 TaskList.Add(task);
                 return;
             }
@@ -482,7 +486,7 @@ namespace Sasquatch
                 if (!DA.GetData(3, ref oppositePlane)) return;
 
                 double tolerance = new double();
-                DA.GetData(4, ref tolerance);
+                if(!DA.GetData(4, ref tolerance)) return;
 
                 result = ComputeExtrusion(toExtrude, direction, plane, oppositePlane, tolerance);
             }

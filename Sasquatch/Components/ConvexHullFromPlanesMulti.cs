@@ -67,18 +67,22 @@ namespace Sasquatch
         {
             if (InPreSolve) {
                 List<Plane> planes = new List<Plane>();
-                if(!DA.GetDataList(0, planes)) return;
+                //if(!DA.GetDataList(0, planes)) return;
 
                 double tol = new double();
-                DA.GetData(1, ref tol);
+                //DA.GetData(1, ref tol);
 
                 double aTol = new double();
-                DA.GetData(2, ref aTol);
+                //DA.GetData(2, ref aTol);
 
                 bool direction = new bool();
-                DA.GetData(3, ref direction);
+                //DA.GetData(3, ref direction);
 
-                Task<SolveResults> task = Task.Run(() => ComputeHull(planes, tol, aTol, direction), CancelToken);
+                Task<SolveResults> task = null;
+                if (DA.GetDataList(0, planes) && DA.GetData(1, ref tol) && DA.GetData(2, ref aTol) && DA.GetData(3, ref direction))
+                {
+                    task = Task.Run(() => ComputeHull(planes, tol, aTol, direction), CancelToken);
+                }
                 TaskList.Add(task);
                 return;
             }
@@ -86,16 +90,16 @@ namespace Sasquatch
             if(!GetSolveResults(DA, out SolveResults result))
             {
                 List<Plane> planes = new List<Plane>();
-                if (!DA.GetDataList(0, planes)) return;
+                if(!DA.GetDataList(0, planes)) return;
 
                 double tol = new double();
-                DA.GetData(1, ref tol);
+                if(!DA.GetData(1, ref tol)) return;
 
                 double aTol = new double();
-                DA.GetData(2, ref aTol);
+                if(!DA.GetData(2, ref aTol)) return;
 
                 bool direction = new bool();
-                DA.GetData(3, ref direction);
+                if(!DA.GetData(3, ref direction)) return;
 
                 result = ComputeHull(planes, tol, aTol, direction);
             }

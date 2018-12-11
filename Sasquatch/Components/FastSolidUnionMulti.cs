@@ -65,12 +65,16 @@ namespace Sasquatch
             if (InPreSolve)
             {
                 List<Brep> breps = new List<Brep>();
-                if(!DA.GetDataList(0, breps)) return;
+                //if(!DA.GetDataList(0, breps)) return;
 
                 double tol = 0.001;
-                DA.GetData(1, ref tol);
+                //DA.GetData(1, ref tol);
 
-                Task<SolveResults> task = Task.Run(() => ComputeUnion(breps, tol), CancelToken);
+                Task<SolveResults> task = null;
+                if (DA.GetDataList(0, breps) && DA.GetData(1, ref tol))
+                {
+                    task = Task.Run(() => ComputeUnion(breps, tol), CancelToken);
+                }
                 TaskList.Add(task);
                 return;
             }
@@ -81,7 +85,7 @@ namespace Sasquatch
                 if (!DA.GetDataList(0, breps)) return;
 
                 double tol = 0.001;
-                DA.GetData(1, ref tol);
+                if(!DA.GetData(1, ref tol)) return;
 
                 result = ComputeUnion(breps, tol);
             }

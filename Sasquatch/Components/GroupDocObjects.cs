@@ -48,7 +48,7 @@ namespace Sasquatch
             if(!DA.GetDataList(0, objs)) return;
 
             bool activate = false;
-            DA.GetData(1, ref activate);
+            if(!DA.GetData(1, ref activate)) return;
 
             if (activate)
             {
