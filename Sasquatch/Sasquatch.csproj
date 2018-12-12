@@ -68,6 +68,7 @@
     <Compile Include="ComponentsUtil\DocumentAngleTolerance.cs" />
     <Compile Include="ComponentsUtil\DocumentTolerance.cs" />
     <Compile Include="ComponentsUtil\DocumentUnits.cs" />
+    <Compile Include="ComponentsBrep\ShrinkTrimmedFaces.cs" />
     <None Include="InProgress\Counter.cs" />
     <None Include="InProgress\GroupByRange.cs" />
     <None Include="InProgress\KMeans.cs" />
@@ -128,6 +129,7 @@
     <EmbeddedResource Include="Properties\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
@@ -241,6 +243,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\RemoveLastItem.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ShrinkTrimmedFaces.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
