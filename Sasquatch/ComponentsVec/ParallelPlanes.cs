@@ -4,17 +4,17 @@ using System.Collections.Generic;
 using Grasshopper.Kernel;
 using Rhino.Geometry;
 
-namespace Sasquatch.InProgress
+namespace Sasquatch
 {
-    public class RemoveLastItem : GH_Component
+    public class ParallelPlanes : GH_Component
     {
         /// <summary>
-        /// Initializes a new instance of the RemoveLastItem class.
+        /// Initializes a new instance of the ParallelPlanes class.
         /// </summary>
-        public RemoveLastItem()
-          : base("Remove Last Item", "ReLast",
-              "Removes the last items from a list",
-              "Sasquatch", "Utilities")
+        public ParallelPlanes()
+          : base("Are Planes Parallel", "Parallel",
+              "Checks if two planes are parallel",
+              "Sasquatch", "Vector")
         {
         }
 
@@ -23,8 +23,9 @@ namespace Sasquatch.InProgress
         /// </summary>
         protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
         {
-            pManager.AddGenericParameter("List", "L", "List to remove items from.", GH_ParamAccess.list);
-            pManager.AddIntegerParameter("Number of Items", "I", "Number of items to remove. Default is 1", GH_ParamAccess.item, 1);
+            pManager.AddPlaneParameter("Plane 1", "P1", "First plane to check against.", GH_ParamAccess.item);
+            pManager.AddPlaneParameter("Plane 2", "P2", "Second plane to check against.", GH_ParamAccess.item);
+            pManager.AddNumberParameter("Angle Tolerance", "A", "Angle tolerance in radians. Defaulst is document tolerance * 0.1", GH_ParamAccess.item, DocumentAngleTolerance());
         }
 
         /// <summary>
@@ -32,7 +33,7 @@ namespace Sasquatch.InProgress
         /// </summary>
         protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
         {
-            pManager.AddGenericParameter("List", "L", "List with items removed.", GH_ParamAccess.list);
+            pManager.AddIntegerParameter("Relation", "R", "Relationship of planes. 1 if parallel and co-directional. -1 if parallel but in opposite directions. 0 if not parallel", GH_ParamAccess.item);
         }
 
         /// <summary>
@@ -41,24 +42,18 @@ namespace Sasquatch.InProgress
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void SolveInstance(IGH_DataAccess DA)
         {
-            var list = new List<Object>();
-            if(!DA.GetDataList(0, list)) return;
+            Plane p1 = Plane.Unset;
+            if(!DA.GetData(0, ref p1)) return;
 
-            int items = 1;
-            if(!DA.GetData(1, ref items)) return;
+            Plane p2 = Plane.Unset;
+            if(!DA.GetData(1, ref p2)) return;
 
-            if (list.Count != 0 && list != null)
-            {
-                list.Reverse();
-                if (list.Count < items)
-                {
-                    items = list.Count;
-                }
-                list.RemoveRange(0, items);
-                list.Reverse();
-            }
+            double aTol = 0.01;
+            if(!DA.GetData(2, ref aTol)) return;
 
-            DA.SetDataList(0, list);
+            int relation = p1.ZAxis.IsParallelTo(p2.ZAxis, aTol);
+
+            DA.SetData(0, relation);
         }
 
         /// <summary>
@@ -70,7 +65,7 @@ namespace Sasquatch.InProgress
             {
                 //You can add image files to your project resources and access them like this:
                 // return Resources.IconForThisComponent;
-                return null;
+                return Properties.Resource.ParallelPlanes;
             }
         }
 
@@ -79,7 +74,7 @@ namespace Sasquatch.InProgress
         /// </summary>
         public override Guid ComponentGuid
         {
-            get { return new Guid("6e7217aa-a1cc-4e72-9c31-8f1af66efd7e"); }
+            get { return new Guid("bb6f0822-8191-4a38-b333-d99977a07f1e"); }
         }
     }
 }

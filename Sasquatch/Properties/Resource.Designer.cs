@@ -63,6 +63,16 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap BisectCurveCorners {
+            get {
+                object obj = ResourceManager.GetObject("BisectCurveCorners", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap BrepIsSurface {
             get {
                 object obj = ResourceManager.GetObject("BrepIsSurface", resourceCulture);
@@ -83,6 +93,16 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap ConnectCurveEnds {
+            get {
+                object obj = ResourceManager.GetObject("ConnectCurveEnds", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap ConvexHullPlanes {
             get {
                 object obj = ResourceManager.GetObject("ConvexHullPlanes", resourceCulture);
@@ -96,6 +116,16 @@ namespace Sasquatch.Properties {
         internal static System.Drawing.Bitmap ConvexHullPlanes2d {
             get {
                 object obj = ResourceManager.GetObject("ConvexHullPlanes2d", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CoPlanar {
+            get {
+                object obj = ResourceManager.GetObject("CoPlanar", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -253,9 +283,49 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap ParallelPlanes {
+            get {
+                object obj = ResourceManager.GetObject("ParallelPlanes", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap ParallelVectors {
+            get {
+                object obj = ResourceManager.GetObject("ParallelVectors", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap RecordData {
             get {
                 object obj = ResourceManager.GetObject("RecordData", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap RemoveFirstItem {
+            get {
+                object obj = ResourceManager.GetObject("RemoveFirstItem", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap RemoveLastItem {
+            get {
+                object obj = ResourceManager.GetObject("RemoveLastItem", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

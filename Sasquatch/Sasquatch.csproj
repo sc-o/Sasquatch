@@ -73,17 +73,17 @@
     <None Include="InProgress\KMeans.cs" />
     <None Include="InProgress\KMeansRecursive.cs" />
     <None Include="InProgress\SunAngle.cs" />
-    <Compile Include="InProgress\BisectCurveCorners.cs" />
-    <Compile Include="InProgress\ConnectCrvEnds.cs" />
-    <Compile Include="InProgress\CoPlanar.cs" />
+    <Compile Include="ComponentsUtil\BisectCurveCorners.cs" />
+    <Compile Include="ComponentsCrv\ConnectCrvEnds.cs" />
+    <Compile Include="ComponentsVec\CoPlanar.cs" />
     <None Include="InProgress\BisectBrepEdges.cs" />
     <None Include="InProgress\CullCoPlanar.cs" />
     <None Include="InProgress\CullCoVerticesBrep.cs" />
     <None Include="InProgress\CullCoVerticesCrv.cs" />
-    <Compile Include="InProgress\ParallelPlanes.cs" />
-    <Compile Include="InProgress\ParallelVectors.cs" />
-    <Compile Include="InProgress\RemoveFirstItem.cs" />
-    <Compile Include="InProgress\RemoveLastItem.cs" />
+    <Compile Include="ComponentsVec\ParallelPlanes.cs" />
+    <Compile Include="ComponentsVec\ParallelVectors.cs" />
+    <Compile Include="ComponentsUtil\RemoveFirstItem.cs" />
+    <Compile Include="ComponentsUtil\RemoveLastItem.cs" />
     <Compile Include="SasquatchLicense.cs" />
     <Compile Include="ComponentsBrep\ClosestBrep.cs" />
     <Compile Include="ComponentsCrv\ConvexHullFromPlanes2D.cs" />
@@ -221,7 +221,27 @@
   <ItemGroup>
     <None Include="Resources\TextRegexSplit.png" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <None Include="Resources\BisectCurveCorners.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ConnectCurveEnds.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\CoPlanar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ParallelPlanes.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ParallelVectors.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\RemoveFirstItem.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\RemoveLastItem.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

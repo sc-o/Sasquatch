@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using Grasshopper.Kernel;
 using Rhino.Geometry;
 
-namespace Sasquatch.InProgress
+namespace Sasquatch
 {
     public class BisectCurveCorners : GH_Component
     {
@@ -57,9 +57,9 @@ namespace Sasquatch.InProgress
                 var vec1 = segments[i].TangentAtEnd;
                 var vec2 = segments[i + 1].TangentAtStart;
 
-                vec2.Reverse();
+                vec1.Reverse();
                 biVecs.Add(vec1 + vec2);
-                vec2.Reverse();
+                vec1.Reverse();
 
                 biPlanes.Add(new Plane(segments[i].PointAtEnd, vec1 + vec2));
 
@@ -121,7 +121,7 @@ namespace Sasquatch.InProgress
             {
                 //You can add image files to your project resources and access them like this:
                 // return Resources.IconForThisComponent;
-                return null;
+                return Properties.Resource.BisectCurveCorners;
             }
         }
 

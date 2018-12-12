@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using Grasshopper.Kernel;
 using Rhino.Geometry;
 
-namespace Sasquatch.InProgress
+namespace Sasquatch
 {
     public class GroupByRange : GH_Component
     {

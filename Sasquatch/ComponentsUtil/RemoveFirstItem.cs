@@ -4,17 +4,17 @@ using System.Collections.Generic;
 using Grasshopper.Kernel;
 using Rhino.Geometry;
 
-namespace Sasquatch.InProgress
+namespace Sasquatch
 {
-    public class ParallelVectors : GH_Component
+    public class RemoveFirstItem : GH_Component
     {
         /// <summary>
-        /// Initializes a new instance of the ParallelVectors class.
+        /// Initializes a new instance of the RemoveFirstItem class.
         /// </summary>
-        public ParallelVectors()
-          : base("Are Vectors Parallel", "Parallel",
-              "Checks if two vectors are parallel",
-              "Sasquatch", "Vector")
+        public RemoveFirstItem()
+          : base("Remove First Item", "ReFirst",
+              "Removes the first items from a list",
+              "Sasquatch", "Utilities")
         {
         }
 
@@ -23,9 +23,8 @@ namespace Sasquatch.InProgress
         /// </summary>
         protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
         {
-            pManager.AddPlaneParameter("Vector 1", "V1", "First plane to check against.", GH_ParamAccess.item);
-            pManager.AddPlaneParameter("Vector 2", "V2", "Second plane to check against.", GH_ParamAccess.item);
-            pManager.AddNumberParameter("Angle Tolerance", "A", "Angle tolerance in radians. Defaulst is document tolerance * 0.1", GH_ParamAccess.item, DocumentAngleTolerance());
+            pManager.AddGenericParameter("List", "L", "List to remove items from.", GH_ParamAccess.list);
+            pManager.AddIntegerParameter("Number of Items", "I", "Number of items to remove. Default is 1", GH_ParamAccess.item, 1);
         }
 
         /// <summary>
@@ -33,7 +32,7 @@ namespace Sasquatch.InProgress
         /// </summary>
         protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
         {
-            pManager.AddIntegerParameter("Relation", "R", "Relationship of vectors. 1 if parallel and co-directional. -1 if parallel but in opposite directions. 0 if not parallel", GH_ParamAccess.item);
+            pManager.AddGenericParameter("List", "L", "List with items removed.", GH_ParamAccess.list);
         }
 
         /// <summary>
@@ -42,18 +41,21 @@ namespace Sasquatch.InProgress
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void SolveInstance(IGH_DataAccess DA)
         {
-            var v1 = Vector3d.Unset;
-            if(!DA.GetData(0, ref v1)) return;
+            var list = new List<Object>();
+            if(!DA.GetDataList(0, list)) return;
 
-            var v2 = Vector3d.Unset;
-            if(!DA.GetData(1, ref v2)) return;
+            int items = 1;
+            if(!DA.GetData(1, ref items)) return;
 
-            double aTol = 0.01;
-            if(!DA.GetData(2, ref aTol)) return;
+            if (list.Count != 0 && list != null) {
+                if (list.Count < items)
+                {
+                    items = list.Count;
+                }
+                list.RemoveRange(0, items);
+            }
 
-            int relation = v1.IsParallelTo(v2, aTol);
-
-            DA.SetData(0, relation);
+            DA.SetDataList(0, list);
         }
 
         /// <summary>
@@ -65,7 +67,7 @@ namespace Sasquatch.InProgress
             {
                 //You can add image files to your project resources and access them like this:
                 // return Resources.IconForThisComponent;
-                return null;
+                return Properties.Resource.RemoveFirstItem;
             }
         }
 
@@ -74,7 +76,7 @@ namespace Sasquatch.InProgress
         /// </summary>
         public override Guid ComponentGuid
         {
-            get { return new Guid("7aa47a7f-0efb-48df-ab80-37445412b4af"); }
+            get { return new Guid("84566cf9-e04a-45ff-ba4c-3403d91b45a4"); }
         }
     }
 }
