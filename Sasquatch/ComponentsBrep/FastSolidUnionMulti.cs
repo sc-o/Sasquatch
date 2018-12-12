@@ -15,7 +15,7 @@ namespace Sasquatch
         public FastSolidUnionMulti()
           : base("Fast Solid Union", "FastSUnion",
               "Multi-Threaded Boolean Union. Not yet as optimized as the fast solid difference component.",
-              "Sasquatch", "Shape Edit")
+              "Sasquatch", "Brep")
         {
         }
 

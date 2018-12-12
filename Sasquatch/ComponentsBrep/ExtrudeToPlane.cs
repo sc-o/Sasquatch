@@ -17,7 +17,7 @@ namespace Sasquatch
         public ExtrudeToPlane()
           : base("Extrude to Plane", "ExtrudePl",
               "Extrude a curve or surface along vector until it reaches a plane.",
-              "Sasquatch", "Shape Edit")
+              "Sasquatch", "Brep")
         {
         }
 

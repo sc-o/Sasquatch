@@ -14,7 +14,7 @@ namespace Sasquatch.InProgress
         public ParallelPlanes()
           : base("Are Planes Parallel", "Parallel",
               "Checks if two planes are parallel",
-              "Sasquatch", "Utilities")
+              "Sasquatch", "Vector")
         {
         }
 

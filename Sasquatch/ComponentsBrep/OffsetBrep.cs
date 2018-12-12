@@ -15,7 +15,7 @@ namespace Sasquatch
         public OffsetBrep()
           : base("Offset Brep", "OffsetBrep",
               "Offsets a brep into an open or solid shell.",
-              "Sasquatch", "Shape Edit")
+              "Sasquatch", "Brep")
         {
         }
 

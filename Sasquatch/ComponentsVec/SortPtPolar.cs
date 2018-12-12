@@ -14,7 +14,7 @@ namespace Sasquatch
         public SortPtPolar()
           : base("Sort Points Polar", "SortPtPolar",
               "Sort points by polar angle relative to a plane.",
-              "Sasquatch", "Analysis")
+              "Sasquatch", "Vector")
         {
         }
 

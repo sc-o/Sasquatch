@@ -6,25 +6,26 @@ using Rhino.Geometry;
 
 namespace Sasquatch
 {
-    public class CurveIsPlanarTolerance : GH_Component
+    public class BrepIsSolid : GH_Component
     {
         /// <summary>
-        /// Initializes a new instance of the CurveIsPlanarTolerance class.
+        /// Initializes a new instance of the MyComponent1 class.
         /// </summary>
-        public CurveIsPlanarTolerance()
-          : base("Curve Is Planar Tolerance", "IsPlanar",
-              "Surface planarity check with a user-controlable tolerance.",
-              "Sasquatch", "Analysis")
+        public BrepIsSolid()
+          : base("Brep is Solid", "IsSolid",
+              "Checks if brep is a closed solid",
+              "Sasquatch", "Brep")
         {
         }
+
+        public override GH_Exposure Exposure => GH_Exposure.secondary;
 
         /// <summary>
         /// Registers all the input parameters for this component.
         /// </summary>
         protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
         {
-            pManager.AddCurveParameter("Curve", "C", "Curve to check", GH_ParamAccess.item);
-            pManager.AddNumberParameter("Tolerance", "T", "Tolerance of planar check. Default is document tolerance.", GH_ParamAccess.item, DocumentTolerance());
+            pManager.AddBrepParameter("Brep", "B", "Brep to check", GH_ParamAccess.item);
         }
 
         /// <summary>
@@ -32,8 +33,7 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
         {
-            pManager.AddBooleanParameter("Is Planar", "I", "True if surface is planar within tolerance.", GH_ParamAccess.item);
-            pManager.AddPlaneParameter("Plane", "P", "Curve plane if planar.", GH_ParamAccess.item);
+            pManager.AddBooleanParameter("Is Solid", "S", "Returns true if the given brep is a closed solid.", GH_ParamAccess.item);
         }
 
         /// <summary>
@@ -42,19 +42,10 @@ namespace Sasquatch
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void SolveInstance(IGH_DataAccess DA)
         {
-            Curve crv = null;
-            if(!DA.GetData(0, ref crv)) return;
+            Brep b = null;
+            if(!DA.GetData(0, ref b)) return;
 
-            double tol = 0.001;
-            if(!DA.GetData(1, ref tol)) return;
-
-            Plane plane = Plane.Unset;
-            bool planar = crv.TryGetPlane(out plane, tol);
-
-            DA.SetData(0, planar);
-
-            if (planar) DA.SetData(1, plane);
-            else DA.SetData(1, null);
+            DA.SetData(0, b.IsSolid);
         }
 
         /// <summary>
@@ -66,7 +57,7 @@ namespace Sasquatch
             {
                 //You can add image files to your project resources and access them like this:
                 // return Resources.IconForThisComponent;
-                return Properties.Resource.CurveIsPlanarTolerance;
+                return Properties.Resource.IsSolid;
             }
         }
 
@@ -75,7 +66,7 @@ namespace Sasquatch
         /// </summary>
         public override Guid ComponentGuid
         {
-            get { return new Guid("cdfa729b-a591-47fc-89e6-ada6ed6acc1a"); }
+            get { return new Guid("32341238-a2af-481e-b071-4dadc049a023"); }
         }
     }
 }

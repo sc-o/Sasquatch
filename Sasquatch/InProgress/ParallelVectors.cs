@@ -14,7 +14,7 @@ namespace Sasquatch.InProgress
         public ParallelVectors()
           : base("Are Vectors Parallel", "Parallel",
               "Checks if two vectors are parallel",
-              "Sasquatch", "Utilities")
+              "Sasquatch", "Vector")
         {
         }
 

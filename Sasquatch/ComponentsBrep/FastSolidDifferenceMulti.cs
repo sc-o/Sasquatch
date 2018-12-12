@@ -24,7 +24,7 @@ namespace Sasquatch
         public FastSolidDifferenceMulti()
           : base("Fast Solid Difference", "FastSDiff",
               "Multi-threaded boolean difference with inside-outside check",
-              "Sasquatch", "Shape Edit")
+              "Sasquatch", "Brep")
         {
             bb_cache = new Dictionary<Brep, BoundingBox>();
             strictBounding = true;

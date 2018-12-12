@@ -22,12 +22,14 @@ namespace Sasquatch
         public ClosestBrep()
           : base("Closest Brep", "ClosestB",
               "Find the closest Brep to a Point",
-              "Sasquatch", "Analysis")
+              "Sasquatch", "Brep")
         {
             bb_cache = new Dictionary<Brep, BoundingBox>();
             computeNormal = true;
             strictBounding = true;
         }
+
+        public override GH_Exposure Exposure => GH_Exposure.secondary;
 
         public override bool Write(GH_IWriter writer)
         {

@@ -65,9 +65,9 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Components\DocumentAngleTolerance.cs" />
-    <Compile Include="Components\DocumentTolerance.cs" />
-    <Compile Include="Components\DocumentUnits.cs" />
+    <Compile Include="ComponentsUtil\DocumentAngleTolerance.cs" />
+    <Compile Include="ComponentsUtil\DocumentTolerance.cs" />
+    <Compile Include="ComponentsUtil\DocumentUnits.cs" />
     <None Include="InProgress\Counter.cs" />
     <None Include="InProgress\GroupByRange.cs" />
     <None Include="InProgress\KMeans.cs" />
@@ -76,27 +76,31 @@
     <Compile Include="InProgress\BisectCurveCorners.cs" />
     <Compile Include="InProgress\ConnectCrvEnds.cs" />
     <Compile Include="InProgress\CoPlanar.cs" />
+    <None Include="InProgress\BisectBrepEdges.cs" />
+    <None Include="InProgress\CullCoPlanar.cs" />
+    <None Include="InProgress\CullCoVerticesBrep.cs" />
+    <Compile Include="InProgress\CullCoVerticesCrv.cs" />
     <Compile Include="InProgress\ParallelPlanes.cs" />
     <Compile Include="InProgress\ParallelVectors.cs" />
     <Compile Include="InProgress\RemoveFirstItem.cs" />
     <Compile Include="InProgress\RemoveLastItem.cs" />
     <Compile Include="SasquatchLicense.cs" />
-    <Compile Include="Components\ClosestBrep.cs" />
-    <Compile Include="Components\ConvexHullFromPlanes2D.cs" />
-    <Compile Include="Components\CurveIsPlanarTolerance.cs" />
-    <Compile Include="Components\ExtrudeToPlane.cs" />
-    <Compile Include="Components\FastSolidDifferenceMulti.cs" />
-    <Compile Include="Components\ConvexHullFromPlanesMulti.cs" />
-    <Compile Include="Components\FastMeshRayIntersect.cs" />
-    <Compile Include="Components\BrepIsSolid.cs" />
-    <Compile Include="Components\FastSolidIntersectMulti.cs" />
-    <Compile Include="Components\FastSolidUnionMulti.cs" />
-    <Compile Include="Components\FindReplaceText.cs" />
-    <Compile Include="Components\FlipCurveClockwise.cs" />
-    <Compile Include="Components\GroupDocObjects.cs" />
-    <Compile Include="Components\BrepIsSurface.cs" />
-    <Compile Include="Components\Null.cs" />
-    <Compile Include="Components\OffsetBrep.cs" />
+    <Compile Include="ComponentsBrep\ClosestBrep.cs" />
+    <Compile Include="ComponentsCrv\ConvexHullFromPlanes2D.cs" />
+    <Compile Include="ComponentsCrv\CurveIsPlanarTolerance.cs" />
+    <Compile Include="ComponentsBrep\ExtrudeToPlane.cs" />
+    <Compile Include="ComponentsBrep\FastSolidDifferenceMulti.cs" />
+    <Compile Include="ComponentsBrep\ConvexHullFromPlanesMulti.cs" />
+    <Compile Include="ComponentsVec\FastMeshRayIntersect.cs" />
+    <Compile Include="ComponentsBrep\BrepIsSolid.cs" />
+    <Compile Include="ComponentsBrep\FastSolidIntersectMulti.cs" />
+    <Compile Include="ComponentsBrep\FastSolidUnionMulti.cs" />
+    <Compile Include="ComponentsUtil\FindReplaceText.cs" />
+    <Compile Include="ComponentsCrv\FlipCurveClockwise.cs" />
+    <Compile Include="ComponentsUtil\GroupDocObjects.cs" />
+    <Compile Include="ComponentsBrep\BrepIsSurface.cs" />
+    <Compile Include="ComponentsUtil\Null.cs" />
+    <Compile Include="ComponentsBrep\OffsetBrep.cs" />
     <Compile Include="Properties\Resource.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -107,18 +111,18 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
-    <Compile Include="Components\RecordData.cs" />
-    <Compile Include="Components\RenameBlock.cs" />
-    <Compile Include="Components\SelectInDocument.cs" />
-    <Compile Include="Components\SortPtPolar.cs" />
-    <Compile Include="Components\SurfaceBorder.cs" />
-    <Compile Include="Components\SurfaceIsPlanarTolerance.cs" />
-    <Compile Include="Components\TakeScreenshot.cs" />
+    <Compile Include="ComponentsUtil\RecordData.cs" />
+    <Compile Include="ComponentsUtil\RenameBlock.cs" />
+    <Compile Include="ComponentsUtil\SelectInDocument.cs" />
+    <Compile Include="ComponentsVec\SortPtPolar.cs" />
+    <Compile Include="ComponentsBrep\SurfaceBorder.cs" />
+    <Compile Include="ComponentsBrep\SurfaceIsPlanarTolerance.cs" />
+    <Compile Include="ComponentsUtil\TakeScreenshot.cs" />
     <Compile Include="SasquatchInfo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Components\TextRegexSplit.cs" />
-    <Compile Include="Components\TrimWithPlane.cs" />
-    <Compile Include="Components\TrimWithManyPlanes.cs" />
+    <Compile Include="ComponentsUtil\TextRegexSplit.cs" />
+    <Compile Include="ComponentsBrep\TrimWithPlane.cs" />
+    <Compile Include="ComponentsBrep\TrimWithManyPlanes.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Properties\Resource.resx">
@@ -217,6 +221,7 @@
   <ItemGroup>
     <None Include="Resources\TextRegexSplit.png" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

@@ -14,9 +14,11 @@ namespace Sasquatch
         public SurfaceIsPlanarTolerance()
           : base("Surface Is Planar Tolerance", "IsPlanar",
               "Surface planarity check with a user-controlable tolerance.",
-              "Sasquatch", "Analysis")
+              "Sasquatch", "Brep")
         {
         }
+
+        public override GH_Exposure Exposure => GH_Exposure.secondary;
 
         /// <summary>
         /// Registers all the input parameters for this component.

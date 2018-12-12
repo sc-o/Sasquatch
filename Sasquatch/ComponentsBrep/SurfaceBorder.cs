@@ -15,7 +15,7 @@ namespace Sasquatch
         public SurfaceBorder()
           : base("Surface Border", "Border",
               "Gets the exterior border and all interior borders of a trimmed or untrimmed surface.",
-              "Sasquatch", "Analysis")
+              "Sasquatch", "Brep")
         {
         }
 

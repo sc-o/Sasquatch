@@ -6,17 +6,19 @@ using Rhino.Geometry;
 
 namespace Sasquatch
 {
-    public class BrepIsSolid : GH_Component
+    public class BrepIsSurface : GH_Component
     {
         /// <summary>
-        /// Initializes a new instance of the MyComponent1 class.
+        /// Initializes a new instance of the IsSurface class.
         /// </summary>
-        public BrepIsSolid()
-          : base("Brep is Solid", "IsSolid",
-              "Checks if brep is a closed solid",
-              "Sasquatch", "Analysis")
+        public BrepIsSurface()
+          : base("Brep is Surface", "IsSrf",
+              "Checks to see if a brep is a surface and if it is trimmed",
+              "Sasquatch", "Brep")
         {
         }
+
+        public override GH_Exposure Exposure => GH_Exposure.secondary;
 
         /// <summary>
         /// Registers all the input parameters for this component.
@@ -31,7 +33,8 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
         {
-            pManager.AddBooleanParameter("Is Solid", "S", "Returns true if the given brep is a closed solid.", GH_ParamAccess.item);
+            pManager.AddBooleanParameter("Is Surface", "S", "True if the brep is a surface", GH_ParamAccess.item);
+            pManager.AddBooleanParameter("Is Untrimmed Surface", "T", "True if the brep is an untrimmed surface", GH_ParamAccess.item);
         }
 
         /// <summary>
@@ -40,10 +43,12 @@ namespace Sasquatch
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void SolveInstance(IGH_DataAccess DA)
         {
-            Brep b = null;
-            if(!DA.GetData(0, ref b)) return;
+            Brep brep = null;
+            if(!DA.GetData(0, ref brep)) return;
 
-            DA.SetData(0, b.IsSolid);
+            DA.SetData(0, brep.Faces.Count == 1);
+
+            DA.SetData(1, brep.IsSurface);
         }
 
         /// <summary>
@@ -55,7 +60,7 @@ namespace Sasquatch
             {
                 //You can add image files to your project resources and access them like this:
                 // return Resources.IconForThisComponent;
-                return Properties.Resource.IsSolid;
+                return Properties.Resource.BrepIsSurface;
             }
         }
 
@@ -64,7 +69,7 @@ namespace Sasquatch
         /// </summary>
         public override Guid ComponentGuid
         {
-            get { return new Guid("32341238-a2af-481e-b071-4dadc049a023"); }
+            get { return new Guid("0fa6e520-6b9d-4c02-8bec-fffeed6bc093"); }
         }
     }
 }

@@ -14,7 +14,7 @@ namespace Sasquatch.InProgress
         public KMeansRecursive()
           : base("K-Means Recursive", "KMeansRecrs",
               "A recursive k-means solver with a maximum deviation check",
-              "Sasquatch", "In Progress")
+              "Sasquatch", "Utilities")
         {
         }
 

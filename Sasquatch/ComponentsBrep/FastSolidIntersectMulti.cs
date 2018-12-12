@@ -15,7 +15,7 @@ namespace Sasquatch
         public FastSolidIntersectMulti()
           : base("Fast Solid Intersect", "FastSInt",
               "Multi-Threaded Boolean Intersection. Not yet as optimized as the fast solid difference component.",
-              "Sasquatch", "Shape Edit")
+              "Sasquatch", "Brep")
         {
         }
 

@@ -14,7 +14,7 @@ namespace Sasquatch.InProgress
         public KMeans()
           : base("K-Means Clustering", "KMeans",
               "K-Means clustering using a set of user-defined clustering parameters.",
-              "Sasquatch", "In Progress")
+              "Sasquatch", "Utilities")
         {
         }
 

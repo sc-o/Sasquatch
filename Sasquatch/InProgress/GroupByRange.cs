@@ -14,7 +14,7 @@ namespace Sasquatch.InProgress
         public GroupByRange()
           : base("Group by Range", "GroupRange",
               "Groups a list of numeric data into the least number of groups where all members fall within a given range.",
-              "Sasquatch", "In Progress")
+              "Sasquatch", "Utilities")
         {
         }
 

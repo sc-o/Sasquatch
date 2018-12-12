@@ -21,7 +21,7 @@ namespace Sasquatch
         public FastMeshRayIntersect()
           : base("Fast Mesh-Ray Intersect", "FastMeshRay",
               "Multi-threaded mesh-ray intersection with bounding box check",
-              "Sasquatch", "Analysis")
+              "Sasquatch", "Vector")
         {
             bbCache = new Dictionary<Mesh, BoundingBox>();
             accurate = true;

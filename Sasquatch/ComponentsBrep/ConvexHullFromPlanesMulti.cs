@@ -19,7 +19,7 @@ namespace Sasquatch
         public ConvexHullFromPlanesMulti()
           : base("3D Convex Hull From Planes", "ConvHullPlMulti",
               "Brep convex hull from a collection of Planes",
-              "Sasquatch", "Shape Edit")
+              "Sasquatch", "Brep")
         {
         }
 

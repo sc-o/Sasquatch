@@ -14,7 +14,7 @@ namespace Sasquatch.InProgress
         public Counter()
           : base("Counter", "Counter",
               "Counts from one value to another, expiring the downstream solution on each iteration",
-              "Sasquatch", "In Progress")
+              "Sasquatch", "Utilities")
         {
         }
 

@@ -7,15 +7,15 @@ using Rhino.Geometry;
 
 namespace Sasquatch
 {
-    public class TrimWithPlane : GH_TaskCapableComponent<TrimWithPlane.SolveResults>
+    public class TrimWithManyPlanes : GH_TaskCapableComponent<TrimWithManyPlanes.SolveResults>
     {
         /// <summary>
-        /// Initializes a new instance of the TrimWithPlane class.
+        /// Initializes a new instance of the TrimWithPlanes class.
         /// </summary>
-        public TrimWithPlane()
-          : base("Trim With Plane", "TrimPl",
-              "Trim breps using a plane",
-              "Sasquatch", "Shape Edit")
+        public TrimWithManyPlanes()
+          : base("Trim With Many Planes", "TrimPlMany",
+              "Trim breps using set of planes",
+              "Sasquatch", "Brep")
         {
         }
 
@@ -25,7 +25,7 @@ namespace Sasquatch
         protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
         {
             pManager.AddBrepParameter("Brep", "B", "Brep to trim.", GH_ParamAccess.item);
-            pManager.AddPlaneParameter("Plane", "P", "Plane to trim brep with.", GH_ParamAccess.item);
+            pManager.AddPlaneParameter("Planes", "P", "Planes to trim brep with.", GH_ParamAccess.list);
             pManager.AddBooleanParameter("Plane Direction", "D", "True keeps geometry in negative direction of plane, False keeps geometry in positive direction.", GH_ParamAccess.item, true);
             pManager.AddBooleanParameter("Cap", "C", "True to cap geometry after trimming. Only caps solid geometry.", GH_ParamAccess.item, true);
             pManager.AddNumberParameter("Tolerance", "T", "Optional trim tolerance. Defaults to document tolerance.", GH_ParamAccess.item, DocumentTolerance());
@@ -44,13 +44,19 @@ namespace Sasquatch
             public List<Brep> Trimmed { get; set; }
         }
 
-        private static SolveResults ComputeTrim(Brep brep, Plane plane, bool direction, bool cap, double tolerance)
+        private static SolveResults ComputeTrim(Brep brep, List<Plane> planes, bool direction, bool cap, double tolerance)
         {
             SolveResults result = new SolveResults();
 
             if (!direction)
             {
-                plane.Flip();
+                var flippedPlanes = new List<Plane>();
+                foreach (var plane in planes)
+                {
+                    plane.Flip();
+                    flippedPlanes.Add(plane);
+                }
+                planes = flippedPlanes;
             }
 
             bool trueCap = false;
@@ -61,34 +67,37 @@ namespace Sasquatch
                 brep
             };
 
-
-            var resultList = new List<Brep>();
-            foreach (var b in brepList)
+            foreach(var plane in planes)
             {
-                var tempResults = b.Trim(plane, tolerance);
-
-                //if plane does not intersect brep, no results will be output. check to see what side of the plane the original brep is on to see if it should be retained.
-                if(tempResults.Length == 0)
+                var resultList = new List<Brep>();
+                foreach(var b in brepList)
                 {
-                    var testPt = b.Edges[0].PointAtStart;
-                    if(plane.DistanceTo(testPt) <= tolerance) tempResults = new Brep[] { b };
-                }
+                    var tempResults = b.Trim(plane, tolerance);
 
-                //add to results if cap is off, perform capping if cap is on.
-                if (!trueCap) resultList.AddRange(tempResults);
-                else
-                {
-                    foreach (var tempResult in tempResults)
+                    //if plane does not intersect brep, no results will be output. check to see what side of the plane the original brep is on to see if it should be retained.
+                    if (tempResults.Length == 0)
                     {
-                        var cappedResult = tempResult.CapPlanarHoles(tolerance);
-                        if (cappedResult != null) resultList.Add(cappedResult);
-                        else resultList.Add(tempResult);
+                        var testPt = b.Edges[0].PointAtStart;
+                        if (plane.DistanceTo(testPt) <= tolerance) tempResults = new Brep[] { b };
                     }
-                }
 
+                    //add to results if cap is off, perform capping if cap is on.
+                    if (!trueCap) resultList.AddRange(tempResults);
+                    else
+                    {
+                        foreach (var tempResult in tempResults)
+                        {
+                            var cappedResult = tempResult.CapPlanarHoles(tolerance);
+                            if (cappedResult != null) resultList.Add(cappedResult);
+                            else resultList.Add(tempResult);
+                        }
+                    }
+
+                }
+                brepList = new List<Brep>(resultList);
             }
 
-            result.Trimmed = resultList;
+            result.Trimmed = brepList;
             return result;
         }
 
@@ -101,10 +110,10 @@ namespace Sasquatch
             if (InPreSolve)
             {
                 var brep = new Brep();
-                //DA.GetData(0, ref brep);
+                //if(!DA.GetData(0, ref brep)) return;
 
-                var plane = new Plane();
-                //DA.GetData(1, ref plane);
+                var planes = new List<Plane>();
+                //if(!DA.GetDataList(1, planes)) return;
 
                 var direction = true;
                 //DA.GetData(2, ref direction);
@@ -116,9 +125,9 @@ namespace Sasquatch
                 //DA.GetData(4, ref tolerance);
 
                 Task<SolveResults> task = null;
-                if (DA.GetData(0, ref brep) && DA.GetData(1, ref plane) && DA.GetData(2, ref direction) && DA.GetData(3, ref cap) && DA.GetData(4, ref tolerance))
+                if (DA.GetData(0, ref brep) && DA.GetDataList(1, planes) && DA.GetData(2, ref direction) && DA.GetData(3, ref cap) && DA.GetData(4, ref tolerance))
                 {
-                    task = Task.Run(() => ComputeTrim(brep, plane, direction, cap, tolerance), CancelToken);
+                    task = Task.Run(() => ComputeTrim(brep, planes, direction, cap, tolerance), CancelToken);
                 }
                 TaskList.Add(task);
                 return;
@@ -129,8 +138,8 @@ namespace Sasquatch
                 var brep = new Brep();
                 if (!DA.GetData(0, ref brep)) return;
 
-                var plane = new Plane();
-                if (!DA.GetData(1, ref plane)) return;
+                var planes = new List<Plane>();
+                if (!DA.GetDataList(1, planes)) return;
 
                 var direction = true;
                 if(!DA.GetData(2, ref direction)) return;
@@ -141,10 +150,10 @@ namespace Sasquatch
                 var tolerance = DocumentTolerance();
                 if(!DA.GetData(4, ref tolerance)) return;
 
-                result = ComputeTrim(brep, plane, direction, cap, tolerance);
+                result = ComputeTrim(brep, planes, direction, cap, tolerance);
             }
 
-            if (result != null)
+            if(result != null)
             {
                 DA.SetDataList(0, result.Trimmed);
             }
@@ -159,7 +168,7 @@ namespace Sasquatch
             {
                 //You can add image files to your project resources and access them like this:
                 // return Resources.IconForThisComponent;
-                return Properties.Resource.TrimWithPlane;
+                return Properties.Resource.TrimWithPlanes;
             }
         }
 
@@ -168,7 +177,7 @@ namespace Sasquatch
         /// </summary>
         public override Guid ComponentGuid
         {
-            get { return new Guid("a725d81b-2e91-429f-af46-152f07c50617"); }
+            get { return new Guid("6a5517ae-7b08-4e29-bec9-7247ed844351"); }
         }
     }
 }

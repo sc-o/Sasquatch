@@ -14,7 +14,7 @@ namespace Sasquatch.InProgress
         public CoPlanar()
           : base("Co-Planar", "CoPln",
               "Checks if two planes are co-planar.",
-              "Sasquatch", "Utilities")
+              "Sasquatch", "Vector")
         {
         }
 
