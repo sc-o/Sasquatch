@@ -18,7 +18,7 @@ namespace Sasquatch
             get
             {
                 //Return a 24x24 pixel bitmap to represent this GHA library.
-                return null;
+                return Properties.Resource.Sasquatch;
             }
         }
         public override string Description
@@ -26,7 +26,7 @@ namespace Sasquatch
             get
             {
                 //Return a short string describing the purpose of this GHA library.
-                return "Assorted Tools for Grasshopper created by SHoP Architects";
+                return "Assorted general-purpose tools for Grasshopper";
             }
         }
         public override Guid Id
