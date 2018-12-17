@@ -215,7 +215,7 @@ namespace Sasquatch
                 var wrapped_breps = new List<GH_Brep>();
                 //if(!DA.GetDataList(1, wrapped_breps)) return;
                 
-                double tol = DocumentTolerance();
+                double tol = 0.001;
                 //DA.GetData(2, ref tol);
 
                 Task<SolveResults> task = null;

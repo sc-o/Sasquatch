@@ -32,15 +32,15 @@ namespace Sasquatch
 
         public override bool Write(GH_IWriter writer)
         {
-            writer.SetBoolean("strictFastSolidDiff", strictBounding);
-            writer.SetBoolean("trueIntFastSolidDiff", trueIntersection);
+            writer.SetBoolean("strictFastSolidInt", strictBounding);
+            writer.SetBoolean("trueIntFastSolidInt", trueIntersection);
             return base.Write(writer);
         }
 
         public override bool Read(GH_IReader reader)
         {
-            reader.TryGetBoolean("strictFastSolidDiff", ref strictBounding);
-            reader.TryGetBoolean("trueIntFastSolidDiff", ref trueIntersection);
+            reader.TryGetBoolean("strictFastSolidInt", ref strictBounding);
+            reader.TryGetBoolean("trueIntFastSolidInt", ref trueIntersection);
             return base.Read(reader);
         }
 
@@ -180,7 +180,7 @@ namespace Sasquatch
 
                 var setB_wrapped = new List<GH_Brep>();
 
-                double tol = DocumentTolerance();
+                double tol = 0.001;
 
                 Task<SolveResults> task = null;
 
