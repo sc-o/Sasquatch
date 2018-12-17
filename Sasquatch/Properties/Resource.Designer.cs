@@ -353,6 +353,16 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Sasquatch16x16 {
+            get {
+                object obj = ResourceManager.GetObject("Sasquatch16x16", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap SelectObjects {
             get {
                 object obj = ResourceManager.GetObject("SelectObjects", resourceCulture);

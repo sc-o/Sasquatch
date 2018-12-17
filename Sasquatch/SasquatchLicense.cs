@@ -8,6 +8,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
+using Grasshopper;
 using Grasshopper.Kernel;
 
 namespace Sasquatch
@@ -25,6 +26,8 @@ namespace Sasquatch
 
         public override GH_LoadingInstruction PriorityLoad()
         {
+            Instances.ComponentServer.AddCategoryIcon("Sasquatch", Properties.Resource.Sasquatch16x16);
+
             if (LimitedLicense) {
                 DateTime netTime = DateTime.MaxValue;
 
