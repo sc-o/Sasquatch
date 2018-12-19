@@ -51,7 +51,7 @@ namespace Sasquatch
             if(!DA.GetData(1, ref plane)) return;
 
             List<Object> values = new List<Object>();
-            if(!DA.GetDataList(2, values)) return;
+            DA.GetDataList(2, values);
 
             List<double> polarAngles = new List<double>();
             foreach (Point3d point in points) {
@@ -64,7 +64,7 @@ namespace Sasquatch
             Array.Sort(angleArray, pointArray);
             DA.SetDataList(0, pointArray);
 
-            if(values.Count == points.Count)
+            if(values != null && values.Count == points.Count)
             {
                 Object[] valueArray = values.ToArray();
                 angleArray = polarAngles.ToArray();
