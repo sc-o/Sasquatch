@@ -65,6 +65,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="InProgress\ClosestPointToBrep.cs" />
     <Compile Include="ComponentsUtil\DocumentAngleTolerance.cs" />
     <Compile Include="ComponentsUtil\DocumentTolerance.cs" />
     <Compile Include="ComponentsUtil\DocumentUnits.cs" />
@@ -85,6 +86,7 @@
     <Compile Include="ComponentsVec\ParallelVectors.cs" />
     <Compile Include="ComponentsUtil\RemoveFirstItem.cs" />
     <Compile Include="ComponentsUtil\RemoveLastItem.cs" />
+    <Compile Include="InProgress\FindAllItems.cs" />
     <Compile Include="SasquatchLicense.cs" />
     <Compile Include="ComponentsBrep\ClosestBrep.cs" />
     <Compile Include="ComponentsCrv\ConvexHullFromPlanes2D.cs" />
