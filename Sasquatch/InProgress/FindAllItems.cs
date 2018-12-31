@@ -3,7 +3,9 @@ using System.Collections.Generic;
 
 using Grasshopper.Kernel;
 using Grasshopper.Kernel.Types;
+using Grasshopper.Kernel.Data;
 using Rhino.Geometry;
+using System.Drawing;
 
 namespace Sasquatch
 {
@@ -44,11 +46,25 @@ namespace Sasquatch
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void SolveInstance(IGH_DataAccess DA)
         {
-            var objs = new List<IGH_Goo>();
-            if(!DA.GetDataList(0, objs)) return;
+            var goos = new List<IGH_Goo>();
+            if(!DA.GetDataList(0, goos)) return;
 
             IGH_Goo item = null;
             if(!DA.GetData(1, ref item)) return;
+
+            var objs = new List<Object>();
+
+            foreach(IGH_Goo goo in goos)
+            {
+                if (goo.CastTo<bool>(out var bt)) objs.Add(bt);
+                else if (goo.CastTo<int>(out var it)) objs.Add(it);
+                else if (goo.CastTo<double>(out var dt)) objs.Add(dt);
+                else if (goo.CastTo<Complex>(out var ct)) objs.Add(ct);
+                else if (goo.CastTo<string>(out var st)) objs.Add(st);
+                else if (goo.CastTo<DateTime>(out var dtt)) objs.Add(dtt);
+                else if (goo.CastTo<Color>(out var cot)) objs.Add(cot);
+                else if (goo.CastTo<Guid>(out var gt)) objs.Add(gt);
+            }
 
             var indeces = new List<int>();
 
@@ -74,7 +90,7 @@ namespace Sasquatch
             {
                 //You can add image files to your project resources and access them like this:
                 // return Resources.IconForThisComponent;
-                return null;
+                return Properties.Resource.FindAllItems;
             }
         }
 
