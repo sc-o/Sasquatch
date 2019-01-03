@@ -6,6 +6,7 @@ using Grasshopper.Kernel.Types;
 using Grasshopper.Kernel.Data;
 using Rhino.Geometry;
 using System.Drawing;
+using System.Reflection;
 
 namespace Sasquatch
 {
@@ -49,29 +50,18 @@ namespace Sasquatch
             var goos = new List<IGH_Goo>();
             if(!DA.GetDataList(0, goos)) return;
 
-            IGH_Goo item = null;
-            if(!DA.GetData(1, ref item)) return;
+            IGH_Goo itemGoo = null;
+            if(!DA.GetData(1, ref itemGoo)) return;
 
-            var objs = new List<Object>();
-
-            foreach(IGH_Goo goo in goos)
-            {
-                if (goo.CastTo<bool>(out var bt)) objs.Add(bt);
-                else if (goo.CastTo<int>(out var it)) objs.Add(it);
-                else if (goo.CastTo<double>(out var dt)) objs.Add(dt);
-                else if (goo.CastTo<Complex>(out var ct)) objs.Add(ct);
-                else if (goo.CastTo<string>(out var st)) objs.Add(st);
-                else if (goo.CastTo<DateTime>(out var dtt)) objs.Add(dtt);
-                else if (goo.CastTo<Color>(out var cot)) objs.Add(cot);
-                else if (goo.CastTo<Guid>(out var gt)) objs.Add(gt);
-            }
+            var item = ConvertGoo(itemGoo);
 
             var indeces = new List<int>();
 
-            if (objs.Count > 0) {
-                for (int i = 0; i < objs.Count; i++)
+            if (goos.Count > 0) {
+                for (int i = 0; i < goos.Count; i++)
                 {
-                    if (objs[i] == item)
+                    var obj = ConvertGoo(goos[i]);
+                    if (obj.GetType() == item.GetType() && obj == item)
                     {
                         indeces.Add(i);
                     }
@@ -79,6 +69,23 @@ namespace Sasquatch
             }
 
             DA.SetDataList(0, indeces);
+        }
+
+        public dynamic ConvertGoo(IGH_Goo goo)
+        {
+            dynamic item;
+
+            if (goo.CastTo<bool>(out var bt2)) item = bt2;
+            else if (goo.CastTo<int>(out var it2)) item = it2;
+            else if (goo.CastTo<double>(out var dt2)) item = dt2;
+            else if (goo.CastTo<Complex>(out var ct2)) item = ct2;
+            else if (goo.CastTo<string>(out var st2)) item = st2;
+            else if (goo.CastTo<DateTime>(out var dtt2)) item = dtt2;
+            else if (goo.CastTo<Color>(out var cot2)) item = cot2;
+            else if (goo.CastTo<Guid>(out var gt2)) item = gt2;
+            else item = goo;
+
+            return item;
         }
 
         /// <summary>
