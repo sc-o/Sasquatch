@@ -75,6 +75,8 @@ namespace Sasquatch
         {
             dynamic item;
 
+            //goo.CastTo<Object>(out var obj);
+            
             if (goo.CastTo<bool>(out var bt2)) item = bt2;
             else if (goo.CastTo<int>(out var it2)) item = it2;
             else if (goo.CastTo<double>(out var dt2)) item = dt2;
