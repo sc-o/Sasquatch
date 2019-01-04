@@ -87,7 +87,8 @@
     <Compile Include="ComponentsVec\ParallelVectors.cs" />
     <Compile Include="ComponentsUtil\RemoveFirstItem.cs" />
     <Compile Include="ComponentsUtil\RemoveLastItem.cs" />
-    <Compile Include="InProgress\FindAllItems.cs" />
+    <Compile Include="ComponentsUtil\FindAllItems.cs" />
+    <Compile Include="InProgress\FilletEdgesMulti.cs" />
     <Compile Include="SasquatchLicense.cs" />
     <Compile Include="ComponentsBrep\ClosestBrep.cs" />
     <Compile Include="ComponentsCrv\ConvexHullFromPlanes2D.cs" />
