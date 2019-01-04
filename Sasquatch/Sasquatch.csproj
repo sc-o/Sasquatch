@@ -88,7 +88,7 @@
     <Compile Include="ComponentsUtil\RemoveFirstItem.cs" />
     <Compile Include="ComponentsUtil\RemoveLastItem.cs" />
     <Compile Include="ComponentsUtil\FindAllItems.cs" />
-    <Compile Include="InProgress\FilletEdgesMulti.cs" />
+    <Compile Include="ComponentsBrep\FilletEdgesMulti.cs" />
     <Compile Include="SasquatchLicense.cs" />
     <Compile Include="ComponentsBrep\ClosestBrep.cs" />
     <Compile Include="ComponentsCrv\ConvexHullFromPlanes2D.cs" />
@@ -259,6 +259,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\FindAllItems.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\FilletEdgesMulti.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

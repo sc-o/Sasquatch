@@ -14,8 +14,8 @@ namespace Sasquatch
         /// Initializes a new instance of the FilletEdgesMulti class.
         /// </summary>
         public FilletEdgesMulti()
-          : base("Fillet Edges Multi", "FilEdgeMulti",
-              "Multi-Threaded Edge Fillet",
+          : base("Fillet Edges Variable", "FilEdgeVar",
+              "Multi-Threaded Varialbe Edge Fillet",
               "Sasquatch", "Brep")
         {
         }
@@ -27,12 +27,12 @@ namespace Sasquatch
         {
             pManager.AddBrepParameter("Shape", "S", "Shape to fillet.", GH_ParamAccess.item);
             pManager.AddIntegerParameter("Edge Indeces", "I", "Indices of edges to fillet.", GH_ParamAccess.list);
-            pManager.AddNumberParameter("Start Radii", "S", "Radii of fillet at start of edge for each edge.", GH_ParamAccess.list);
-            pManager.AddNumberParameter("End Radii", "E", "Radii of fillet at end of edge for each edge. If no value is input, the start radii will be used", GH_ParamAccess.list);
+            pManager.AddNumberParameter("Start Radii", "R1", "Radii of fillet at start of edge for each edge.", GH_ParamAccess.list);
+            pManager.AddNumberParameter("End Radii", "R2", "Radii of fillet at end of edge for each edge. If no value is input, the start radii will be used", GH_ParamAccess.list);
             pManager.AddIntegerParameter("Blend Type", "B", "Blend type to use for filleting. 0 = Chamfer, 1 = Fillet, 2 = Blend.", GH_ParamAccess.item, 1);
             pManager.AddIntegerParameter("Rail Type", "R", "Rail type to used for filleting. 0 = Distance From Edge, 1 = Rolling Ball, 2 = Distance Between Rails.", GH_ParamAccess.item, 1);
             pManager.AddNumberParameter("Tolerance", "T", "Absolute tolerance. Default is document tolerance.", GH_ParamAccess.item, DocumentTolerance());
-            pManager[4].Optional = true;
+            pManager[3].Optional = true;
         }
 
         /// <summary>
@@ -40,18 +40,61 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
         {
-            pManager.AddBrepParameter("Shape", "S", "Filleted Shape.", GH_ParamAccess.item);
+            pManager.AddBrepParameter("Shape", "S", "Filleted Shape.", GH_ParamAccess.list);
         }
 
         public class SolveResults
         {
-            public Brep Fillet { get; set; }
+            public Brep[] Fillet { get; set; }
         }
 
         private static SolveResults ComputeFillet(Brep brep, List<int> edgeIndices, List<double> startRadii, List<double> endRadii, int blendType, int railType, double tolerance)
         {
             SolveResults results = new SolveResults();
-            
+
+            var edgeIndicesTemp = new List<int>(edgeIndices);
+            foreach (int i in edgeIndicesTemp) {
+                if(brep.Edges.Count <= i || brep.Edges[i].AdjacentFaces().Length != 2)
+                {
+                    edgeIndices.Remove(i);
+                }
+            }
+
+            if (edgeIndices.Count != startRadii.Count)
+            {
+                if(edgeIndices.Count < startRadii.Count)
+                {
+                    startRadii.RemoveRange(edgeIndices.Count, startRadii.Count - edgeIndices.Count);
+                }
+                else if(edgeIndices.Count > startRadii.Count)
+                {
+                    var addItem = startRadii[startRadii.Count - 1];
+                    var addCount = edgeIndices.Count - startRadii.Count;
+                    for (int i = 0; i < addCount; i++)
+                    {
+                        startRadii.Add(addItem);
+                    }
+                }
+            }
+
+            if (startRadii.Count != endRadii.Count)
+            {
+                if (startRadii.Count < endRadii.Count)
+                {
+                    endRadii.RemoveRange(startRadii.Count, endRadii.Count - startRadii.Count);
+                }
+                else if (startRadii.Count > endRadii.Count)
+                {
+                    var addItem = endRadii[endRadii.Count - 1];
+                    var addCount = startRadii.Count - endRadii.Count;
+                    for (int i = 0; i < addCount; i++)
+                    {
+                        endRadii.Add(addItem);
+                    }
+                }
+            }
+
+            results.Fillet = Brep.CreateFilletEdges(brep, edgeIndices, startRadii, endRadii, (BlendType)blendType, (RailType)railType, tolerance);
 
             return results;
         }
@@ -113,7 +156,7 @@ namespace Sasquatch
 
             if (result != null)
             {
-                DA.SetData(0, result.Fillet);
+                DA.SetDataList(0, result.Fillet);
             }
         }
 
@@ -126,7 +169,7 @@ namespace Sasquatch
             {
                 //You can add image files to your project resources and access them like this:
                 // return Resources.IconForThisComponent;
-                return null;
+                return Properties.Resource.FilletEdgesMulti;
             }
         }
 
