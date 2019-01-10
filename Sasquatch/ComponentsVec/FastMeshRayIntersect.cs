@@ -282,7 +282,19 @@ namespace Sasquatch
         protected override void AfterSolveInstance()
         {
             base.AfterSolveInstance();
-            bbCache.Clear();
+            bbCache = new Dictionary<Mesh, BoundingBox>();
+        }
+
+        protected override void BeforeSolveInstance()
+        {
+            base.BeforeSolveInstance();
+            bbCache = new Dictionary<Mesh, BoundingBox>();
+        }
+
+        protected override void ValuesChanged()
+        {
+            base.ValuesChanged();
+            bbCache = new Dictionary<Mesh, BoundingBox>();
         }
 
         public class PreRay

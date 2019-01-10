@@ -305,7 +305,19 @@ namespace Sasquatch
         protected override void AfterSolveInstance()
         {
             base.AfterSolveInstance();
-            bb_cache.Clear();
+            bb_cache = new Dictionary<Brep, BoundingBox>();
+        }
+
+        protected override void BeforeSolveInstance()
+        {
+            base.BeforeSolveInstance();
+            bb_cache = new Dictionary<Brep, BoundingBox>();
+        }
+
+        protected override void ValuesChanged()
+        {
+            base.ValuesChanged();
+            bb_cache = new Dictionary<Brep, BoundingBox>();
         }
 
         private enum Relation

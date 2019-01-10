@@ -14,6 +14,7 @@ namespace Sasquatch
     public class FastSolidDifferenceMulti : GH_TaskCapableComponent<FastSolidDifferenceMulti.SolveResults>
     {
         Dictionary<Brep, BoundingBox> bb_cache;
+        public bool computeBB;
         public bool strictBounding;
         public bool trueIntersection;
         public bool retainBB;
@@ -27,6 +28,7 @@ namespace Sasquatch
               "Sasquatch", "Brep")
         {
             bb_cache = new Dictionary<Brep, BoundingBox>();
+            computeBB = true;
             strictBounding = true;
             trueIntersection = false;
             retainBB = true;
@@ -34,6 +36,7 @@ namespace Sasquatch
 
         public override bool Write(GH_IWriter writer)
         {
+            writer.SetBoolean("computeBBFastSolidDiff", computeBB);
             writer.SetBoolean("strictFastSolidDiff", strictBounding);
             writer.SetBoolean("trueIntFastSolidDiff", trueIntersection);
             writer.SetBoolean("retainFastSolidDiff", retainBB);
@@ -42,6 +45,7 @@ namespace Sasquatch
 
         public override bool Read(GH_IReader reader)
         {
+            reader.TryGetBoolean("computeBBFastSolidDiff", ref computeBB);
             reader.TryGetBoolean("strictFastSolidDiff", ref strictBounding);
             reader.TryGetBoolean("trueIntFastSolidDiff", ref trueIntersection);
             reader.TryGetBoolean("retainFastSolidDiff", ref retainBB);
@@ -51,12 +55,21 @@ namespace Sasquatch
         public override void AppendAdditionalMenuItems(ToolStripDropDown menu)
         {
             base.AppendAdditionalMenuItems(menu);
+            ToolStripMenuItem computeBBMenuItem = Menu_AppendItem(menu, "Compute Bounding Boxes", Menu_ComputeClicked, true, computeBB);
             ToolStripMenuItem boundingMenuItem = Menu_AppendItem(menu, "Accurate Bounding Boxes", Menu_BoundingClicked, true, strictBounding);
             ToolStripMenuItem strictIntMenuItem = Menu_AppendItem(menu, "Strict Intersection Check", Menu_IntersectionClicked, true, trueIntersection);
             ToolStripMenuItem retainMenuItem = Menu_AppendItem(menu, "Recompute Bounds of Cut Objects", Menu_RetainBBClicked, true, !retainBB);
+            computeBBMenuItem.ToolTipText = "When checked computes bonding boxes to see if they intersect before performing boolean. If the breps are known to intersect, uncheck this for faster calculations.";
             boundingMenuItem.ToolTipText = "When checked computes accurate bounding boxes to check if boolean difference computing should occur. Unchecking computes loose bounding boxes, which may be faster in some siuations.";
             strictIntMenuItem.ToolTipText = "When checked computes if objects truly intersect before computing boolean difference. May speed up calculations in certain cases.";
             retainMenuItem.ToolTipText = "When checked the bounding box is recomputed every time an object is cut by another object. May speed up calculations in certain cases.";
+        }
+
+        private void Menu_ComputeClicked(Object sender, EventArgs e)
+        {
+            this.RecordUndoEvent("Compute Bounding");
+            computeBB = !computeBB;
+            this.ExpireSolution(true);
         }
 
         private void Menu_BoundingClicked(Object sender, EventArgs e)
@@ -122,7 +135,7 @@ namespace Sasquatch
             public List<BrepBB> Subtracted { get; set; }
         }
 
-        private static SolveResults ComputeDifference(BrepBB subtractFrom, List<BrepBB> subtractWith, double tolerance, bool strict, bool accurate, bool retainBB)
+        private static SolveResults ComputeDifference(BrepBB subtractFrom, List<BrepBB> subtractWith, double tolerance, bool strict, bool accurate, bool retainBB, bool useBB)
         {
             SolveResults results = new SolveResults
             {
@@ -141,7 +154,7 @@ namespace Sasquatch
                         List<BrepBB> tempResults = new List<BrepBB>(results.Subtracted);
                         foreach (BrepBB result in results.Subtracted)
                         {
-                            if (strict)
+                            if (useBB && strict)
                             {
                                 Relation relation = BrepBrep(cutter.Brep, cutter.BoundingBox, result.Brep, result.BoundingBox);
                                 if (relation == Relation.Inside)
@@ -168,7 +181,7 @@ namespace Sasquatch
                             }
                             else
                             {
-                                if (!Excludes(result.BoundingBox, cutter.BoundingBox))
+                                if (!useBB || !Excludes(result.BoundingBox, cutter.BoundingBox))
                                 {
                                     tempResults.Remove(result);
                                     Brep[] tempResult = Brep.CreateBooleanDifference(result.Brep, cutter.Brep, tolerance);
@@ -234,21 +247,28 @@ namespace Sasquatch
                     {
                         foreach (Brep brep in subtractWithTemp)
                         {
-                            if (bb_cache.ContainsKey(brep))
+                            if (computeBB)
                             {
-                                subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
+                                if (bb_cache.ContainsKey(brep))
+                                {
+                                    subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
+                                }
+                                else
+                                {
+                                    BoundingBox box = brep.GetBoundingBox(accurate);
+                                    subtractWith.Add(new BrepBB(brep, box));
+                                    bb_cache.Add(brep, box);
+                                }
                             }
                             else
                             {
-                                BoundingBox box = brep.GetBoundingBox(accurate);
-                                subtractWith.Add(new BrepBB(brep, box));
-                                bb_cache.Add(brep, box);
+                                subtractWith.Add(new BrepBB(brep, BoundingBox.Unset));
                             }
                         }
                     }
 
                     //Queue up the task
-                    task = Task.Run(() => ComputeDifference(subtractFrom, subtractWith, tol, strict, accurate, retainBB), CancelToken);
+                    task = Task.Run(() => ComputeDifference(subtractFrom, subtractWith, tol, strict, accurate, retainBB, computeBB), CancelToken);
                 }
                 TaskList.Add(task);
                 return;
@@ -278,21 +298,28 @@ namespace Sasquatch
                 {
                     foreach (Brep brep in subtractWithTemp)
                     {
-                        if (bb_cache.ContainsKey(brep))
+                        if (computeBB)
                         {
-                            subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
+                            if (bb_cache.ContainsKey(brep))
+                            {
+                                subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
+                            }
+                            else
+                            {
+                                BoundingBox box = brep.GetBoundingBox(accurate);
+                                subtractWith.Add(new BrepBB(brep, box));
+                                bb_cache.Add(brep, box);
+                            }
                         }
                         else
                         {
-                            BoundingBox box = brep.GetBoundingBox(accurate);
-                            subtractWith.Add(new BrepBB(brep, box));
-                            bb_cache.Add(brep, box);
+                            subtractWith.Add(new BrepBB(brep, BoundingBox.Unset));
                         }
                     }
                 }
 
                 //Compute results on given data
-                result = ComputeDifference(subtractFrom, subtractWith, tol, strict, accurate, retainBB);
+                result = ComputeDifference(subtractFrom, subtractWith, tol, strict, accurate, retainBB, computeBB);
             }
 
             //Set output data
@@ -310,7 +337,19 @@ namespace Sasquatch
         protected override void AfterSolveInstance()
         {
             base.AfterSolveInstance();
-            bb_cache.Clear();
+            bb_cache = new Dictionary<Brep, BoundingBox>();
+        }
+
+        protected override void BeforeSolveInstance()
+        {
+            base.BeforeSolveInstance();
+            bb_cache = new Dictionary<Brep, BoundingBox>();
+        }
+
+        protected override void ValuesChanged()
+        {
+            base.ValuesChanged();
+            bb_cache = new Dictionary<Brep, BoundingBox>();
         }
 
         private enum Relation
