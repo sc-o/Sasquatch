@@ -15,7 +15,7 @@ namespace Sasquatch
         /// </summary>
         public FilletEdgesMulti()
           : base("Fillet Edges Variable", "FilEdgeVar",
-              "Multi-Threaded Varialbe Edge Fillet",
+              "Multi-Threaded Variable Edge Fillet",
               "Sasquatch", "Brep")
         {
         }
