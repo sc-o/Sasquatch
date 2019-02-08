@@ -66,6 +66,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="InProgress\TrimCrvPlaneMany.cs" />
     <None Include="InProgress\ClosestPointToBrep.cs" />
     <Compile Include="ComponentsUtil\DocumentAngleTolerance.cs" />
     <Compile Include="ComponentsUtil\DocumentTolerance.cs" />
