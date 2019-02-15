@@ -333,6 +333,16 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap PrintToPDF {
+            get {
+                object obj = ResourceManager.GetObject("PrintToPDF", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap RecordData {
             get {
                 object obj = ResourceManager.GetObject("RecordData", resourceCulture);
@@ -456,6 +466,26 @@ namespace Sasquatch.Properties {
         internal static System.Drawing.Bitmap TextRegexSplit {
             get {
                 object obj = ResourceManager.GetObject("TextRegexSplit", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap TrimCurvePlane {
+            get {
+                object obj = ResourceManager.GetObject("TrimCurvePlane", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap TrimCurvePlaneMany {
+            get {
+                object obj = ResourceManager.GetObject("TrimCurvePlaneMany", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

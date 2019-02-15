@@ -41,6 +41,9 @@
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="itextsharp, Version=5.5.13.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13\lib\itextsharp.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -66,7 +69,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="InProgress\TrimCrvPlaneMany.cs" />
+    <Compile Include="ComponentsCrv\TrimCrvPlaneMany.cs" />
+    <Compile Include="ComponentsCrv\TrimCurvePlane.cs" />
     <None Include="InProgress\ClosestPointToBrep.cs" />
     <Compile Include="ComponentsUtil\DocumentAngleTolerance.cs" />
     <Compile Include="ComponentsUtil\DocumentTolerance.cs" />
@@ -91,7 +95,7 @@
     <Compile Include="ComponentsUtil\FindAllItems.cs" />
     <Compile Include="ComponentsBrep\FilletEdgesMulti.cs" />
     <Compile Include="ComponentsCrv\FastTrimCrvBreps.cs" />
-    <Compile Include="InProgress\PrintToPDF.cs" />
+    <Compile Include="ComponentsUtil\PrintToPDF.cs" />
     <Compile Include="SasquatchLicense.cs" />
     <Compile Include="ComponentsBrep\ClosestBrep.cs" />
     <Compile Include="ComponentsCrv\ConvexHullFromPlanes2D.cs" />
@@ -140,6 +144,7 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -268,6 +273,15 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\FastTrimCrvBreps.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\PrintToPDF.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\TrimCurvePlane.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\TrimCurvePlaneMany.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

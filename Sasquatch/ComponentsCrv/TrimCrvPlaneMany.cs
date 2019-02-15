@@ -7,14 +7,14 @@ using Rhino.Geometry.Intersect;
 
 namespace Sasquatch
 {
-    public class TrimCrvPlane : GH_Component
+    public class TrimCrvPlaneMany : GH_Component
     {
         /// <summary>
         /// Initializes a new instance of the TrimCrvPlane class.
         /// </summary>
-        public TrimCrvPlane()
-          : base("Trim With Many Planes", "TrimPlMany",
-              "Trims curves using a set of planes",
+        public TrimCrvPlaneMany()
+          : base("Trim Curve with Many Planes", "TrimCrvPlMany",
+              "Trims a curve using a set of planes",
               "Sasquatch", "Curve")
         {
         }
@@ -28,7 +28,7 @@ namespace Sasquatch
             pManager.AddPlaneParameter("Planes", "P", "Planes to trim with", GH_ParamAccess.list);
             pManager.AddBooleanParameter("Plane Direction", "D", "True keeps geometry in negative direction of plane, False keeps geometry in positive direction.", GH_ParamAccess.item, true);
             pManager.AddBooleanParameter("Keep relative to all planes", "R", "True keeps geometry in positive/negative direction to all planes. False keeps geometry in positive/negative direction to closest 2 planes", GH_ParamAccess.item, true);
-            pManager.AddNumberParameter("Tolerance", "T", "Tolerance for trimming. Default is document tolerance", GH_ParamAccess.item);
+            pManager.AddNumberParameter("Tolerance", "T", "Tolerance for trimming. Default is document tolerance", GH_ParamAccess.item, DocumentTolerance());
         }
 
         /// <summary>
@@ -62,6 +62,7 @@ namespace Sasquatch
 
             List<Curve> remainingCurves = new List<Curve>();
 
+            //Keep geometry in positive/negative direction to all planes
             if (rel)
             {
                 remainingCurves.Add(curve);
@@ -75,7 +76,7 @@ namespace Sasquatch
                         List<Curve> tempCurves = new List<Curve>();
                         CurveIntersections intersects = Intersection.CurvePlane(remainingCurve, plane, tol);
                         List<double> ps = new List<double>();
-                        if (intersects.Count > 0)
+                        if (intersects != null && intersects.Count > 0)
                         {
                             foreach (IntersectionEvent intersect in intersects)
                             {
@@ -91,7 +92,8 @@ namespace Sasquatch
                         
                         foreach(Curve tempCurve in tempCurves)
                         {
-                            if(dir && plane.DistanceTo(tempCurve.PointAtNormalizedLength(0.5)) > tol || !dir && plane.DistanceTo(tempCurve.PointAtNormalizedLength(0.5)) < -tol)
+                            var dist = plane.DistanceTo(tempCurve.PointAtNormalizedLength(0.5));
+                            if (dir && dist > tol || !dir && dist < -tol)
                             {
                                 keptCurves.Add(tempCurve);
                             }
@@ -101,16 +103,17 @@ namespace Sasquatch
                     remainingCurves = keptCurves;
                 }
             }
+            //keep geometry in positive/negative direction to closest 2 planes
             else
             {
                 List<double> ps = new List<double>();
 
+                //find all intersection parameters
                 foreach (Plane plane in planes)
                 {
-                    List<Curve> tempCurves = new List<Curve>();
                     CurveIntersections intersects = Intersection.CurvePlane(curve, plane, tol);
                    
-                    if (intersects.Count > 0)
+                    if (intersects != null && intersects.Count > 0)
                     {
                         foreach (IntersectionEvent intersect in intersects)
                         {
@@ -119,12 +122,14 @@ namespace Sasquatch
                     }
                 }
 
+                //split curves and add all segments into list
                 List<Curve> splitCurves = new List<Curve>();
                 if (ps.Count > 0)
                 {
                     ps.Sort();
                     splitCurves.AddRange(curve.Split(ps));
                 }
+                //list is 1 curve if there are no intersections
                 else
                 {
                     splitCurves.Add(curve);
@@ -135,7 +140,9 @@ namespace Sasquatch
                 for(int i = 0; i<splitCurves.Count; i++)
                 {
                     var midPt = splitCurves[i].PointAtNormalizedLength(0.5);
-                    if (i == 0 || i == splitCurves.Count-1)
+
+                    //for first and last curves only find closest plane
+                    if (i == 0 || i == splitCurves.Count-1 || planes.Count <= 1)
                     {
                         var firstClosest = new Tuple<Plane, double>(Plane.Unset, 0);
                         foreach(Plane plane in planes)
@@ -147,20 +154,39 @@ namespace Sasquatch
                             }
                         }
 
-                        if(dir && firstClosest.Item2 > tol || !dir && firstClosest.Item2 < -tol)
+                        //Keep curve if it is on correct side of the plane
+                        if((dir && firstClosest.Item2 > tol) || (!dir && firstClosest.Item2 < -tol))
                         {
                             keptCurves.Add(splitCurves[i]);
-
                         }
                     }
                     else
                     {
+                        var firstClosest = new Tuple<Plane, double>(Plane.Unset, 0);
+                        var secondClosest = new Tuple<Plane, double>(Plane.Unset, 0);
 
+                        foreach(Plane plane in planes)
+                        {
+                            double dist = plane.DistanceTo(midPt);
+                            if(secondClosest.Item1 == Plane.Unset || Math.Abs(dist) < Math.Abs(secondClosest.Item2))
+                            {
+                                secondClosest = new Tuple<Plane, double>(plane, dist);
+                            }
+                            if(firstClosest.Item1 == Plane.Unset || Math.Abs(dist) < Math.Abs(firstClosest.Item2))
+                            {
+                                secondClosest = new Tuple<Plane, double>(firstClosest.Item1, firstClosest.Item2);
+                                firstClosest = new Tuple<Plane, double>(plane, dist);
+                            }
+                        }
+
+                        if((dir && firstClosest.Item2 > tol && secondClosest.Item2 > tol) || (!dir && firstClosest.Item2 < -tol && secondClosest.Item2 < -tol))
+                        {
+                            keptCurves.Add(splitCurves[i]);
+                        }
                     }
-                    
-                    
-                    var secondClosest = new Tuple<Plane, double>(Plane.Unset, 0);
                 }
+
+                remainingCurves = keptCurves;
             }
 
             DA.SetDataList(0, remainingCurves);
@@ -175,7 +201,7 @@ namespace Sasquatch
             {
                 //You can add image files to your project resources and access them like this:
                 // return Resources.IconForThisComponent;
-                return null;
+                return Properties.Resource.TrimCurvePlaneMany;
             }
         }
 
