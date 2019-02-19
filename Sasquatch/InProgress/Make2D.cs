@@ -42,14 +42,14 @@ namespace Sasquatch
             pManager.AddIntegerParameter("Visible Index", "Vi", "The index of the source object for each visible curve.", GH_ParamAccess.list);
             pManager.AddCurveParameter("Hidden Curves", "H", "List of hidden curves", GH_ParamAccess.list);
             pManager.AddIntegerParameter("Hidden Index", "Hi", "The index of the source object for each hidden curve.", GH_ParamAccess.list);
-            pManager.AddCurveParameter("Silhouette Curves", "S", "List of sihouette curves", GH_ParamAccess.list);
-            pManager.AddIntegerParameter("Silhouette Index", "Vi", "The index of the source object for each silhouette curve.", GH_ParamAccess.list);
-            pManager.AddCurveParameter("Section Curves", "S", "List of section curves", GH_ParamAccess.list);
-            pManager.AddIntegerParameter("Section Index", "Vi", "The index of the source object for each section curve.", GH_ParamAccess.list);
-            pManager.AddCurveParameter("Duplicate Curves", "S", "List of duplicate curves", GH_ParamAccess.list);
-            pManager.AddIntegerParameter("Duplicate Index", "Vi", "The index of the source object for each duplicate curve.", GH_ParamAccess.list);
-            pManager.AddCurveParameter("Unset Curves", "S", "List of unset curves", GH_ParamAccess.list);
-            pManager.AddIntegerParameter("Unset Index", "Vi", "The index of the source object for each unset curve.", GH_ParamAccess.list);
+            pManager.AddCurveParameter("Silhouette Curves", "Sl", "List of sihouette curves", GH_ParamAccess.list);
+            pManager.AddIntegerParameter("Silhouette Index", "Sli", "The index of the source object for each silhouette curve.", GH_ParamAccess.list);
+            pManager.AddCurveParameter("Section Curves", "Sc", "List of section curves", GH_ParamAccess.list);
+            pManager.AddIntegerParameter("Section Index", "Sci", "The index of the source object for each section curve.", GH_ParamAccess.list);
+            pManager.AddCurveParameter("Duplicate Curves", "D", "List of duplicate curves", GH_ParamAccess.list);
+            pManager.AddIntegerParameter("Duplicate Index", "Di", "The index of the source object for each duplicate curve.", GH_ParamAccess.list);
+            pManager.AddCurveParameter("Unset Curves", "U", "List of unset curves", GH_ParamAccess.list);
+            pManager.AddIntegerParameter("Unset Index", "Ui", "The index of the source object for each unset curve.", GH_ParamAccess.list);
         }
 
         /// <summary>
@@ -58,6 +58,123 @@ namespace Sasquatch
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void SolveInstance(IGH_DataAccess DA)
         {
+            var geo = new List<GeometryBase>();
+            if (!DA.GetDataList(0, geo)) return;
+
+            var clipping = new List<Plane>();
+            DA.GetDataList(1, clipping);
+
+            var view = "";
+            if (!DA.GetData(2, ref view)) return;
+
+            var tanEdges = false;
+            if (!DA.GetData(3, ref tanEdges)) return;
+
+            var tanSeams = false;
+            if (!DA.GetData(4, ref tanSeams)) return;
+
+            var tol = 0.001;
+            if (!DA.GetData(5, ref tol)) return;
+
+            var run = false;
+            if (!DA.GetData(6, ref run)) return;
+
+            Rhino.RhinoDoc rhinoDoc = Rhino.RhinoDoc.ActiveDoc;
+
+            if (run) {
+                var drawParam = new HiddenLineDrawingParameters();
+                drawParam.AbsoluteTolerance = tol;
+                drawParam.Flatten = true;
+                drawParam.IncludeHiddenCurves = true;
+                drawParam.IncludeTangentEdges = tanEdges;
+                drawParam.IncludeTangentSeams = tanSeams;
+                foreach (Plane c in clipping)
+                {
+                    drawParam.AddClippingPlane(c);
+                }
+                int index = -1;
+                foreach (GeometryBase g in geo)
+                {
+                    index++;
+                    drawParam.AddGeometry(g, index);
+                }
+
+                var foundView = rhinoDoc.Views.Find(view, true);
+
+                if (foundView != null)
+                {
+                    drawParam.SetViewport(foundView.ActiveViewport);
+
+                    HiddenLineDrawing drawing = HiddenLineDrawing.Compute(drawParam, true);
+
+                    var visCurves = new List<Curve>();
+                    var visIndex = new List<int>();
+                    var hidCurves = new List<Curve>();
+                    var hidIndex = new List<int>();
+                    var silCurves = new List<Curve>();
+                    var silIndex = new List<int>();
+                    var secCurves = new List<Curve>();
+                    var secIndex = new List<int>();
+                    var dupCurves = new List<Curve>();
+                    var dupIndex = new List<int>();
+                    var unsCurves = new List<Curve>();
+                    var unsIndex = new List<int>();
+
+                    foreach(HiddenLineDrawingSegment segment in drawing.Segments)
+                    {
+                        var curve = segment.CurveGeometry.DuplicateCurve();
+                        var objIndex = (int)segment.ParentCurve.SourceObject.Tag;
+                        if (segment.IsSceneSilhouette)
+                        {
+                            silCurves.Add(curve);
+                            silIndex.Add(objIndex);
+                        }
+
+                        if(segment.SegmentVisibility == HiddenLineDrawingSegment.Visibility.Visible)
+                        {
+                            visCurves.Add(curve);
+                            visIndex.Add(objIndex);
+                        }
+                        else if (segment.SegmentVisibility == HiddenLineDrawingSegment.Visibility.Hidden)
+                        {
+                            hidCurves.Add(curve);
+                            hidIndex.Add(objIndex);
+                        }
+                        else if (segment.SegmentVisibility == HiddenLineDrawingSegment.Visibility.Clipped)
+                        {
+                            secCurves.Add(curve);
+                            secIndex.Add(objIndex);
+                        }
+                        else if (segment.SegmentVisibility == HiddenLineDrawingSegment.Visibility.Duplicate)
+                        {
+                            dupCurves.Add(curve);
+                            dupIndex.Add(objIndex);
+                        }
+                        else if (segment.SegmentVisibility == HiddenLineDrawingSegment.Visibility.Unset)
+                        {
+                            unsCurves.Add(curve);
+                            unsIndex.Add(objIndex);
+                        }
+
+                        DA.SetDataList(0, visCurves);
+                        DA.SetDataList(1, visIndex);
+                        DA.SetDataList(2, hidCurves);
+                        DA.SetDataList(3, hidIndex);
+                        DA.SetDataList(4, silCurves);
+                        DA.SetDataList(5, silIndex);
+                        DA.SetDataList(6, secCurves);
+                        DA.SetDataList(7, secIndex);
+                        DA.SetDataList(8, dupCurves);
+                        DA.SetDataList(9, dupIndex);
+                        DA.SetDataList(10, unsCurves);
+                        DA.SetDataList(11, unsIndex);
+                    }
+                }
+                else
+                {
+                    AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "View not found.");
+                }
+            }
         }
 
         /// <summary>
