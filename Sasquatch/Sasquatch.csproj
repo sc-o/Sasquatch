@@ -96,6 +96,7 @@
     <Compile Include="ComponentsBrep\FilletEdgesMulti.cs" />
     <Compile Include="ComponentsCrv\FastTrimCrvBreps.cs" />
     <Compile Include="ComponentsUtil\PrintToPDF.cs" />
+    <Compile Include="InProgress\Make2D.cs" />
     <Compile Include="SasquatchLicense.cs" />
     <Compile Include="ComponentsBrep\ClosestBrep.cs" />
     <Compile Include="ComponentsCrv\ConvexHullFromPlanes2D.cs" />
