@@ -23,6 +23,10 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
         {
+            pManager.AddPlaneParameter("Planes", "P", "Planes as list.", GH_ParamAccess.list);
+            pManager.AddNumberParameter("Tolerance", "T", "Absolute tolernace. Default is document tolerance.", GH_ParamAccess.item, DocumentTolerance());
+            pManager.AddAngleParameter("Angle Tolerance", "A", "Angle tolerance in radians. Default is document angle tolerance * 0.1", GH_ParamAccess.item, DocumentAngleTolerance());
+            pManager.AddBooleanParameter("Cull Opposite", "O", "Cull planes that are co-planar but in opposite directions.", GH_ParamAccess.item, false);
         }
 
         /// <summary>
@@ -30,6 +34,7 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
         {
+            pManager.AddPlaneParameter("Planes", "P", "List of planes with duplicates removed.", GH_ParamAccess.list);
         }
 
         /// <summary>
@@ -38,6 +43,21 @@ namespace Sasquatch
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void SolveInstance(IGH_DataAccess DA)
         {
+            var planes = new List<Plane>();
+            if(!DA.GetDataList(0, planes)) return;
+
+            var tol = 0.001;
+            if(!DA.GetData(1, ref tol)) return;
+
+            var aTol = 0.01;
+            if (!DA.GetData(2, ref aTol)) return;
+
+            var opposite = false;
+            if (!DA.GetData(3, ref opposite)) return;
+
+            var culledPlanes = UtilityFunctions.CullCoPlanar(planes, tol, aTol, opposite);
+
+            DA.SetDataList(0, culledPlanes);
         }
 
         /// <summary>

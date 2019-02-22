@@ -109,7 +109,7 @@ namespace Sasquatch
         {
             if (InPreSolve)
             {
-                var brep = new Brep();
+                Brep brep = null;
                 //if(!DA.GetData(0, ref brep)) return;
 
                 var planes = new List<Plane>();
@@ -121,7 +121,7 @@ namespace Sasquatch
                 var cap = true;
                 //DA.GetData(3, ref cap);
 
-                var tolerance = DocumentTolerance();
+                var tolerance = 0.001;
                 //DA.GetData(4, ref tolerance);
 
                 Task<SolveResults> task = null;

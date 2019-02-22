@@ -55,14 +55,7 @@ namespace Sasquatch
             double aTol = 0.01;
             if(!DA.GetData(3, ref aTol)) return;
 
-            int relation = p1.ZAxis.IsParallelTo(p2.ZAxis, aTol);
-            if(relation == 1 || relation == -1)
-            {
-                if(Math.Abs(p1.DistanceTo(p2.Origin)) > tol)
-                {
-                    relation = 0;
-                }
-            }
+            int relation = UtilityFunctions.CoPlanar(p1, p2, tol, aTol);
 
             DA.SetData(0, relation);
 
