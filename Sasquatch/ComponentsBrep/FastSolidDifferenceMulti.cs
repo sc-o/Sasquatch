@@ -374,7 +374,9 @@ namespace Sasquatch
                 {
                     return Relation.Intersecting;
                 }
-                if (!brep.IsPointInside(b2.Edges[0].PointAtStart, 1E-05, false))
+                
+                //if (!brep.IsPointInside(b2.Edges[0].PointAtStart, 1E-05, false))
+                if(!UtilityFunctions.PointInBrep(brep, b2.Edges[0].PointAtStart, 1E-05, 0.001))
                 {
                     return Relation.Outside;
                 }
