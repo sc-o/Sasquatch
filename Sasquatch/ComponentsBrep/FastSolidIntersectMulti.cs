@@ -117,7 +117,7 @@ namespace Sasquatch
                 bool keep = false;
                 foreach(BrepBB setB_item in setB)
                 {
-                    if ((!strict && !Excludes(setA_item.BoundingBox, setB_item.BoundingBox)) || (strict && BrepBrep(setA_item.Brep, setA_item.BoundingBox, setB_item.Brep, setB_item.BoundingBox) != Relation.Outside))
+                    if ((!strict && !UtilityFunctions.Excludes(setA_item.BoundingBox, setB_item.BoundingBox)) || (strict && UtilityFunctions.BrepBrep(setA_item.Brep, setA_item.BoundingBox, setB_item.Brep, setB_item.BoundingBox) != UtilityFunctions.Relation.Outside))
                     {
                         keep = true;
                         break;
@@ -136,7 +136,7 @@ namespace Sasquatch
                 bool keep = false;
                 foreach (BrepBB setA_item in setA)
                 {
-                    if ((!strict && !Excludes(setA_item.BoundingBox, setB_item.BoundingBox)) || (strict && BrepBrep(setA_item.Brep, setA_item.BoundingBox, setB_item.Brep, setB_item.BoundingBox) != Relation.Outside))
+                    if ((!strict && !UtilityFunctions.Excludes(setA_item.BoundingBox, setB_item.BoundingBox)) || (strict && UtilityFunctions.BrepBrep(setA_item.Brep, setA_item.BoundingBox, setB_item.Brep, setB_item.BoundingBox) != UtilityFunctions.Relation.Outside))
                     {
                         keep = true;
                         break;
@@ -320,6 +320,7 @@ namespace Sasquatch
             bb_cache = new Dictionary<Brep, BoundingBox>();
         }
 
+        /**
         private enum Relation
         {
             None = -1,
@@ -397,6 +398,7 @@ namespace Sasquatch
             }
             return true;
         }
+        **/
 
         /**
         public class SolveResults

@@ -31,7 +31,7 @@ namespace Sasquatch
             pManager.AddCurveParameter("Curve", "C", "Curve to split.", GH_ParamAccess.item);
             pManager.AddBrepParameter("Brep", "B", "Breps to use a splitting objects. Accepts open breps but results will always be filtered to the outside curve output.", GH_ParamAccess.list);
             pManager.AddNumberParameter("Tolerance", "T", "Tolerance for splitting. Default is document tolerance.", GH_ParamAccess.item, DocumentTolerance());
-            pManager.AddNumberParameter("Angle Tolerance", "A", "Angle Tolerance for splitting. Default is document tolerance * 0.1", GH_ParamAccess.item, DocumentAngleTolerance());
+            pManager.AddNumberParameter("Angle Tolerance", "A", "Angle Tolerance for splitting. Default is document tolerance * 0.1", GH_ParamAccess.item, DocumentAngleTolerance() * 0.1);
         }
 
         /// <summary>
@@ -60,7 +60,7 @@ namespace Sasquatch
 
             foreach(Tuple<Brep, BoundingBox> cutter in cutters)
             {
-                if (!Excludes(curveBB, cutter.Item2))
+                if (!UtilityFunctions.Excludes(curveBB, cutter.Item2))
                 {
                     Rhino.Geometry.Intersect.Intersection.CurveBrep(curve, cutter.Item1, tolerance, angleTolerance, out double[] t);
                     if(t != null && t.Length > 0) parameters.AddRange(t);
@@ -88,6 +88,7 @@ namespace Sasquatch
                     if (cutter.Item2.Contains(p))
                     {
                         if (cutter.Item1.IsSolid && cutter.Item1.IsPointInside(p, tolerance, true))
+                        //if (cutter.Item1.IsSolid && UtilityFunctions.PointInBrep(cutter.Item1, p, tolerance, angleTolerance, true))
                         {
                             inside = true;
                             break;
@@ -211,6 +212,7 @@ namespace Sasquatch
             cutterCache = new Dictionary<Brep, BoundingBox>();
         }
 
+        /**
         private static bool Excludes(BoundingBox b0, BoundingBox b1)
         {
             Point3d val = b1.Max;
@@ -257,6 +259,7 @@ namespace Sasquatch
             }
             return true;
         }
+        **/
 
         /// <summary>
         /// Provides an Icon for the component.

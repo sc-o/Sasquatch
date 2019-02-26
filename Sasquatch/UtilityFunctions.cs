@@ -49,61 +49,177 @@ namespace Sasquatch
             return relation;
         }
 
-        public static bool PointInBrep(Brep brep, Point3d point, double tolerance, double angleTolerance)
+        public static bool PointInBrep(Brep brep, Point3d point, double tolerance, double angleTolerance, bool strictlyIn)
         {
             Vector3d projectionVector = Vector3d.XAxis;
+            Vector3d startVector = Vector3d.XAxis;
             var brepList = new List<Brep>();
             var pointList = new List<Point3d>();
             brepList.Add(brep);
             pointList.Add(point);
 
-            int maxTries = 90;
+            int maxTries = 100;
+            int triesBeforeRotation = 10;
             double rotation = (2 * Math.PI) / maxTries;
+            double rotation1 = (2 * Math.PI) / triesBeforeRotation;
+            double rotation2 = (2 * Math.PI) / (maxTries/triesBeforeRotation);
             int count = 0;
             bool success = false;
             bool inside = false;
             Point3d closestPt = Point3d.Unset;
 
-            while (!success || count < maxTries)
+            while (!success && count < maxTries)
             {
-                var interPts = Intersection.ProjectPointsToBreps(brepList, pointList, projectionVector, tolerance);
-                if (interPts.Length == 0) break;
-
-
-                if (interPts.Length == 1) {
-                    closestPt = interPts[0];
-                }
-
-                if(interPts.Length > 1)
+                if (brep.ClosestPoint(point).DistanceTo(point) < tolerance)
                 {
-                    var interPtsList = new Rhino.Collections.Point3dList(interPts);
-                    closestPt = interPtsList[interPtsList.ClosestIndex(point)];
-                }
+                    success = true;
+                    if (strictlyIn)
+                    {
+                        break;
+                    }
 
-                brep.ClosestPoint(closestPt, out Point3d outPt, out ComponentIndex ci, out double s, out double t, 0, out Vector3d normal);
-                if(ci.ComponentIndexType == ComponentIndexType.BrepFace)
+                    else
+                    {
+                        inside = true;
+                        break;
+                    }
+                }
+                else
                 {
-                    double angle = Vector3d.VectorAngle(projectionVector, normal);
-                    if (Math.Abs(angle - Math.PI / 2) > angleTolerance)
+
+                    var interPts = Intersection.ProjectPointsToBreps(brepList, pointList, projectionVector, tolerance);
+                    //var interPts = Intersection.RayShoot(new Ray3d(point, projectionVector), brepList, 1);
+                    if (interPts == null || interPts.Length == 0)
                     {
                         success = true;
-                        if(angle < Math.PI / 2)
+                        break;
+                    }
+
+                    //else closestPt = interPts[0];
+
+                    
+                    if (interPts.Length == 1) {
+                        closestPt = interPts[0];
+                    }
+
+                    if(interPts.Length > 1)
+                    {
+                        var interPtsList = new Rhino.Collections.Point3dList(interPts);
+                        closestPt = interPtsList[interPtsList.ClosestIndex(point)];
+                    }
+
+                    var dir = new Vector3d(Point3d.Subtract(closestPt, point));
+                    brep.ClosestPoint(closestPt, out Point3d outPt, out ComponentIndex ci, out double s, out double t, 0, out Vector3d normal);
+                    if (ci.ComponentIndexType == ComponentIndexType.BrepFace)
+                    {
+                        double angle = Vector3d.VectorAngle(dir, normal);
+                        if (Math.Abs(angle - Math.PI / 2) > angleTolerance)
                         {
-                            inside = true;
+                            success = true;
+                            if (angle < Math.PI / 2)
+                            {
+                                inside = true;
+                            }
                         }
+                        else
+                        {
+                            var rotationAxis = Vector3d.CrossProduct(projectionVector, normal);
+                            projectionVector.Rotate(rotation, Vector3d.ZAxis);
+                        }
+                    }
+                    else if (ci.ComponentIndexType == ComponentIndexType.BrepEdge)
+                    {
+                        var rotationAxis = normal;
+                        projectionVector.Rotate(rotation, rotationAxis);
                     }
                     else
                     {
                         projectionVector.Rotate(rotation, Vector3d.ZAxis);
                     }
                 }
-                else
-                {
-                    projectionVector.Rotate(rotation, Vector3d.ZAxis);
-                }
+                count++;
             }
 
             return inside;
+        }
+
+        public enum Relation
+        {
+            None = -1,
+            Inside,
+            Intersecting,
+            Outside
+        }
+
+        public static Relation BrepBrep(Brep brep, BoundingBox bbox, Brep b2, BoundingBox bbox2)
+        {
+            BoundingBox boundingBox = bbox2;
+            if (!Excludes(bbox, boundingBox))
+            {
+                Intersection.BrepBrep(brep, b2, 0.0001, out Curve[] array, out Point3d[] array2);
+                if (array != null && array.Length > 0)
+                {
+                    return Relation.Intersecting;
+                }
+                if (array2 != null && array2.Length > 0)
+                {
+                    return Relation.Intersecting;
+                }
+                if (!brep.IsPointInside(b2.Edges[0].PointAtStart, 1E-05, false))
+                //if (!UtilityFunctions.PointInBrep(brep, b2.Edges[0].PointAtStart, 1E-05, 0.001, true))
+                {
+                    return Relation.Outside;
+                }
+                return Relation.Inside;
+            }
+            return Relation.Outside;
+        }
+
+        public static bool Excludes(BoundingBox b0, BoundingBox b1)
+        {
+            Point3d val = b1.Max;
+            double x = val.X;
+            val = b0.Min;
+            if (!(x < val.X))
+            {
+                val = b1.Min;
+                double x2 = val.X;
+                val = b0.Max;
+                if (!(x2 > val.X))
+                {
+                    val = b1.Max;
+                    double y = val.Y;
+                    val = b0.Min;
+                    if (!(y < val.Y))
+                    {
+                        val = b1.Min;
+                        double y2 = val.Y;
+                        val = b0.Max;
+                        if (!(y2 > val.Y))
+                        {
+                            val = b1.Max;
+                            double z = val.Z;
+                            val = b0.Min;
+                            if (!(z < val.Z))
+                            {
+                                val = b1.Min;
+                                double z2 = val.Z;
+                                val = b0.Max;
+                                if (!(z2 > val.Z))
+                                {
+                                    return false;
+                                }
+                                return true;
+                            }
+                            return true;
+                        }
+                        return true;
+                    }
+                    return true;
+                }
+                return true;
+            }
+            return true;
         }
     }
 }

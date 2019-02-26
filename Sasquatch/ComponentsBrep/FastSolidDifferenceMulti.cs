@@ -156,12 +156,12 @@ namespace Sasquatch
                         {
                             if (useBB && strict)
                             {
-                                Relation relation = BrepBrep(cutter.Brep, cutter.BoundingBox, result.Brep, result.BoundingBox);
-                                if (relation == Relation.Inside)
+                                UtilityFunctions.Relation relation = UtilityFunctions.BrepBrep(cutter.Brep, cutter.BoundingBox, result.Brep, result.BoundingBox);
+                                if (relation == UtilityFunctions.Relation.Inside)
                                 {
                                     tempResults.Remove(result);
                                 }
-                                else if (relation == Relation.Intersecting)
+                                else if (relation == UtilityFunctions.Relation.Intersecting)
                                 {
                                     tempResults.Remove(result);
                                     Brep[] tempResult = Brep.CreateBooleanDifference(result.Brep, cutter.Brep, tolerance);
@@ -181,7 +181,7 @@ namespace Sasquatch
                             }
                             else
                             {
-                                if (!useBB || !Excludes(result.BoundingBox, cutter.BoundingBox))
+                                if (!useBB || !UtilityFunctions.Excludes(result.BoundingBox, cutter.BoundingBox))
                                 {
                                     tempResults.Remove(result);
                                     Brep[] tempResult = Brep.CreateBooleanDifference(result.Brep, cutter.Brep, tolerance);
@@ -195,7 +195,8 @@ namespace Sasquatch
                                                 else tempResults.Add(new BrepBB(individualResult, accurate));
                                             }
                                         }
-                                        else if (cutter.Brep.IsPointInside(result.Brep.Edges[0].PointAtStart, tolerance, true) == false)
+                                        else if (!cutter.Brep.IsPointInside(result.Brep.Edges[0].PointAtStart, tolerance, true))
+                                        //else if(!UtilityFunctions.PointInBrep(cutter.Brep, result.Brep.Edges[0].PointAtStart, tolerance, 0.001, true))
                                         {
                                             tempResults.Add(result);
                                         }
@@ -352,6 +353,7 @@ namespace Sasquatch
             bb_cache = new Dictionary<Brep, BoundingBox>();
         }
 
+        /**
         private enum Relation
         {
             None = -1,
@@ -431,6 +433,7 @@ namespace Sasquatch
             }
             return true;
         }
+         **/
 
         /// <summary>
         /// Provides an Icon for the component.

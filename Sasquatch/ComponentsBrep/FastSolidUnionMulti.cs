@@ -119,7 +119,7 @@ namespace Sasquatch
                 brepChecks.Remove(brep);
                 foreach(BrepBB brepCheck in brepChecks)
                 {
-                    if ((!strict && !Excludes(brep.BoundingBox, brepCheck.BoundingBox)) || (strict && BrepBrep(brep.Brep, brep.BoundingBox, brepCheck.Brep, brepCheck.BoundingBox) != Relation.Outside))
+                    if ((!strict && !UtilityFunctions.Excludes(brep.BoundingBox, brepCheck.BoundingBox)) || (strict && UtilityFunctions.BrepBrep(brep.Brep, brep.BoundingBox, brepCheck.Brep, brepCheck.BoundingBox) != UtilityFunctions.Relation.Outside))
                     {
                         keep = true;
                         break;
@@ -261,6 +261,7 @@ namespace Sasquatch
             bb_cache = new Dictionary<Brep, BoundingBox>();
         }
 
+        /**
         private enum Relation
         {
             None = -1,
@@ -338,6 +339,7 @@ namespace Sasquatch
             }
             return true;
         }
+        **/
 
         /// <summary>
         /// Provides an Icon for the component.
