@@ -71,6 +71,7 @@
   <ItemGroup>
     <Compile Include="ComponentsCrv\TrimCrvPlaneMany.cs" />
     <Compile Include="ComponentsCrv\TrimCurvePlane.cs" />
+    <Compile Include="InProgress\SplitBrepWithCurve.cs" />
     <Compile Include="UtilityFunctions.cs" />
     <None Include="InProgress\ClosestPointToBrep.cs" />
     <Compile Include="ComponentsUtil\DocumentAngleTolerance.cs" />
