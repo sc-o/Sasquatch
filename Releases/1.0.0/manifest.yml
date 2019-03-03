@@ -1,0 +1,10 @@
+---
+name: Sasquatch
+version: 1.0.0
+authors:
+    - Scott Overall, SHoP Architects
+description: >
+    Sasquatch Utilities is a collection of general purpose utilities for Grasshopper.
+url: scottoverall.net
+secret:
+  id: d245ad73-c64f-494b-90c5-026bd3de00a2
