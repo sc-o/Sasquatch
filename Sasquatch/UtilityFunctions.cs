@@ -221,5 +221,48 @@ namespace Sasquatch
             }
             return true;
         }
+
+        public static Point3d Tween2Points(Point3d p1, Point3d p2, double ratio)
+        {
+            double x = p1.X + ((p2.X - p1.X) * ratio);
+            double y = p1.Y + ((p2.Y - p1.Y) * ratio);
+            double z = p1.Z + ((p2.Z - p1.Z) * ratio);
+
+            return new Point3d(x, y, z);
+        }
+
+        public static Vector3d Tween2Vectors(Vector3d v1, Vector3d v2, double ratio)
+        {
+            double x = v1.X + ((v2.X - v1.X) * ratio);
+            double y = v1.Y + ((v2.Y - v1.Y) * ratio);
+            double z = v1.Z + ((v2.Z - v1.Z) * ratio);
+
+            return new Vector3d(x, y, z);
+        }
+
+        public static Plane Tween2Planes(Plane p1, Plane p2, double ratio)
+        {
+            Point3d origin = Tween2Points(p1.Origin, p2.Origin, ratio);
+            Vector3d normal = Tween2Vectors(p1.Normal, p2.Normal, ratio);
+            Vector3d xAxis = Tween2Vectors(p1.XAxis, p2.XAxis, ratio);
+
+            if (!normal.IsZero)
+            {
+                Plane tween = new Plane(origin, normal);
+            
+                if (!xAxis.IsZero)
+                {
+                    double angle = Vector3d.VectorAngle(tween.XAxis, xAxis);
+                    tween.Rotate(angle, tween.ZAxis);
+                }
+
+                return tween;
+            }
+
+            else
+            {
+                return Plane.Unset;
+            }
+        }
     }
 }
