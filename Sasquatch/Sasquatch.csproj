@@ -75,6 +75,7 @@
     <Compile Include="InProgress\Tween2Planes.cs" />
     <Compile Include="InProgress\Tween2Points.cs" />
     <Compile Include="InProgress\Tween2Vectors.cs" />
+    <None Include="ObjectProfiler_NonProduction.cs" />
     <Compile Include="UtilityFunctions.cs" />
     <None Include="InProgress\ClosestPointToBrep.cs" />
     <Compile Include="ComponentsUtil\DocumentAngleTolerance.cs" />
