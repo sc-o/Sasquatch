@@ -21,6 +21,8 @@ namespace Sasquatch
               "Splits and Trims a curve with a collection of breps. Multithreaded with bounding box check.",
               "Sasquatch", "Curve")
         {
+            curveCache = new Dictionary<Curve, BoundingBox>();
+            cutterCache = new Dictionary<Brep, BoundingBox>();
         }
 
         /// <summary>
@@ -191,6 +193,8 @@ namespace Sasquatch
             }
         }
 
+        
+
         protected override void AfterSolveInstance()
         {
             base.AfterSolveInstance();
@@ -211,6 +215,8 @@ namespace Sasquatch
             curveCache = new Dictionary<Curve, BoundingBox>();
             cutterCache = new Dictionary<Brep, BoundingBox>();
         }
+
+        
 
         /**
         private static bool Excludes(BoundingBox b0, BoundingBox b1)
