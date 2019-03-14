@@ -10,7 +10,6 @@ namespace Sasquatch
 {
     public class FastTrimCrvBreps : GH_TaskCapableComponent<FastTrimCrvBreps.SolveResults>
     {
-        Dictionary<Curve, BoundingBox> curveCache;
         Dictionary<Brep, BoundingBox> cutterCache;
 
         /// <summary>
@@ -21,7 +20,6 @@ namespace Sasquatch
               "Splits and Trims a curve with a collection of breps. Multithreaded with bounding box check.",
               "Sasquatch", "Curve")
         {
-            curveCache = new Dictionary<Curve, BoundingBox>();
             cutterCache = new Dictionary<Brep, BoundingBox>();
         }
 
@@ -33,7 +31,7 @@ namespace Sasquatch
             pManager.AddCurveParameter("Curve", "C", "Curve to split.", GH_ParamAccess.item);
             pManager.AddBrepParameter("Brep", "B", "Breps to use a splitting objects. Accepts open breps but results will always be filtered to the outside curve output.", GH_ParamAccess.list);
             pManager.AddNumberParameter("Tolerance", "T", "Tolerance for splitting. Default is document tolerance.", GH_ParamAccess.item, DocumentTolerance());
-            pManager.AddNumberParameter("Angle Tolerance", "A", "Angle Tolerance for splitting. Default is document tolerance * 0.1", GH_ParamAccess.item, DocumentAngleTolerance() * 0.1);
+            pManager.AddAngleParameter("Angle Tolerance", "A", "Angle Tolerance for splitting. Default is document tolerance * 0.1", GH_ParamAccess.item, DocumentAngleTolerance() * 0.1);
         }
 
         /// <summary>
@@ -104,6 +102,7 @@ namespace Sasquatch
 
             results.Inside = curvesInside;
             results.Outside = curvesOutside;
+
             return results;
         }
 
@@ -134,12 +133,12 @@ namespace Sasquatch
                     {
                         if (cutterCache.ContainsKey(cutter))
                         {
-                            cutterBBs.Add(new Tuple<Brep, BoundingBox>(cutter, cutterCache[cutter]));
+                            cutterBBs.Add(new Tuple<Brep, BoundingBox>(cutter.DuplicateBrep(), cutterCache[cutter]));
                         }
                         else
                         {
                             BoundingBox box = cutter.GetBoundingBox(accurate);
-                            cutterBBs.Add(new Tuple<Brep, BoundingBox>(cutter, box));
+                            cutterBBs.Add(new Tuple<Brep, BoundingBox>(cutter.DuplicateBrep(), box));
                             cutterCache.Add(cutter, box);
                         }
                     }
@@ -159,7 +158,7 @@ namespace Sasquatch
 
                 bool accurate = true;
 
-                if (DA.GetData(0, ref curve) && DA.GetDataList(1, wrappedCutters) && DA.GetData(2, ref tol) && DA.GetData(2, ref aTol))
+                if (DA.GetData(0, ref curve) && DA.GetDataList(1, wrappedCutters) && DA.GetData(2, ref tol) && DA.GetData(3, ref aTol))
                 {
                     List<Brep> cutters = new List<Brep>();
                     foreach (GH_Brep wrappedCutter in wrappedCutters) cutters.Add(wrappedCutter.Value);
@@ -198,74 +197,20 @@ namespace Sasquatch
         protected override void AfterSolveInstance()
         {
             base.AfterSolveInstance();
-            curveCache = new Dictionary<Curve, BoundingBox>();
             cutterCache = new Dictionary<Brep, BoundingBox>();
         }
 
         protected override void BeforeSolveInstance()
         {
             base.BeforeSolveInstance();
-            curveCache = new Dictionary<Curve, BoundingBox>();
             cutterCache = new Dictionary<Brep, BoundingBox>();
         }
 
         protected override void ValuesChanged()
         {
             base.ValuesChanged();
-            curveCache = new Dictionary<Curve, BoundingBox>();
             cutterCache = new Dictionary<Brep, BoundingBox>();
         }
-
-        
-
-        /**
-        private static bool Excludes(BoundingBox b0, BoundingBox b1)
-        {
-            Point3d val = b1.Max;
-            double x = val.X;
-            val = b0.Min;
-            if (!(x < val.X))
-            {
-                val = b1.Min;
-                double x2 = val.X;
-                val = b0.Max;
-                if (!(x2 > val.X))
-                {
-                    val = b1.Max;
-                    double y = val.Y;
-                    val = b0.Min;
-                    if (!(y < val.Y))
-                    {
-                        val = b1.Min;
-                        double y2 = val.Y;
-                        val = b0.Max;
-                        if (!(y2 > val.Y))
-                        {
-                            val = b1.Max;
-                            double z = val.Z;
-                            val = b0.Min;
-                            if (!(z < val.Z))
-                            {
-                                val = b1.Min;
-                                double z2 = val.Z;
-                                val = b0.Max;
-                                if (!(z2 > val.Z))
-                                {
-                                    return false;
-                                }
-                                return true;
-                            }
-                            return true;
-                        }
-                        return true;
-                    }
-                    return true;
-                }
-                return true;
-            }
-            return true;
-        }
-        **/
 
         /// <summary>
         /// Provides an Icon for the component.

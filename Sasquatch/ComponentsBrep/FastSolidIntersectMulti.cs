@@ -201,12 +201,12 @@ namespace Sasquatch
                         {
                             if (bb_cache.ContainsKey(brep))
                             {
-                                setA.Add(new BrepBB(brep, bb_cache[brep]));
+                                setA.Add(new BrepBB(brep.DuplicateBrep(), bb_cache[brep]));
                             }
                             else
                             {
                                 BoundingBox box = brep.GetBoundingBox(accurate);
-                                setA.Add(new BrepBB(brep, box));
+                                setA.Add(new BrepBB(brep.DuplicateBrep(), box));
                                 bb_cache.Add(brep, box);
                             }
                         }
@@ -218,12 +218,12 @@ namespace Sasquatch
                         {
                             if (bb_cache.ContainsKey(brep))
                             {
-                                setB.Add(new BrepBB(brep, bb_cache[brep]));
+                                setB.Add(new BrepBB(brep.DuplicateBrep(), bb_cache[brep]));
                             }
                             else
                             {
                                 BoundingBox box = brep.GetBoundingBox(accurate);
-                                setB.Add(new BrepBB(brep, box));
+                                setB.Add(new BrepBB(brep.DuplicateBrep(), box));
                                 bb_cache.Add(brep, box);
                             }
                         }
@@ -263,12 +263,12 @@ namespace Sasquatch
                     {
                         if (bb_cache.ContainsKey(brep))
                         {
-                            setA.Add(new BrepBB(brep, bb_cache[brep]));
+                            setA.Add(new BrepBB(brep.DuplicateBrep(), bb_cache[brep]));
                         }
                         else
                         {
                             BoundingBox box = brep.GetBoundingBox(accurate);
-                            setA.Add(new BrepBB(brep, box));
+                            setA.Add(new BrepBB(brep.DuplicateBrep(), box));
                             bb_cache.Add(brep, box);
                         }
                     }
@@ -280,12 +280,12 @@ namespace Sasquatch
                     {
                         if (bb_cache.ContainsKey(brep))
                         {
-                            setB.Add(new BrepBB(brep, bb_cache[brep]));
+                            setB.Add(new BrepBB(brep.DuplicateBrep(), bb_cache[brep]));
                         }
                         else
                         {
                             BoundingBox box = brep.GetBoundingBox(accurate);
-                            setB.Add(new BrepBB(brep, box));
+                            setB.Add(new BrepBB(brep.DuplicateBrep(), box));
                             bb_cache.Add(brep, box);
                         }
                     }

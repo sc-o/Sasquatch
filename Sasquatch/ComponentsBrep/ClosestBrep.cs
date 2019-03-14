@@ -212,6 +212,7 @@ namespace Sasquatch
             if (InPreSolve)
             {
                 List<Brep> breps = new List<Brep>();
+                List<Brep> brepCopies = new List<Brep>();
 
                 var wrapped_breps = new List<GH_Brep>();
                 //if(!DA.GetDataList(0, wrapped_breps)) return;
@@ -240,7 +241,9 @@ namespace Sasquatch
                         }
                     }
 
-                    task = Task.Run(() => ComputeClosest(breps, boxes, point, computeNormal), CancelToken);
+                    foreach (Brep brep in breps) brepCopies.Add(brep.DuplicateBrep());
+
+                    task = Task.Run(() => ComputeClosest(brepCopies, boxes, point, computeNormal), CancelToken);
                 }
                 TaskList.Add(task);
                 return;
@@ -249,6 +252,7 @@ namespace Sasquatch
             if (!GetSolveResults(DA, out SolveResults result))
             {
                 List<Brep> breps = new List<Brep>();
+                List<Brep> brepCopies = new List<Brep>();
 
                 var wrapped_breps = new List<GH_Brep>();
                 if (!DA.GetDataList(0, wrapped_breps)) return;
@@ -273,6 +277,8 @@ namespace Sasquatch
                         bb_cache.Add(brep, box);
                     }
                 }
+
+                foreach (Brep brep in breps) brepCopies.Add(brep.DuplicateBrep());
 
                 result = ComputeClosest(breps, boxes, point, computeNormal);
             }

@@ -82,12 +82,14 @@ namespace Sasquatch
             Rhino.RhinoDoc rhinoDoc = Rhino.RhinoDoc.ActiveDoc;
 
             if (run) {
-                var drawParam = new HiddenLineDrawingParameters();
-                drawParam.AbsoluteTolerance = tol;
-                drawParam.Flatten = true;
-                drawParam.IncludeHiddenCurves = true;
-                drawParam.IncludeTangentEdges = tanEdges;
-                drawParam.IncludeTangentSeams = tanSeams;
+                var drawParam = new HiddenLineDrawingParameters
+                {
+                    AbsoluteTolerance = tol,
+                    Flatten = true,
+                    IncludeHiddenCurves = true,
+                    IncludeTangentEdges = tanEdges,
+                    IncludeTangentSeams = tanSeams
+                };
                 foreach (Plane c in clipping)
                 {
                     drawParam.AddClippingPlane(c);

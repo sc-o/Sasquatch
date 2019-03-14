@@ -252,18 +252,18 @@ namespace Sasquatch
                             {
                                 if (bb_cache.ContainsKey(brep))
                                 {
-                                    subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
+                                    subtractWith.Add(new BrepBB(brep.DuplicateBrep(), bb_cache[brep]));
                                 }
                                 else
                                 {
                                     BoundingBox box = brep.GetBoundingBox(accurate);
-                                    subtractWith.Add(new BrepBB(brep, box));
+                                    subtractWith.Add(new BrepBB(brep.DuplicateBrep(), box));
                                     bb_cache.Add(brep, box);
                                 }
                             }
                             else
                             {
-                                subtractWith.Add(new BrepBB(brep, BoundingBox.Unset));
+                                subtractWith.Add(new BrepBB(brep.DuplicateBrep(), BoundingBox.Unset));
                             }
                         }
                     }
@@ -303,18 +303,18 @@ namespace Sasquatch
                         {
                             if (bb_cache.ContainsKey(brep))
                             {
-                                subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
+                                subtractWith.Add(new BrepBB(brep.DuplicateBrep(), bb_cache[brep]));
                             }
                             else
                             {
                                 BoundingBox box = brep.GetBoundingBox(accurate);
-                                subtractWith.Add(new BrepBB(brep, box));
+                                subtractWith.Add(new BrepBB(brep.DuplicateBrep(), box));
                                 bb_cache.Add(brep, box);
                             }
                         }
                         else
                         {
-                            subtractWith.Add(new BrepBB(brep, BoundingBox.Unset));
+                            subtractWith.Add(new BrepBB(brep.DuplicateBrep(), BoundingBox.Unset));
                         }
                     }
                 }

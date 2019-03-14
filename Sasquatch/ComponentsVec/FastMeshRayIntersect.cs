@@ -179,7 +179,7 @@ namespace Sasquatch
                     foreach (GH_Mesh ghMesh in ghMeshes)
                     {
                         var mesh = ghMesh.Value;
-                        meshes.Add(mesh);
+                        meshes.Add(mesh.DuplicateMesh());
 
                         if (computeBB)
                         {
@@ -235,7 +235,7 @@ namespace Sasquatch
                 foreach (GH_Mesh ghMesh in ghMeshes)
                 {
                     var mesh = ghMesh.Value;
-                    meshes.Add(mesh);
+                    meshes.Add(mesh.DuplicateMesh());
 
                     if (computeBB)
                     {
