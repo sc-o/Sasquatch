@@ -138,7 +138,7 @@ namespace Sasquatch
             var breps_toUnion = new List<Brep>();
             foreach (BrepBB brep_reduced in breps_reduced)
             {
-                breps_toUnion.Add(brep_reduced.Brep);
+                breps_toUnion.Add(brep_reduced.Brep.DuplicateBrep());
             }
 
             var breps_results = new List<Brep>();
@@ -186,12 +186,12 @@ namespace Sasquatch
                         {
                             if (bb_cache.ContainsKey(brep))
                             {
-                                breps.Add(new BrepBB(brep.DuplicateBrep(), bb_cache[brep]));
+                                breps.Add(new BrepBB(brep, bb_cache[brep]));
                             }
                             else
                             {
                                 BoundingBox box = brep.GetBoundingBox(accurate);
-                                breps.Add(new BrepBB(brep.DuplicateBrep(), box));
+                                breps.Add(new BrepBB(brep, box));
                                 bb_cache.Add(brep, box);
                             }
                         }
@@ -223,12 +223,12 @@ namespace Sasquatch
                     {
                         if (bb_cache.ContainsKey(brep))
                         {
-                            breps.Add(new BrepBB(brep.DuplicateBrep(), bb_cache[brep]));
+                            breps.Add(new BrepBB(brep, bb_cache[brep]));
                         }
                         else
                         {
                             BoundingBox box = brep.GetBoundingBox(accurate);
-                            breps.Add(new BrepBB(brep.DuplicateBrep(), box));
+                            breps.Add(new BrepBB(brep, box));
                             bb_cache.Add(brep, box);
                         }
                     }

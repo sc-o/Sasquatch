@@ -58,11 +58,15 @@ namespace Sasquatch
             var parameters = new List<double>();
             Curve[] splitCurves;
 
+            var dupCache = new Dictionary<Brep, Brep>();
+
             foreach(Tuple<Brep, BoundingBox> cutter in cutters)
             {
                 if (!UtilityFunctions.Excludes(curveBB, cutter.Item2))
                 {
-                    Rhino.Geometry.Intersect.Intersection.CurveBrep(curve, cutter.Item1, tolerance, angleTolerance, out double[] t);
+                    var dupCutter = cutter.Item1.DuplicateBrep();
+                    dupCache.Add(cutter.Item1, dupCutter);
+                    Rhino.Geometry.Intersect.Intersection.CurveBrep(curve, dupCutter, tolerance, angleTolerance, out double[] t);
                     if(t != null && t.Length > 0) parameters.AddRange(t);
                 }
             }
@@ -87,7 +91,16 @@ namespace Sasquatch
                 {
                     if (cutter.Item2.Contains(p))
                     {
-                        if (cutter.Item1.IsSolid && cutter.Item1.IsPointInside(p, tolerance, true))
+                        Brep dupCutter = null;
+                        if (dupCache.ContainsKey(cutter.Item1))
+                        {
+                            dupCutter = dupCache[cutter.Item1];
+                        }
+                        else
+                        {
+                            dupCutter = cutter.Item1.DuplicateBrep();
+                        }
+                        if (dupCutter.IsSolid && dupCutter.IsPointInside(p, tolerance, true))
                         //if (cutter.Item1.IsSolid && UtilityFunctions.PointInBrep(cutter.Item1, p, tolerance, angleTolerance, true))
                         {
                             inside = true;
@@ -133,12 +146,12 @@ namespace Sasquatch
                     {
                         if (cutterCache.ContainsKey(cutter))
                         {
-                            cutterBBs.Add(new Tuple<Brep, BoundingBox>(cutter.DuplicateBrep(), cutterCache[cutter]));
+                            cutterBBs.Add(new Tuple<Brep, BoundingBox>(cutter, cutterCache[cutter]));
                         }
                         else
                         {
                             BoundingBox box = cutter.GetBoundingBox(accurate);
-                            cutterBBs.Add(new Tuple<Brep, BoundingBox>(cutter.DuplicateBrep(), box));
+                            cutterBBs.Add(new Tuple<Brep, BoundingBox>(cutter, box));
                             cutterCache.Add(cutter, box);
                         }
                     }

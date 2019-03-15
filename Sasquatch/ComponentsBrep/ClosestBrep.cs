@@ -147,7 +147,7 @@ namespace Sasquatch
                 {
                     if (computeNormal)
                     {
-                        if (breps[testIndex].ClosestPoint(point, out Point3d tempClosestPoint, out ComponentIndex ci, out double s, out double t, 0, out Vector3d tempNormal))
+                        if (breps[testIndex].DuplicateBrep().ClosestPoint(point, out Point3d tempClosestPoint, out ComponentIndex ci, out double s, out double t, 0, out Vector3d tempNormal))
                         {
                             double tempDist = tempClosestPoint.DistanceToSquared(point);
                             if (closestDist == -1)
@@ -169,7 +169,7 @@ namespace Sasquatch
 
                     else
                     {
-                        Point3d tempClosestPoint = breps[testIndex].ClosestPoint(point);
+                        Point3d tempClosestPoint = breps[testIndex].DuplicateBrep().ClosestPoint(point);
                         if (tempClosestPoint != Point3d.Unset)
                         {
                             double tempDist = tempClosestPoint.DistanceToSquared(point);
@@ -241,9 +241,7 @@ namespace Sasquatch
                         }
                     }
 
-                    foreach (Brep brep in breps) brepCopies.Add(brep.DuplicateBrep());
-
-                    task = Task.Run(() => ComputeClosest(brepCopies, boxes, point, computeNormal), CancelToken);
+                    task = Task.Run(() => ComputeClosest(breps, boxes, point, computeNormal), CancelToken);
                 }
                 TaskList.Add(task);
                 return;
@@ -277,8 +275,6 @@ namespace Sasquatch
                         bb_cache.Add(brep, box);
                     }
                 }
-
-                foreach (Brep brep in breps) brepCopies.Add(brep.DuplicateBrep());
 
                 result = ComputeClosest(breps, boxes, point, computeNormal);
             }

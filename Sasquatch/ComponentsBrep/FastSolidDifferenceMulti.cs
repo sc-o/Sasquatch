@@ -156,7 +156,8 @@ namespace Sasquatch
                         {
                             if (useBB && strict)
                             {
-                                UtilityFunctions.Relation relation = UtilityFunctions.BrepBrep(cutter.Brep, cutter.BoundingBox, result.Brep, result.BoundingBox);
+                                var dupCutter = cutter.Brep.DuplicateBrep();
+                                UtilityFunctions.Relation relation = UtilityFunctions.BrepBrep(dupCutter, cutter.BoundingBox, result.Brep, result.BoundingBox);
                                 if (relation == UtilityFunctions.Relation.Inside)
                                 {
                                     tempResults.Remove(result);
@@ -164,7 +165,7 @@ namespace Sasquatch
                                 else if (relation == UtilityFunctions.Relation.Intersecting)
                                 {
                                     tempResults.Remove(result);
-                                    Brep[] tempResult = Brep.CreateBooleanDifference(result.Brep, cutter.Brep, tolerance);
+                                    Brep[] tempResult = Brep.CreateBooleanDifference(result.Brep, dupCutter, tolerance);
                                     if (tempResult != null)
                                     {
                                         foreach(Brep individualResult in tempResult)
@@ -183,8 +184,9 @@ namespace Sasquatch
                             {
                                 if (!useBB || !UtilityFunctions.Excludes(result.BoundingBox, cutter.BoundingBox))
                                 {
+                                    var dupCutter = cutter.Brep.DuplicateBrep();
                                     tempResults.Remove(result);
-                                    Brep[] tempResult = Brep.CreateBooleanDifference(result.Brep, cutter.Brep, tolerance);
+                                    Brep[] tempResult = Brep.CreateBooleanDifference(result.Brep, dupCutter, tolerance);
                                     if (tempResult != null)
                                     {
                                         if (tempResult.Length != 0)
@@ -195,7 +197,7 @@ namespace Sasquatch
                                                 else tempResults.Add(new BrepBB(individualResult, accurate));
                                             }
                                         }
-                                        else if (!cutter.Brep.IsPointInside(result.Brep.Edges[0].PointAtStart, tolerance, true))
+                                        else if (!dupCutter.IsPointInside(result.Brep.Edges[0].PointAtStart, tolerance, true))
                                         //else if(!UtilityFunctions.PointInBrep(cutter.Brep, result.Brep.Edges[0].PointAtStart, tolerance, 0.001, true))
                                         {
                                             tempResults.Add(result);
@@ -252,18 +254,18 @@ namespace Sasquatch
                             {
                                 if (bb_cache.ContainsKey(brep))
                                 {
-                                    subtractWith.Add(new BrepBB(brep.DuplicateBrep(), bb_cache[brep]));
+                                    subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
                                 }
                                 else
                                 {
                                     BoundingBox box = brep.GetBoundingBox(accurate);
-                                    subtractWith.Add(new BrepBB(brep.DuplicateBrep(), box));
+                                    subtractWith.Add(new BrepBB(brep, box));
                                     bb_cache.Add(brep, box);
                                 }
                             }
                             else
                             {
-                                subtractWith.Add(new BrepBB(brep.DuplicateBrep(), BoundingBox.Unset));
+                                subtractWith.Add(new BrepBB(brep, BoundingBox.Unset));
                             }
                         }
                     }
@@ -303,18 +305,18 @@ namespace Sasquatch
                         {
                             if (bb_cache.ContainsKey(brep))
                             {
-                                subtractWith.Add(new BrepBB(brep.DuplicateBrep(), bb_cache[brep]));
+                                subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
                             }
                             else
                             {
                                 BoundingBox box = brep.GetBoundingBox(accurate);
-                                subtractWith.Add(new BrepBB(brep.DuplicateBrep(), box));
+                                subtractWith.Add(new BrepBB(brep, box));
                                 bb_cache.Add(brep, box);
                             }
                         }
                         else
                         {
-                            subtractWith.Add(new BrepBB(brep.DuplicateBrep(), BoundingBox.Unset));
+                            subtractWith.Add(new BrepBB(brep, BoundingBox.Unset));
                         }
                     }
                 }
