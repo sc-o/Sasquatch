@@ -147,7 +147,17 @@ namespace Sasquatch
                 {
                     if (computeNormal)
                     {
-                        if (breps[testIndex].DuplicateBrep().ClosestPoint(point, out Point3d tempClosestPoint, out ComponentIndex ci, out double s, out double t, 0, out Vector3d tempNormal))
+                        bool found;
+                        Point3d tempClosestPoint;
+                        ComponentIndex ci;
+                        double s;
+                        double t;
+                        Vector3d tempNormal;
+                        lock (breps[testIndex])
+                        {
+                            found = breps[testIndex].ClosestPoint(point, out tempClosestPoint, out ci, out s, out t, 0, out tempNormal);
+                        }
+                        if (found)
                         {
                             double tempDist = tempClosestPoint.DistanceToSquared(point);
                             if (closestDist == -1)
@@ -169,7 +179,11 @@ namespace Sasquatch
 
                     else
                     {
-                        Point3d tempClosestPoint = breps[testIndex].DuplicateBrep().ClosestPoint(point);
+                        Point3d tempClosestPoint;
+                        lock (breps[testIndex])
+                        {
+                            tempClosestPoint = breps[testIndex].ClosestPoint(point);
+                        }
                         if (tempClosestPoint != Point3d.Unset)
                         {
                             double tempDist = tempClosestPoint.DistanceToSquared(point);

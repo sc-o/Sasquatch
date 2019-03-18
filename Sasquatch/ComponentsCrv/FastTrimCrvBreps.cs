@@ -58,20 +58,20 @@ namespace Sasquatch
             var parameters = new List<double>();
             Curve[] splitCurves;
 
-            var dupCache = new Dictionary<Brep, Brep>();
-
-            foreach(Tuple<Brep, BoundingBox> cutter in cutters)
+            foreach (Tuple<Brep, BoundingBox> cutter in cutters)
             {
                 if (!UtilityFunctions.Excludes(curveBB, cutter.Item2))
                 {
-                    var dupCutter = cutter.Item1.DuplicateBrep();
-                    dupCache.Add(cutter.Item1, dupCutter);
-                    Rhino.Geometry.Intersect.Intersection.CurveBrep(curve, dupCutter, tolerance, angleTolerance, out double[] t);
-                    if(t != null && t.Length > 0) parameters.AddRange(t);
+                    double[] t;
+                    lock (cutter.Item1)
+                    {
+                        Rhino.Geometry.Intersect.Intersection.CurveBrep(curve, cutter.Item1, tolerance, angleTolerance, out t);
+                    }
+                    if (t != null && t.Length > 0) parameters.AddRange(t);
                 }
             }
 
-            if(parameters.Count > 0)
+            if (parameters.Count > 0)
             {
                 splitCurves = curve.Split(parameters);
             }
@@ -83,7 +83,7 @@ namespace Sasquatch
             var curvesInside = new List<Curve>();
             var curvesOutside = new List<Curve>();
 
-            foreach(Curve splitCurve in splitCurves)
+            foreach (Curve splitCurve in splitCurves)
             {
                 Point3d p = splitCurve.PointAtNormalizedLength(0.5);
                 bool inside = false;
@@ -91,20 +91,14 @@ namespace Sasquatch
                 {
                     if (cutter.Item2.Contains(p))
                     {
-                        Brep dupCutter = null;
-                        if (dupCache.ContainsKey(cutter.Item1))
+                        lock (cutter.Item1)
                         {
-                            dupCutter = dupCache[cutter.Item1];
-                        }
-                        else
-                        {
-                            dupCutter = cutter.Item1.DuplicateBrep();
-                        }
-                        if (dupCutter.IsSolid && dupCutter.IsPointInside(p, tolerance, true))
-                        //if (cutter.Item1.IsSolid && UtilityFunctions.PointInBrep(cutter.Item1, p, tolerance, angleTolerance, true))
-                        {
-                            inside = true;
-                            break;
+                            if (cutter.Item1.IsSolid && cutter.Item1.IsPointInside(p, tolerance, true))
+                            //if (cutter.Item1.IsSolid && UtilityFunctions.PointInBrep(cutter.Item1, p, tolerance, angleTolerance, true))
+                            {
+                                inside = true;
+                                break;
+                            }
                         }
                     }
                 }

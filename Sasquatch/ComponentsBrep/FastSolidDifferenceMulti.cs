@@ -132,14 +132,14 @@ namespace Sasquatch
 
         public class SolveResults
         {
-            public List<BrepBB> Subtracted { get; set; }
+            public List<Tuple<Brep, BoundingBox>> Subtracted { get; set; }
         }
 
-        private static SolveResults ComputeDifference(BrepBB subtractFrom, List<BrepBB> subtractWith, double tolerance, bool strict, bool accurate, bool retainBB, bool useBB)
+        private static SolveResults ComputeDifference(Tuple<Brep, BoundingBox> subtractFrom, List<Tuple<Brep, BoundingBox>> subtractWith, double tolerance, bool strict, bool accurate, bool retainBB, bool useBB)
         {
             SolveResults results = new SolveResults
             {
-                Subtracted = new List<BrepBB>
+                Subtracted = new List<Tuple<Brep, BoundingBox>>
                 {
                     subtractFrom
                 }
@@ -147,66 +147,73 @@ namespace Sasquatch
 
             if (subtractWith.Count > 0)
             {
-                foreach (BrepBB cutter in subtractWith)
+                foreach (Tuple<Brep, BoundingBox> cutter in subtractWith)
                 {
                     if (results.Subtracted.Count > 0)
                     {
-                        List<BrepBB> tempResults = new List<BrepBB>(results.Subtracted);
-                        foreach (BrepBB result in results.Subtracted)
+                        List<Tuple<Brep, BoundingBox>> tempResults = new List<Tuple<Brep, BoundingBox>>(results.Subtracted);
+                        foreach (Tuple<Brep, BoundingBox> result in results.Subtracted)
                         {
                             if (useBB && strict)
                             {
-                                var dupCutter = cutter.Brep.DuplicateBrep();
-                                UtilityFunctions.Relation relation = UtilityFunctions.BrepBrep(dupCutter, cutter.BoundingBox, result.Brep, result.BoundingBox);
-                                if (relation == UtilityFunctions.Relation.Inside)
+                                lock (cutter.Item1)
                                 {
-                                    tempResults.Remove(result);
-                                }
-                                else if (relation == UtilityFunctions.Relation.Intersecting)
-                                {
-                                    tempResults.Remove(result);
-                                    Brep[] tempResult = Brep.CreateBooleanDifference(result.Brep, dupCutter, tolerance);
-                                    if (tempResult != null)
+                                    UtilityFunctions.Relation relation = UtilityFunctions.BrepBrep(cutter.Item1, cutter.Item2, result.Item1, result.Item2);
+
+
+                                    if (relation == UtilityFunctions.Relation.Inside)
                                     {
-                                        foreach(Brep individualResult in tempResult)
-                                        {
-                                            if (retainBB) tempResults.Add(new BrepBB(individualResult, subtractFrom.BoundingBox));
-                                            else tempResults.Add(new BrepBB(individualResult, accurate));
-                                        }
+                                        tempResults.Remove(result);
                                     }
-                                    else
+                                    else if (relation == UtilityFunctions.Relation.Intersecting)
                                     {
-                                        tempResults.Add(result);
-                                    }
-                                }
-                            }
-                            else
-                            {
-                                if (!useBB || !UtilityFunctions.Excludes(result.BoundingBox, cutter.BoundingBox))
-                                {
-                                    var dupCutter = cutter.Brep.DuplicateBrep();
-                                    tempResults.Remove(result);
-                                    Brep[] tempResult = Brep.CreateBooleanDifference(result.Brep, dupCutter, tolerance);
-                                    if (tempResult != null)
-                                    {
-                                        if (tempResult.Length != 0)
+                                        tempResults.Remove(result);
+                                        Brep[] tempResult = Brep.CreateBooleanDifference(result.Item1, cutter.Item1, tolerance);
+                                        
+                                        if (tempResult != null)
                                         {
                                             foreach (Brep individualResult in tempResult)
                                             {
-                                                if (retainBB) tempResults.Add(new BrepBB(individualResult, subtractFrom.BoundingBox));
-                                                else tempResults.Add(new BrepBB(individualResult, accurate));
+                                                if (retainBB) tempResults.Add(new Tuple<Brep, BoundingBox>(individualResult, subtractFrom.Item2));
+                                                else tempResults.Add(new Tuple<Brep, BoundingBox>(individualResult, individualResult.GetBoundingBox(accurate)));
                                             }
                                         }
-                                        else if (!dupCutter.IsPointInside(result.Brep.Edges[0].PointAtStart, tolerance, true))
-                                        //else if(!UtilityFunctions.PointInBrep(cutter.Brep, result.Brep.Edges[0].PointAtStart, tolerance, 0.001, true))
+                                        else
                                         {
                                             tempResults.Add(result);
                                         }
                                     }
                                 }
                             }
+                            else
+                            {
+                                if (!useBB || !UtilityFunctions.Excludes(result.Item2, cutter.Item2))
+                                {
+                                    lock (cutter.Item1)
+                                    {
+                                        tempResults.Remove(result);
+                                        Brep[] tempResult = Brep.CreateBooleanDifference(result.Item1, cutter.Item1, tolerance);
+                                        if (tempResult != null)
+                                        {
+                                            if (tempResult.Length != 0)
+                                            {
+                                                foreach (Brep individualResult in tempResult)
+                                                {
+                                                    if (retainBB) tempResults.Add(new Tuple<Brep, BoundingBox>(individualResult, subtractFrom.Item2));
+                                                    else tempResults.Add(new Tuple<Brep, BoundingBox>(individualResult, individualResult.GetBoundingBox(accurate)));
+                                                }
+                                            }
+                                            else if (!cutter.Item1.IsPointInside(result.Item1.Edges[0].PointAtStart, tolerance, true))
+                                            //else if(!UtilityFunctions.PointInBrep(cutter.Brep, result.Brep.Edges[0].PointAtStart, tolerance, 0.001, true))
+                                            {
+                                                tempResults.Add(result);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
-                        results.Subtracted = new List<BrepBB>(tempResults);
+                        results.Subtracted = new List<Tuple<Brep, BoundingBox>>(tempResults);
                     }
                     
                 }
@@ -244,9 +251,11 @@ namespace Sasquatch
                     bool strict = trueIntersection;
                     bool accurate = strictBounding;
 
-                    BrepBB subtractFrom = new BrepBB(subtractFromTemp, accurate);
+                    //BrepBB subtractFrom = new BrepBB(subtractFromTemp, accurate);
+                    var subtractFrom = new Tuple<Brep, BoundingBox>(subtractFromTemp, subtractFromTemp.GetBoundingBox(accurate));
 
-                    List<BrepBB> subtractWith = new List<BrepBB>();
+                    //List<BrepBB> subtractWith = new List<BrepBB>();
+                    var subtractWith = new List<Tuple<Brep, BoundingBox>>();
                     {
                         foreach (Brep brep in subtractWithTemp)
                         {
@@ -254,18 +263,21 @@ namespace Sasquatch
                             {
                                 if (bb_cache.ContainsKey(brep))
                                 {
-                                    subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
+                                    //subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
+                                    subtractWith.Add(new Tuple<Brep, BoundingBox>(brep, bb_cache[brep]));
                                 }
                                 else
                                 {
                                     BoundingBox box = brep.GetBoundingBox(accurate);
-                                    subtractWith.Add(new BrepBB(brep, box));
+                                    //subtractWith.Add(new BrepBB(brep, box));
+                                    subtractWith.Add(new Tuple<Brep, BoundingBox>(brep, box));
                                     bb_cache.Add(brep, box);
                                 }
                             }
                             else
                             {
-                                subtractWith.Add(new BrepBB(brep, BoundingBox.Unset));
+                                //subtractWith.Add(new BrepBB(brep, BoundingBox.Unset));
+                                subtractWith.Add(new Tuple<Brep, BoundingBox>(brep, BoundingBox.Unset));
                             }
                         }
                     }
@@ -295,9 +307,11 @@ namespace Sasquatch
                 bool strict = trueIntersection;
                 bool accurate = strictBounding;
 
-                BrepBB subtractFrom = new BrepBB(subtractFromTemp, accurate);
+                //BrepBB subtractFrom = new BrepBB(subtractFromTemp, accurate);
+                var subtractFrom = new Tuple<Brep, BoundingBox>(subtractFromTemp, subtractFromTemp.GetBoundingBox(accurate));
 
-                List<BrepBB> subtractWith = new List<BrepBB>();
+                //List<BrepBB> subtractWith = new List<BrepBB>();
+                var subtractWith = new List<Tuple<Brep, BoundingBox>>();
                 {
                     foreach (Brep brep in subtractWithTemp)
                     {
@@ -305,18 +319,21 @@ namespace Sasquatch
                         {
                             if (bb_cache.ContainsKey(brep))
                             {
-                                subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
+                                //subtractWith.Add(new BrepBB(brep, bb_cache[brep]));
+                                subtractWith.Add(new Tuple<Brep, BoundingBox>(brep, bb_cache[brep]));
                             }
                             else
                             {
                                 BoundingBox box = brep.GetBoundingBox(accurate);
-                                subtractWith.Add(new BrepBB(brep, box));
+                                //subtractWith.Add(new BrepBB(brep, box));
+                                subtractWith.Add(new Tuple<Brep, BoundingBox>(brep, box));
                                 bb_cache.Add(brep, box);
                             }
                         }
                         else
                         {
-                            subtractWith.Add(new BrepBB(brep, BoundingBox.Unset));
+                            //subtractWith.Add(new BrepBB(brep, BoundingBox.Unset));
+                            subtractWith.Add(new Tuple<Brep, BoundingBox>(brep, BoundingBox.Unset));
                         }
                     }
                 }
@@ -329,9 +346,9 @@ namespace Sasquatch
             if (result != null)
             {
                 List<Brep> brepResults = new List<Brep>();
-                foreach(BrepBB brepResult in result.Subtracted)
+                foreach(Tuple<Brep, BoundingBox> brepResult in result.Subtracted)
                 {
-                    brepResults.Add(brepResult.Brep);
+                    brepResults.Add(brepResult.Item1);
                 }
                 DA.SetDataList(0, brepResults);
             }

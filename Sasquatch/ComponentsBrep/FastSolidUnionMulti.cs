@@ -138,7 +138,7 @@ namespace Sasquatch
             var breps_toUnion = new List<Brep>();
             foreach (BrepBB brep_reduced in breps_reduced)
             {
-                breps_toUnion.Add(brep_reduced.Brep.DuplicateBrep());
+                breps_toUnion.Add(brep_reduced.Brep);
             }
 
             var breps_results = new List<Brep>();
@@ -147,7 +147,12 @@ namespace Sasquatch
                 breps_results.Add(brep_excuded.Brep);
             }
 
-            Brep[] unionResults = Brep.CreateBooleanUnion(breps_toUnion, tolerance);
+            Brep[] unionResults;
+            lock (breps_toUnion)
+            {
+                unionResults = Brep.CreateBooleanUnion(breps_toUnion, tolerance);
+            }
+
             if (unionResults != null && unionResults.Length != 0)
             {
                 breps_results.AddRange(unionResults);

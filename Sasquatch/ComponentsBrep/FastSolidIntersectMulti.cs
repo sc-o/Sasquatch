@@ -152,16 +152,19 @@ namespace Sasquatch
             var setA_brep = new List<Brep>();
             foreach(BrepBB setA_item in setA)
             {
-                setA_brep.Add(setA_item.Brep.DuplicateBrep());
+                setA_brep.Add(setA_item.Brep);
             }
 
             var setB_brep = new List<Brep>();
             foreach (BrepBB setB_item in setB)
             {
-                setB_brep.Add(setB_item.Brep.DuplicateBrep());
+                setB_brep.Add(setB_item.Brep);
             }
 
-            results.Intersected = Brep.CreateBooleanIntersection(setA_brep, setB_brep, tolerance);
+            lock (setA_brep) lock (setB_brep)
+            {
+                results.Intersected = Brep.CreateBooleanIntersection(setA_brep, setB_brep, tolerance);
+            }
 
             return results;
         }

@@ -117,7 +117,10 @@ namespace Sasquatch
                 {
                     if (!useBoundingBoxes || RayBoxIntersect(rays[j], box))
                     {
-                        double tTemp = Rhino.Geometry.Intersect.Intersection.MeshRay(mesh, rays[j].Ray);
+                        double tTemp;
+                        lock (mesh) {
+                            tTemp = Rhino.Geometry.Intersect.Intersection.MeshRay(mesh, rays[j].Ray);
+                        }
                         if (tTemp >= 0)
                         {
                             if (tTemp < t[j] || t[j] == -1)
@@ -179,7 +182,7 @@ namespace Sasquatch
                     foreach (GH_Mesh ghMesh in ghMeshes)
                     {
                         var mesh = ghMesh.Value;
-                        meshes.Add(mesh.DuplicateMesh());
+                        meshes.Add(mesh);
 
                         if (computeBB)
                         {
@@ -235,7 +238,7 @@ namespace Sasquatch
                 foreach (GH_Mesh ghMesh in ghMeshes)
                 {
                     var mesh = ghMesh.Value;
-                    meshes.Add(mesh.DuplicateMesh());
+                    meshes.Add(mesh);
 
                     if (computeBB)
                     {
