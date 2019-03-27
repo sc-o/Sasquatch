@@ -145,6 +145,9 @@ namespace Sasquatch
                 }
             };
 
+            var dict = subtractFrom.Item1.UserDictionary;
+            var userStrings = subtractFrom.Item1.GetUserStrings();
+
             if (subtractWith.Count > 0)
             {
                 foreach (Tuple<Brep, BoundingBox> cutter in subtractWith)
@@ -213,11 +216,29 @@ namespace Sasquatch
                                 }
                             }
                         }
+
+                        foreach(var tempResult in tempResults)
+                        {
+                            if (dict != null)
+                            {
+                                tempResult.Item1.UserDictionary.AddContentsFrom(dict);
+                            }
+
+                            if(userStrings != null && userStrings.Count != 0)
+                            {
+                                var keys = userStrings.AllKeys;
+                                foreach(var key in keys)
+                                {
+                                    tempResult.Item1.SetUserString(key, userStrings[key]);
+                                }
+                            }
+                        }
                         results.Subtracted = new List<Tuple<Brep, BoundingBox>>(tempResults);
                     }
                     
                 }
             }
+            
 
             return results;
         }
