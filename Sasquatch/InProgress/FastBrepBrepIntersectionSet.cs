@@ -69,19 +69,22 @@ namespace Sasquatch
                     {
                         lock (brep2.Item1)
                         {
-                            if (Intersection.BrepBrep(brep1.Item1, brep2.Item1, tolerance, out Curve[] curves, out Point3d[] points))
-                            {
-                                intIndices.Add(i);
-                            }
+                            Intersection.BrepBrep(brep1.Item1, brep2.Item1, tolerance, out Curve[] curves, out Point3d[] points);
+                            
+                            bool intersects = false;
 
                             if (curves != null && curves.Length > 0)
                             {
                                 intCurves.AddRange(curves);
+                                intersects = true;
                             }
                             if (points != null && points.Length > 0)
                             {
                                 intPoints.AddRange(points);
+                                intersects = true;
                             }
+
+                            if(intersects) intIndices.Add(i);
                         }
                     }
                 }
