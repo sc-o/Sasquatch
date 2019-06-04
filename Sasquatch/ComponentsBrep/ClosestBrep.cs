@@ -149,13 +149,10 @@ namespace Sasquatch
                     {
                         bool found;
                         Point3d tempClosestPoint;
-                        ComponentIndex ci;
-                        double s;
-                        double t;
                         Vector3d tempNormal;
                         lock (breps[testIndex])
                         {
-                            found = breps[testIndex].ClosestPoint(point, out tempClosestPoint, out ci, out s, out t, 0, out tempNormal);
+                            found = breps[testIndex].ClosestPoint(point, out tempClosestPoint, out ComponentIndex ci, out double s, out double t, 0, out tempNormal);
                         }
                         if (found)
                         {

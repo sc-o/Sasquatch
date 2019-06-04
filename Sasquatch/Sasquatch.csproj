@@ -71,8 +71,7 @@
   <ItemGroup>
     <Compile Include="ComponentsCrv\TrimCrvPlaneMany.cs" />
     <Compile Include="ComponentsCrv\TrimCurvePlane.cs" />
-    <None Include="FastSolidDiffTest1.cs" />
-    <None Include="FastSolidDiffTest2.cs" />
+    <Compile Include="FastSolidDiffCustom.cs" />
     <Compile Include="InProgress\FastBrepBrepIntersectionSet.cs" />
     <Compile Include="InProgress\SplitBrepWithCurve.cs" />
     <Compile Include="InProgress\Tween2Planes.cs" />
