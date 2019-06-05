@@ -172,7 +172,7 @@ namespace Sasquatch
                                     {
                                         tempResults.Remove(result);
                                         Brep[] tempResult = Brep.CreateBooleanDifference(result.Item1, cutter.Item1, tolerance);
-                                        
+
                                         if (tempResult != null)
                                         {
                                             foreach (Brep individualResult in tempResult)
@@ -217,23 +217,34 @@ namespace Sasquatch
                             }
                         }
 
-                        foreach(var tempResult in tempResults)
+                        for (int i = 0; i < tempResults.Count; i++)
                         {
-                            if (dict != null)
+                            
+                            if (tempResults[i].Item1 != null && tempResults[i].Item1.UserDictionary == null)
                             {
-                                tempResult.Item1.UserDictionary.AddContentsFrom(dict);
+                                int tries = 0;
+                                while (tempResults[i].Item1.UserDictionary == null && tries < 100)
+                                {
+                                    tempResults[i] = new Tuple<Brep, BoundingBox>(tempResults[i].Item1.DuplicateBrep(), tempResults[i].Item2);
+                                    tries++;
+                                }
+                            }
+                            if (dict != null && tempResults[i].Item1 != null && tempResults[i].Item1.UserDictionary != null)
+                            {
+                                tempResults[i].Item1.UserDictionary.AddContentsFrom(dict);
                             }
 
-                            if(userStrings != null && userStrings.Count != 0)
+                            if (userStrings != null && userStrings.Count != 0)
                             {
                                 var keys = userStrings.AllKeys;
-                                foreach(var key in keys)
+                                foreach (var key in keys)
                                 {
-                                    tempResult.Item1.SetUserString(key, userStrings[key]);
+                                    tempResults[i].Item1.SetUserString(key, userStrings[key]);
                                 }
                             }
                         }
                         results.Subtracted = new List<Tuple<Brep, BoundingBox>>(tempResults);
+                        
                     }
                     
                 }

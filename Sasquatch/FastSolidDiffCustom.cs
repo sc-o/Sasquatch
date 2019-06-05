@@ -199,7 +199,13 @@ namespace Sasquatch
                                 {
                                     lock (result)
                                     {
-                                        relation = UtilityFunctions.BrepBrep(cutter.Brep.Value.DuplicateBrep(), cutter.BoundingBox, result.Brep.Value.DuplicateBrep(), result.BoundingBox);
+                                        var cutterBrep = cutter.Brep.Value.DuplicateBrep();
+                                        var resultBrep = result.Brep.Value.DuplicateBrep();
+                                        
+                                        relation = UtilityFunctions.BrepBrep(cutterBrep, cutter.BoundingBox, resultBrep, result.BoundingBox);
+
+                                        cutterBrep.Dispose();
+                                        resultBrep.Dispose();
                                     }
                                 }
 
@@ -215,7 +221,13 @@ namespace Sasquatch
                                     {
                                         lock (cutter)
                                         {
-                                            tempResult = Brep.CreateBooleanDifference(result.Brep.Value.DuplicateBrep(), cutter.Brep.Value.DuplicateBrep(), tolerance);
+                                            var cutterBrep = cutter.Brep.Value.DuplicateBrep();
+                                            var resultBrep = result.Brep.Value.DuplicateBrep();
+                                            
+                                            tempResult = Brep.CreateBooleanDifference(resultBrep, cutterBrep, tolerance);
+
+                                            cutterBrep.Dispose();
+                                            resultBrep.Dispose();
                                         }
                                     }
 
@@ -245,7 +257,10 @@ namespace Sasquatch
                                     {
                                         lock (cutter)
                                         {
-                                            tempResult = Brep.CreateBooleanDifference(result.Brep.Value.DuplicateBrep(), cutter.Brep.Value.DuplicateBrep(), tolerance);
+                                            var cutterBrep = cutter.Brep.Value.DuplicateBrep();
+                                            var resultBrep = result.Brep.Value.DuplicateBrep();
+                                            
+                                            tempResult = Brep.CreateBooleanDifference(resultBrep, cutterBrep, tolerance);
 
                                             if (tempResult != null)
                                             {
@@ -257,12 +272,15 @@ namespace Sasquatch
                                                         else tempResults.Add(new BrepBB(new GH_Brep(individualResult), accurate, subtractFrom.Path, subtractFrom.PathIndex));
                                                     }
                                                 }
-                                                else if (!cutter.Brep.Value.DuplicateBrep().IsPointInside(result.Brep.Value.DuplicateBrep().Edges[0].PointAtStart, tolerance, true))
+                                                else if (!cutterBrep.IsPointInside(resultBrep.Edges[0].PointAtStart, tolerance, true))
                                                 //else if(!UtilityFunctions.PointInBrep(cutter.Brep, result.Brep.Edges[0].PointAtStart, tolerance, 0.001, true))
                                                 {
                                                     tempResults.Add(result);
                                                 }
                                             }
+
+                                            cutterBrep.Dispose();
+                                            resultBrep.Dispose();
                                         }
                                     }
                                     
