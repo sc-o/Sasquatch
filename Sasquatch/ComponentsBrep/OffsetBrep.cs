@@ -52,6 +52,13 @@ namespace Sasquatch
             if (offset != 0)
             {
                 offsetBrep.AddRange(Brep.CreateOffsetBrep(brep, offset, solid, sharp, tolerance, out Brep[] outBlends, out Brep[] outWalls));
+                foreach(Brep offsetItem in offsetBrep)
+                {
+                    if (offsetItem.SolidOrientation == BrepSolidOrientation.Inward)
+                    {
+                        offsetItem.Flip();
+                    }
+                }
             }
             else
             {

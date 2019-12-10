@@ -81,7 +81,11 @@ namespace Sasquatch
                     foreach (var tempResult in tempResults)
                     {
                         var cappedResult = tempResult.CapPlanarHoles(tolerance);
-                        if (cappedResult != null) resultList.Add(cappedResult);
+                        if (cappedResult != null)
+                        {
+                            if (cappedResult.SolidOrientation == BrepSolidOrientation.Inward) cappedResult.Flip();
+                            resultList.Add(cappedResult);
+                        }
                         else resultList.Add(tempResult);
                     }
                 }

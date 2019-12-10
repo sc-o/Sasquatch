@@ -297,7 +297,11 @@ namespace Sasquatch
                                     foreach (Brep trimmedResult in trimmedResults)
                                     {
                                         var cappedResult = trimmedResult.CapPlanarHoles(tolerance);
-                                        if (cappedResult != null) oppositeResults.Add(cappedResult);
+                                        if (cappedResult != null)
+                                        {
+                                            if (cappedResult.SolidOrientation == BrepSolidOrientation.Inward) cappedResult.Flip();
+                                            oppositeResults.Add(cappedResult);
+                                        }
                                         else oppositeResults.Add(trimmedResult);
                                     }
                                 }
@@ -457,13 +461,13 @@ namespace Sasquatch
                 //if(!DA.GetData(2, ref plane)) return;
 
                 Plane oppositePlane = Plane.Unset;
-                //if(!DA.GetData(3, ref oppositePlane)) return;
+                if(!DA.GetData(3, ref oppositePlane)) oppositePlane = Plane.Unset;
 
                 double tolerance = new double();
                 //DA.GetData(4, ref tolerance);
 
                 Task<SolveResults> task = null;
-                if (DA.GetData(0, ref toExtrude) && DA.GetData(1, ref direction) && DA.GetData(2, ref plane) && DA.GetData(3, ref oppositePlane) && DA.GetData(4, ref tolerance))
+                if (DA.GetData(0, ref toExtrude) && DA.GetData(1, ref direction) && DA.GetData(2, ref plane) && DA.GetData(4, ref tolerance))
                 {
                     task = Task.Run(() => ComputeExtrusion(toExtrude, direction, plane, oppositePlane, tolerance), CancelToken);
                 }
@@ -483,7 +487,7 @@ namespace Sasquatch
                 if (!DA.GetData(2, ref plane)) return;
 
                 Plane oppositePlane = Plane.Unset;
-                if (!DA.GetData(3, ref oppositePlane)) return;
+                if (!DA.GetData(3, ref oppositePlane)) oppositePlane = Plane.Unset;
 
                 double tolerance = new double();
                 if(!DA.GetData(4, ref tolerance)) return;
