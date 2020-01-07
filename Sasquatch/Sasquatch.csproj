@@ -72,6 +72,7 @@
     <Compile Include="ComponentsCrv\TrimCrvPlaneMany.cs" />
     <Compile Include="ComponentsCrv\TrimCurvePlane.cs" />
     <Compile Include="FastSolidDiffCustom.cs" />
+    <Compile Include="InProgress\TrimInsideOutsideMulti.cs" />
     <Compile Include="InProgress\FastBrepBrepIntersectionSet.cs" />
     <Compile Include="InProgress\SplitBrepWithCurve.cs" />
     <Compile Include="InProgress\Tween2Planes.cs" />
