@@ -25,7 +25,7 @@ namespace Sasquatch
         protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
         {
             pManager.AddBrepParameter("Brep", "B", "Brep to split", GH_ParamAccess.item);
-            pManager.AddCurveParameter("Curve", "C", "Splitting curves as list", GH_ParamAccess.list);
+            pManager.AddCurveParameter("Curves", "C", "Splitting curves as list", GH_ParamAccess.list);
             pManager.AddNumberParameter("Tolerance", "T", "Tolerance for intersection. Default is document tolerance.", GH_ParamAccess.item, DocumentTolerance());
         }
 
