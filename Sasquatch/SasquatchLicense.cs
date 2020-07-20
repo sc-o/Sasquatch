@@ -29,6 +29,11 @@ namespace Sasquatch
             Instances.ComponentServer.AddCategoryIcon("Sasquatch", Properties.Resource.Sasquatch16x16);
 
             if (LimitedLicense) {
+
+                System.Windows.Forms.MessageBox.Show("A development build of Sasquatch by Scott Overall and SHoP Architects has been detected. Please visit https://www.food4rhino.com/app/sasquatch-utilities for the latest public release of Sasquatch if this message has been received in error.");
+                return GH_LoadingInstruction.Proceed;
+
+                /**
                 DateTime netTime = DateTime.MaxValue;
 
                 try
@@ -50,6 +55,7 @@ namespace Sasquatch
                     System.Windows.Forms.MessageBox.Show("Sasquatch by SHoP Architects has expired or you are not connected to the internet. Please connect to the internet or contact spo@shoparc.com for an updated license.");
                     return GH_LoadingInstruction.Abort;
                 }
+                **/
             }
             else
             {
