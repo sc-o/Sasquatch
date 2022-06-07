@@ -78,7 +78,7 @@ namespace Sasquatch
                         if (angle > Math.PI) angle = -(2 * Math.PI - angle);
                         angleSum += angle;
                     }
-                    if ((angleSum < 0 && clockwise) || (angleSum > 0 && !clockwise)) reverse = true;
+                    if ((angleSum > 0 && clockwise) || (angleSum < 0 && !clockwise)) reverse = true;
                     if (Math.Abs(angleSum) < 0.01)
                     {
                         reverse = false;

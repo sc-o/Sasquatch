@@ -64,14 +64,16 @@ namespace Sasquatch
                 biPlanes.Add(new Plane(segments[i].PointAtEnd, vec1 + vec2));
 
                 if (biVecs[i].Length != 0) {
-                    biPlanes[i].Rotate(Vector3d.VectorAngle(biPlanes[i].XAxis, biVecs[i]), biPlanes[i].ZAxis);
+                    var tempPlane = biPlanes[i];
+                    tempPlane.Rotate(Vector3d.VectorAngle(tempPlane.XAxis, biVecs[i], tempPlane), tempPlane.ZAxis);
+                    biPlanes[i] = tempPlane;
                 }
             }
 
             if (curve.IsClosed)
             {
-                var vec1 = curve.TangentAtEnd;
-                var vec2 = curve.TangentAtStart;
+                var vec1 = curve.TangentAtStart;
+                var vec2 = curve.TangentAtEnd;
 
                 biPlanes.Reverse();
                 biVecs.Reverse();
@@ -87,11 +89,48 @@ namespace Sasquatch
 
                 if (biVecs[0].Length != 0)
                 {
-                    biPlanes[0].Rotate(Vector3d.VectorAngle(biPlanes[0].XAxis, biVecs[0]), biPlanes[0].ZAxis);
+                    var tempPlane = biPlanes[0];
+                    tempPlane.Rotate(Vector3d.VectorAngle(tempPlane.XAxis, biVecs[0], tempPlane), tempPlane.ZAxis);
+                    biPlanes[0] = tempPlane;
                 }
             }
             else
             {
+
+                if(biPlanes.Count >= 1 && biVecs.Count >= 1)
+                {
+
+                    biPlanes.Reverse();
+                    biVecs.Reverse();
+
+                    biVecs.Add(new Vector3d(biVecs[biVecs.Count-1]));
+
+                    biPlanes.Add(new Plane(curve.PointAtStart, curve.TangentAtStart));
+
+                    var tempPlane2 = biPlanes[biPlanes.Count-1];
+                    tempPlane2.Rotate(Vector3d.VectorAngle(tempPlane2.XAxis, biVecs[biVecs.Count - 1], tempPlane2), tempPlane2.ZAxis);
+                    biPlanes[biPlanes.Count - 1] = tempPlane2;
+
+                    biVecs.Remove(biVecs[biVecs.Count - 1]);
+                    biVecs.Add(new Vector3d(tempPlane2.XAxis));
+
+                    biPlanes.Reverse();
+                    biVecs.Reverse();
+
+                    biVecs.Add(new Vector3d(biVecs[biVecs.Count-1]));
+
+                    biPlanes.Add(new Plane(curve.PointAtEnd, curve.TangentAtEnd));
+
+                    var tempPlane3 = biPlanes[biPlanes.Count - 1];
+                    tempPlane3.Rotate(Vector3d.VectorAngle(tempPlane3.XAxis, biVecs[biVecs.Count - 1], tempPlane3), tempPlane3.ZAxis);
+                    biPlanes[biPlanes.Count - 1] = tempPlane3;
+
+                    biVecs.Remove(biVecs[biVecs.Count - 1]);
+                    biVecs.Add(new Vector3d(tempPlane3.XAxis));
+
+                }
+
+                /*
                 biPlanes.Reverse();
                 biVecs.Reverse();
 
@@ -105,6 +144,10 @@ namespace Sasquatch
                 biVecs.Add(new Vector3d(0, 0, 0));
 
                 biPlanes.Add(new Plane(curve.PointAtEnd, curve.TangentAtEnd));
+                */
+
+
+
             }
 
             DA.SetDataList(0, biPlanes);
