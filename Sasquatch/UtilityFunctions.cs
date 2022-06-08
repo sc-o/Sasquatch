@@ -252,7 +252,7 @@ namespace Sasquatch
             
                 if (!xAxis.IsZero)
                 {
-                    double angle = Vector3d.VectorAngle(tween.XAxis, xAxis);
+                    double angle = Vector3d.VectorAngle(tween.XAxis, xAxis, tween);
                     tween.Rotate(angle, tween.ZAxis);
                 }
 
