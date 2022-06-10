@@ -23,6 +23,10 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
         {
+
+            pManager.AddNumberParameter("Sorted Values","SV", "Sorted Values as a list", GH_ParamAccess.list);
+            pManager.AddIntegerParameter("Domain Size", "DS", "Domain Size", GH_ParamAccess.item);
+
         }
 
         /// <summary>
@@ -30,6 +34,8 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
         {
+            pManager.AddIntegerParameter("Group Count", "GC", "Group Count", GH_ParamAccess.list);
+            pManager.AddIntegerParameter("Start Index", "SI", "Start Index", GH_ParamAccess.list);
         }
 
         /// <summary>
@@ -38,6 +44,58 @@ namespace Sasquatch
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void SolveInstance(IGH_DataAccess DA)
         {
+            List<double> values = new List<double>();
+            var size = 0;
+
+            if (!DA.GetDataList(0, values))
+                return;
+            if (!DA.GetData(1,ref size))
+                return;
+
+            List<int> groupSizeList = new List<int>();
+            List<int> groupStartList = new List<int>();
+            List<double> valueListCopy = new List<double>(values);
+            int count = 0;
+
+            while (valueListCopy.Count > 0 && count < 100)
+            {
+                int groupSize = 1;
+                int groupStart = 0;
+
+                //Start with each item in the list
+                for (int i = 0; i < valueListCopy.Count; i++)
+                {
+                    double target = valueListCopy[i] + size;
+                    int tempGroupSize = 1;
+                    //iterate through the rest of the list
+                    if (i < valueListCopy.Count - 1)
+                    {
+                        for (int j = i + 1; j < valueListCopy.Count; j++)
+                        {
+                            if (valueListCopy[j] <= target)
+                            {
+                                tempGroupSize++;
+                            }
+                        }
+                    }
+
+                    if (tempGroupSize > groupSize)
+                    {
+                        groupSize = tempGroupSize;
+                        groupStart = i;
+                    }
+
+                }
+
+                groupSizeList.Add(groupSize);
+                groupStartList.Add(values.IndexOf(valueListCopy[groupStart]));
+                valueListCopy.RemoveRange(groupStart, groupSize);
+                count++;
+            }
+
+            DA.SetDataList(0, groupSizeList);
+            DA.SetDataList(1, groupStartList);
+
         }
 
         /// <summary>
