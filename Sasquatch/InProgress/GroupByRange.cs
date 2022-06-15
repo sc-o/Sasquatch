@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 using Grasshopper.Kernel;
 using Rhino.Geometry;
+using Grasshopper.Kernel.Data;
+using Grasshopper.Kernel.Types;
 
 namespace Sasquatch
 {
@@ -24,7 +26,8 @@ namespace Sasquatch
         protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
         {
 
-            pManager.AddNumberParameter("Sorted Values","SV", "Sorted Values as a list", GH_ParamAccess.list);
+            pManager.AddNumberParameter("Values","V", "Values as a list", GH_ParamAccess.list);
+            pManager.AddGenericParameter("Items", "I", "Items to cluster concurrently", GH_ParamAccess.list);
             pManager.AddIntegerParameter("Domain Size", "DS", "Domain Size", GH_ParamAccess.item);
 
         }
@@ -34,8 +37,9 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
         {
-            pManager.AddIntegerParameter("Group Count", "GC", "Group Count", GH_ParamAccess.list);
-            pManager.AddIntegerParameter("Start Index", "SI", "Start Index", GH_ParamAccess.list);
+            pManager.AddNumberParameter("Clustered Values", "CV", "Clustered values", GH_ParamAccess.tree);
+            pManager.AddGenericParameter("Clustered Items", "CI", "Concurrently clustered items", GH_ParamAccess.tree);
+            pManager.AddIntegerParameter("Index Map", "IM", "Index map", GH_ParamAccess.list);
         }
 
         /// <summary>
@@ -44,17 +48,26 @@ namespace Sasquatch
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void SolveInstance(IGH_DataAccess DA)
         {
+
             List<double> values = new List<double>();
+            List<Object> items = new List<Object>();
             var size = 0;
 
             if (!DA.GetDataList(0, values))
                 return;
-            if (!DA.GetData(1,ref size))
+            if (!DA.GetDataList(1, items))
                 return;
+            if (!DA.GetData(2, ref size))
+                return;
+
+            double[] valueArray = values.ToArray();
+            Object[] itemsArray = items.ToArray();
+            Array.Sort(valueArray, itemsArray);
+
 
             List<int> groupSizeList = new List<int>();
             List<int> groupStartList = new List<int>();
-            List<double> valueListCopy = new List<double>(values);
+            List<double> valueListCopy = new List<double>(valueArray);
             int count = 0;
 
             while (valueListCopy.Count > 0 && count < 100)
@@ -88,13 +101,86 @@ namespace Sasquatch
                 }
 
                 groupSizeList.Add(groupSize);
-                groupStartList.Add(values.IndexOf(valueListCopy[groupStart]));
+
+                var valueArrayList = new List<double>();
+
+                for (int i = 0; i < valueArray.Length; i++)
+                    {
+
+                        valueArrayList.Add(valueArray[i]);
+
+                    }
+                groupStartList.Add(valueArrayList.IndexOf(valueListCopy[groupStart]));
                 valueListCopy.RemoveRange(groupStart, groupSize);
                 count++;
+
             }
 
-            DA.SetDataList(0, groupSizeList);
-            DA.SetDataList(1, groupStartList);
+            int[] groupSizeArray = groupSizeList.ToArray();
+            int[] groupStartArray = groupStartList.ToArray();
+            Array.Sort(groupStartArray, groupSizeArray);
+
+            var grp = new List<int>();
+            var ctr = 0;
+
+            for (int i = 0; i < groupStartArray.Length; i++)
+            {
+                
+                for(int j = 0; j < groupSizeArray[i]; j++)
+                {
+
+                    grp.Add(ctr);
+
+                }
+
+                ctr++;
+
+            }
+
+            var grpReal = new List<int>();
+
+            for (int i = 0; i < valueArray.Length; i++)
+            {
+
+                for (int j = 0; j < valueArray.Length; j++)
+                {
+                    if (values[i].Equals(valueArray[j]))
+                    {
+
+                        grpReal.Add(grp[j]);
+
+                    }
+
+                }
+
+            }
+
+            DA.SetDataList(2, grpReal);
+
+            var valueClusters = new GH_Structure<GH_Number>();
+            var objectClusters = new GH_Structure<GH_Goo<Object>>();
+
+            for(int i = 0; i < grpReal.Count; i++)
+            {
+                for (int j = 0; j < groupSizeArray.Length; j++)
+                {
+
+                    int[] path = new int[] { DA.Iteration, j };
+
+                    if (grpReal[i].Equals(j))
+                    {
+
+                        valueClusters.Append(new GH_Number(values[i]), new GH_Path(path));
+                        objectClusters.Append(new GH_Goo<Object>(items[i]), new GH_Path(path));
+
+                    }
+
+                }
+
+            }
+
+            DA.SetDataTree(0, valueClusters);
+            DA.SetDataTree(1, objectClusters);
 
         }
 
