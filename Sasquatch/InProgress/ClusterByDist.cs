@@ -29,6 +29,7 @@ namespace Sasquatch.InProgress
         {
 
             pManager.AddPointParameter("Points", "pts", "points", GH_ParamAccess.list);
+            pManager.AddGenericParameter("Items", "I", "Items to cluster concurrently", GH_ParamAccess.list);
             pManager.AddNumberParameter("max distance", "maxDist", "maximum distance", GH_ParamAccess.item);
 
         }
@@ -39,7 +40,9 @@ namespace Sasquatch.InProgress
         protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
         {
 
-            pManager.AddIntegerParameter("Point clusters", "ptClusters", "point clusters", GH_ParamAccess.list);
+            pManager.AddPointParameter("Clustered points", "CP", "Clustered points", GH_ParamAccess.tree);
+            pManager.AddGenericParameter("Clustered Items", "CI", "Concurrently clustered items", GH_ParamAccess.tree);
+            pManager.AddIntegerParameter("Index Map", "IM", "Index map", GH_ParamAccess.list);
 
         }
 
@@ -51,16 +54,21 @@ namespace Sasquatch.InProgress
         {
 
             var pts = new List<Point3d>();
-            if (!DA.GetDataList(0, pts)) return;
+            if (!DA.GetDataList(0, pts)) 
+                return;
+
+
+            List<Object> items = new List<Object>();
+            if (!DA.GetDataList(1, items))
+                return;
 
             var maxDist = 0.0;
-            if (!DA.GetData(1, ref maxDist))
+            if (!DA.GetData(2, ref maxDist))
                 return;
 
             List<int?> groups = new List<int?>();
             List<int> searchPts = new List<int>();
             List<int> remainingPts = new List<int>();
-
             int lastGroup = -1;
 
             for (int i = 0; i < pts.Count; i++)
@@ -111,7 +119,32 @@ namespace Sasquatch.InProgress
 
             }
 
-            DA.SetDataList(0, grp);
+            DA.SetDataList(2, grp);
+
+            var pointClusters = new GH_Structure<GH_Point>();
+            var objectClusters = new GH_Structure<GH_Goo<Object>>();
+
+            for(int i = 0; i < grp.Count; i++)
+            {
+                for (int j = 0; j < grp.Count; j++)
+                {
+
+                    int[] path = new int[] { DA.Iteration, j };
+
+                    if (grp[i].Equals(j))
+                    {
+
+                        pointClusters.Append(new GH_Point(pts[i]), new GH_Path(path));
+                        objectClusters.Append(new GH_Goo<Object>(items[i]), new GH_Path(path));
+
+                    }
+
+                }
+
+            }
+
+            DA.SetDataTree(0, pointClusters);
+            DA.SetDataTree(1, objectClusters);
         }
 
         /// <summary>
