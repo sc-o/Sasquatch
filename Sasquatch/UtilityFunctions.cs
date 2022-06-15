@@ -264,5 +264,123 @@ namespace Sasquatch
                 return Plane.Unset;
             }
         }
+
+        public static List<Boolean> CullCoVertices(int breps, List<List<Point3d>> vertPoints, List<Boolean> tfValues, double tol)
+        {
+
+            for (int i = 0; i < breps; i++)//sorting
+            {
+
+                for (int k = 0; k < vertPoints[i].Count - 1; k++)
+                {
+
+                    if (vertPoints[i][k].X > vertPoints[i][k + 1].X)
+                    {
+
+                        var tempPt = new Point3d();
+                        tempPt = vertPoints[i][k + 1];
+                        vertPoints[i][k + 1] = vertPoints[i][k];
+                        vertPoints[i][k + 1] = tempPt;
+
+                    }
+                    else if (vertPoints[i][k].X == vertPoints[i][k + 1].X)
+                    {
+
+                        if (vertPoints[i][k].Y > vertPoints[i][k + 1].Y)
+                        {
+
+                            var tempPt = new Point3d();
+                            tempPt = vertPoints[i][k + 1];
+                            vertPoints[i][k + 1] = vertPoints[i][k];
+                            vertPoints[i][k + 1] = tempPt;
+
+                        }
+                        else if (vertPoints[i][k].Y == vertPoints[i][k + 1].Y)
+                        {
+
+                            if (vertPoints[i][k].Z > vertPoints[i][k + 1].Z)
+                            {
+
+                                var tempPt = new Point3d();
+                                tempPt = vertPoints[i][k + 1];
+                                vertPoints[i][k + 1] = vertPoints[i][k];
+                                vertPoints[i][k + 1] = tempPt;
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+
+            for (int i = 0; i < breps - 1; i++)
+            {
+
+                for (int j = i + 1; j < breps; j++)
+                {
+
+                    if (tfValues[i] == true)
+                    {
+
+
+
+                    }
+
+                    else if (vertPoints[i].Count != vertPoints[j].Count)
+                    {
+
+
+
+                    }
+
+                    else if (vertPoints[i].Count == vertPoints[j].Count)
+                    {
+
+                        Boolean check = true;
+
+                        for (int k = 0; k < vertPoints[i].Count; k++)
+                        {
+
+                            if (check == true)
+                            {
+
+                                if (Math.Abs(vertPoints[i][k].DistanceTo(vertPoints[j][k])) <= tol)
+                                {
+
+                                    check = true;
+
+                                }
+                                else
+                                {
+
+                                    check = false;
+                                    break;
+
+                                }
+
+                            }
+
+                        }
+
+                        if (check == true)
+                        {
+
+                            tfValues[j] = true;
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+            return tfValues;
+
+        }
     }
 }

@@ -25,6 +25,10 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
         {
+
+            pManager.AddCurveParameter("Curves", "C", "Curves as list.", GH_ParamAccess.list);
+            pManager.AddNumberParameter("Tolerance", "T", "Absolute tolernace. Default is document tolerance.", GH_ParamAccess.item, DocumentTolerance());
+
         }
 
         /// <summary>
@@ -32,6 +36,10 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterOutputParams(GH_Component.GH_OutputParamManager pManager)
         {
+
+            pManager.AddCurveParameter("Curves", "C", "Curves as list with duplicates removed.", GH_ParamAccess.list);
+            pManager.AddBooleanParameter("If Removed", "T/F", "Boolean vales of whether or not the curve at that index was removed", GH_ParamAccess.list);
+
         }
 
         /// <summary>
@@ -40,6 +48,28 @@ namespace Sasquatch
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void SolveInstance(IGH_DataAccess DA)
         {
+
+            var crvs = new List<Curve>();
+            if (!DA.GetDataList(0, crvs))
+            {
+
+                return;
+
+            }
+
+            var tol = 0.001;
+            if (!DA.GetData(1, ref tol))
+            {
+
+                return;
+
+            }
+
+            var culledCrvs = new List<Curve>();
+            var tfValues = new List<Boolean>();
+            var vertPoints = new List<List<Point3d>>();
+            var crvVals = new List<PolyLine>();
+
         }
 
         /// <summary>

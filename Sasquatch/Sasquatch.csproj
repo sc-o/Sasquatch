@@ -73,7 +73,7 @@
     <Compile Include="ComponentsCrv\TrimCrvPlaneMany.cs" />
     <Compile Include="ComponentsCrv\TrimCurvePlane.cs" />
     <Compile Include="FastSolidDiffCustom.cs" />
-    <Compile Include="InProgress\ClusterByDist.cs" />
+    <None Include="InProgress\ClusterByDist.cs" />
     <Compile Include="InProgress\TrimInsideOutsideMulti.cs" />
     <Compile Include="InProgress\FastBrepBrepIntersectionSet.cs" />
     <Compile Include="InProgress\SplitBrepWithCurve.cs" />
@@ -89,7 +89,7 @@
     <Compile Include="ComponentsBrep\ShrinkTrimmedFaces.cs" />
     <None Include="InProgress\Counter.cs" />
     <Compile Include="InProgress\CullCoPlanar.cs" />
-    <Compile Include="InProgress\GroupByRange.cs" />
+    <None Include="InProgress\GroupByRange.cs" />
     <None Include="InProgress\KMeans.cs" />
     <None Include="InProgress\KMeansRecursive.cs" />
     <None Include="InProgress\SunAngle.cs" />
@@ -97,8 +97,8 @@
     <Compile Include="ComponentsCrv\ConnectCrvEnds.cs" />
     <Compile Include="ComponentsVec\CoPlanar.cs" />
     <Compile Include="InProgress\BisectBrepEdges.cs" />
-    <None Include="InProgress\CullCoVerticesBrep.cs" />
-    <None Include="InProgress\CullCoVerticesCrv.cs" />
+    <Compile Include="InProgress\CullCoVerticesBrep.cs" />
+    <Compile Include="InProgress\CullCoVerticesCrv.cs" />
     <Compile Include="ComponentsVec\ParallelPlanes.cs" />
     <Compile Include="ComponentsVec\ParallelVectors.cs" />
     <Compile Include="ComponentsUtil\RemoveFirstItem.cs" />
