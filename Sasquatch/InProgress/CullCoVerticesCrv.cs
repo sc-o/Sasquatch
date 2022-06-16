@@ -68,7 +68,60 @@ namespace Sasquatch
             var culledCrvs = new List<Curve>();
             var tfValues = new List<Boolean>();
             var vertPoints = new List<List<Point3d>>();
-            var crvVals = new List<PolyLine>();
+            var crvVals = new Polyline();
+            var crvValsTemp = new PolylineCurve();
+
+            for (int i = 0; i < crvs.Count; i++)
+            {
+
+                tfValues.Add(false);
+                vertPoints.Add(new List<Point3d>());
+
+            }
+
+            for (int i = 0; i < crvs.Count; i++)
+            {
+
+                if (crvs[i].TryGetPolyline(out crvVals) == false) { 
+
+                    crvValsTemp = crvs[i].ToPolyline(DocumentTolerance(), DocumentAngleTolerance(), 0, double.PositiveInfinity);
+                    crvVals = crvValsTemp.ToPolyline();
+
+                }
+                else
+                {
+
+                    crvs[i].TryGetPolyline(out crvVals);
+
+                }
+
+                for(int j = 0; j < crvVals.Count; j++)
+                {
+
+                    vertPoints[i].Add(crvVals.PointAt(j));
+
+                }
+
+            }
+
+            tfValues = UtilityFunctions.CullCoVertices(vertPoints, tol);
+
+            for (int i = 0; i < tfValues.Count; i++)
+            {
+
+                if (tfValues[i] == false)
+                {
+
+                    culledCrvs.Add(crvs[i]);
+
+                }
+
+            }
+
+
+
+            DA.SetDataList(0, culledCrvs);
+            DA.SetDataList(1, tfValues);
 
         }
 

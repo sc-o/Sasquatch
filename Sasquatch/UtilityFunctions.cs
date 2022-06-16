@@ -265,10 +265,18 @@ namespace Sasquatch
             }
         }
 
-        public static List<Boolean> CullCoVertices(int breps, List<List<Point3d>> vertPoints, List<Boolean> tfValues, double tol)
+        public static List<Boolean> CullCoVertices(List<List<Point3d>> vertPoints, double tol)
         {
+            var tfValues = new List<Boolean>();
 
-            for (int i = 0; i < breps; i++)//sorting
+            for (int i = 0; i < vertPoints.Count; i++)
+            {
+
+                tfValues.Add(false);
+
+            }
+
+            for (int i = 0; i < vertPoints.Count; i++)//sorting
             {
 
                 for (int k = 0; k < vertPoints[i].Count - 1; k++)
@@ -317,10 +325,10 @@ namespace Sasquatch
             }
 
 
-            for (int i = 0; i < breps - 1; i++)
+            for (int i = 0; i < vertPoints.Count - 1; i++)
             {
 
-                for (int j = i + 1; j < breps; j++)
+                for (int j = i + 1; j < vertPoints.Count; j++)
                 {
 
                     if (tfValues[i] == true)

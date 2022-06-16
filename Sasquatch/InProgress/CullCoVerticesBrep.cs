@@ -100,7 +100,7 @@ namespace Sasquatch
 
             }
 
-            tfValues = UtilityFunctions.CullCoVertices(breps.Count,vertPoints,tfValues,tol);
+            tfValues = UtilityFunctions.CullCoVertices(vertPoints,tol);
 
             for(int i = 0; i < tfValues.Count; i++)
             {
