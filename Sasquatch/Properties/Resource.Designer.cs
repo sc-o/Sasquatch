@@ -63,6 +63,16 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Bisect_Brep_Edges {
+            get {
+                object obj = ResourceManager.GetObject("Bisect_Brep_Edges", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap BisectCurveCorners {
             get {
                 object obj = ResourceManager.GetObject("BisectCurveCorners", resourceCulture);
@@ -133,6 +143,36 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Cull_Co_Planar {
+            get {
+                object obj = ResourceManager.GetObject("Cull_Co_Planar", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Cull_Co_Vertices_Brep {
+            get {
+                object obj = ResourceManager.GetObject("Cull_Co_Vertices_Brep", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Cull_Co_Vertices_Curve {
+            get {
+                object obj = ResourceManager.GetObject("Cull_Co_Vertices_Curve", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap CurveIsPlanarTolerance {
             get {
                 object obj = ResourceManager.GetObject("CurveIsPlanarTolerance", resourceCulture);
@@ -176,6 +216,26 @@ namespace Sasquatch.Properties {
         internal static System.Drawing.Bitmap ExtrudeToPlane {
             get {
                 object obj = ResourceManager.GetObject("ExtrudeToPlane", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Fast_Brep_Brep_Intersection_Set {
+            get {
+                object obj = ResourceManager.GetObject("Fast_Brep_Brep_Intersection_Set", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Fast_Solid_Difference_Custom {
+            get {
+                object obj = ResourceManager.GetObject("Fast_Solid_Difference_Custom", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -286,6 +346,26 @@ namespace Sasquatch.Properties {
         internal static System.Drawing.Bitmap IsSolid {
             get {
                 object obj = ResourceManager.GetObject("IsSolid", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Make_2d_Extended {
+            get {
+                object obj = ResourceManager.GetObject("Make_2d_Extended", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Merge_Faces_Extended {
+            get {
+                object obj = ResourceManager.GetObject("Merge_Faces_Extended", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -433,6 +513,16 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Split_Brep_With_Curves {
+            get {
+                object obj = ResourceManager.GetObject("Split_Brep_With_Curves", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap SurfaceBorder {
             get {
                 object obj = ResourceManager.GetObject("SurfaceBorder", resourceCulture);
@@ -473,6 +563,16 @@ namespace Sasquatch.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Trim_Inside_Outside {
+            get {
+                object obj = ResourceManager.GetObject("Trim_Inside_Outside", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap TrimCurvePlane {
             get {
                 object obj = ResourceManager.GetObject("TrimCurvePlane", resourceCulture);
@@ -506,6 +606,36 @@ namespace Sasquatch.Properties {
         internal static System.Drawing.Bitmap TrimWithPlanes {
             get {
                 object obj = ResourceManager.GetObject("TrimWithPlanes", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Tween_2_Planes {
+            get {
+                object obj = ResourceManager.GetObject("Tween_2_Planes", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Tween_2_Points {
+            get {
+                object obj = ResourceManager.GetObject("Tween_2_Points", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Tween_2_Vectors {
+            get {
+                object obj = ResourceManager.GetObject("Tween_2_Vectors", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

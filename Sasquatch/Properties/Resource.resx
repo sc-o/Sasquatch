@@ -253,4 +253,43 @@
   <data name="TrimCurvePlaneMany" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\TrimCurvePlaneMany.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="Bisect_Brep_Edges" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1x\Bisect Brep Edges.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Cull_Co_Planar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1x\Cull Co-Planar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Cull_Co_Vertices_Brep" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1x\Cull Co-Vertices Brep.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Cull_Co_Vertices_Curve" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1x\Cull Co-Vertices Curve.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Fast_Brep_Brep_Intersection_Set" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1x\Fast Brep Brep Intersection Set.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Fast_Solid_Difference_Custom" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1x\Fast Solid Difference Custom.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Make_2d_Extended" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1x\Make 2d Extended.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Merge_Faces_Extended" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1x\Merge Faces Extended.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Split_Brep_With_Curves" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1x\Split Brep With Curves.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Trim_Inside_Outside" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1x\Trim Inside-Outside.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Tween_2_Planes" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1x\Tween 2 Planes.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Tween_2_Points" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1x\Tween 2 Points.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Tween_2_Vectors" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1x\Tween 2 Vectors.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
 </root>

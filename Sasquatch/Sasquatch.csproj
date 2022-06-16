@@ -296,6 +296,45 @@
   <ItemGroup>
     <None Include="Resources\TrimCurvePlaneMany.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1x\Bisect Brep Edges.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1x\Cull Co-Planar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1x\Cull Co-Vertices Brep.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1x\Cull Co-Vertices Curve.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1x\Fast Brep Brep Intersection Set.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1x\Fast Solid Difference Custom.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1x\Make 2d Extended.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1x\Merge Faces Extended.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1x\Split Brep With Curves.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1x\Trim Inside-Outside.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1x\Tween 2 Planes.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1x\Tween 2 Points.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1x\Tween 2 Vectors.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
