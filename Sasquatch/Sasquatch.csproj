@@ -81,6 +81,11 @@
     <Compile Include="InProgress\Tween2Points.cs" />
     <Compile Include="InProgress\Tween2Vectors.cs" />
     <None Include="ObjectProfiler_NonProduction.cs" />
+    <Compile Include="Properties\Resource.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resource.resx</DependentUpon>
+    </Compile>
     <Compile Include="UtilityFunctions.cs" />
     <None Include="InProgress\ClosestPointToBrep.cs" />
     <Compile Include="ComponentsUtil\DocumentAngleTolerance.cs" />
@@ -126,11 +131,6 @@
     <Compile Include="ComponentsBrep\BrepIsSurface.cs" />
     <Compile Include="ComponentsUtil\Null.cs" />
     <Compile Include="ComponentsBrep\OffsetBrep.cs" />
-    <Compile Include="Properties\Resource.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resource.resx</DependentUpon>
-    </Compile>
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
@@ -152,8 +152,8 @@
   <ItemGroup>
     <EmbeddedResource Include="Properties\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resource.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>Resource.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
@@ -334,6 +334,45 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\1x\Tween 2 Vectors.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Bisect Brep Edges.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Cull Co-Planar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Cull Co-Vertices Brep.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Cull Co-Vertices Curve.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Fast Brep Brep Intersection Set.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Fast Solid Difference Custom.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Make 2d Extended.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Merge Faces Extended.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Split Brep With Curves.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Trim Inside-Outside.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Tween 2 Planes.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Tween 2 Points.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Tween 2 Vectors.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -23,8 +23,8 @@ namespace Sasquatch
         /// </summary>
         protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
         {
-            pManager.AddPlaneParameter("Vector 1", "V1", "First plane to check against.", GH_ParamAccess.item);
-            pManager.AddPlaneParameter("Vector 2", "V2", "Second plane to check against.", GH_ParamAccess.item);
+            pManager.AddVectorParameter("Vector 1", "V1", "First vector to check against.", GH_ParamAccess.item);
+            pManager.AddVectorParameter("Vector 2", "V2", "Second vector to check against.", GH_ParamAccess.item);
             pManager.AddNumberParameter("Angle Tolerance", "A", "Angle tolerance in radians. Defaulst is document tolerance * 0.1", GH_ParamAccess.item, DocumentAngleTolerance());
         }
 

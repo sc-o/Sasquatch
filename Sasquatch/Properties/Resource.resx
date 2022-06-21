@@ -121,6 +121,9 @@
   <data name="BisectCurveCorners" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\BisectCurveCorners.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="Bisect_Brep_Edges" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Bisect Brep Edges.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="BrepIsSurface" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\BrepIsSurface.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -138,6 +141,15 @@
   </data>
   <data name="CoPlanar" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\CoPlanar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Cull_Co_Planar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Cull Co-Planar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Cull_Co_Vertices_Brep" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Cull Co-Vertices Brep.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Cull_Co_Vertices_Curve" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Cull Co-Vertices Curve.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="CurveIsPlanarTolerance" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\CurveIsPlanarTolerance.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -166,6 +178,21 @@
   <data name="FastSolidUnion" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FastSolidUnion.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="FastTrimCrvBreps" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FastTrimCrvBreps.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Fast_Brep_Brep_Intersection_Set" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Fast Brep Brep Intersection Set.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Fast_Solid_Difference_Custom" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Fast Solid Difference Custom.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="FilletEdgesMulti" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FilletEdgesMulti.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="FindAllItems" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FindAllItems.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="FindReplaceText" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FindReplaceText.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -177,6 +204,12 @@
   </data>
   <data name="IsSolid" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\IsSolid.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Make_2d_Extended" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Make 2d Extended.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Merge_Faces_Extended" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Merge Faces Extended.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="NullItem" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\NullItem.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -190,6 +223,9 @@
   <data name="ParallelVectors" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ParallelVectors.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="PrintToPDF" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\PrintToPDF.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="RecordData" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\RecordData.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -202,11 +238,23 @@
   <data name="RenameBlock" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\RenameBlock.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="Sasquatch" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Sasquatch.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Sasquatch16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Sasquatch16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="SelectObjects" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\SelectObjects.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="ShrinkTrimmedFaces" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ShrinkTrimmedFaces.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="SortPolar" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\SortPolar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Split_Brep_With_Curves" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Split Brep With Curves.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="SurfaceBorder" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\SurfaceBorder.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -220,76 +268,28 @@
   <data name="TextRegexSplit" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\TextRegexSplit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="TrimWithPlane" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\TrimWithPlane.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="TrimWithPlanes" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\TrimWithPlanes.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ShrinkTrimmedFaces" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ShrinkTrimmedFaces.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Sasquatch" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Sasquatch.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Sasquatch16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Sasquatch16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="FindAllItems" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FindAllItems.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="FilletEdgesMulti" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FilletEdgesMulti.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="FastTrimCrvBreps" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FastTrimCrvBreps.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="PrintToPDF" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\PrintToPDF.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="TrimCurvePlane" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\TrimCurvePlane.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="TrimCurvePlaneMany" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\TrimCurvePlaneMany.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Bisect_Brep_Edges" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1x\Bisect Brep Edges.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="TrimWithPlane" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\TrimWithPlane.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Cull_Co_Planar" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1x\Cull Co-Planar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Cull_Co_Vertices_Brep" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1x\Cull Co-Vertices Brep.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Cull_Co_Vertices_Curve" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1x\Cull Co-Vertices Curve.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Fast_Brep_Brep_Intersection_Set" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1x\Fast Brep Brep Intersection Set.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Fast_Solid_Difference_Custom" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1x\Fast Solid Difference Custom.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Make_2d_Extended" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1x\Make 2d Extended.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Merge_Faces_Extended" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1x\Merge Faces Extended.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Split_Brep_With_Curves" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1x\Split Brep With Curves.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="TrimWithPlanes" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\TrimWithPlanes.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Trim_Inside_Outside" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1x\Trim Inside-Outside.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <value>..\Resources\Trim Inside-Outside.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Tween_2_Planes" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1x\Tween 2 Planes.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <value>..\Resources\Tween 2 Planes.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Tween_2_Points" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1x\Tween 2 Points.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <value>..\Resources\Tween 2 Points.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Tween_2_Vectors" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1x\Tween 2 Vectors.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <value>..\Resources\Tween 2 Vectors.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>
