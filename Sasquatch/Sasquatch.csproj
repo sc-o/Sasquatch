@@ -73,6 +73,7 @@
     <Compile Include="ComponentsCrv\TrimCrvPlaneMany.cs" />
     <Compile Include="ComponentsCrv\TrimCurvePlane.cs" />
     <Compile Include="FastSolidDiffCustom.cs" />
+    <None Include="ExampleFile.gh" />
     <None Include="InProgress\ClusterByDist.cs" />
     <Compile Include="InProgress\TrimInsideOutsideMulti.cs" />
     <Compile Include="InProgress\FastBrepBrepIntersectionSet.cs" />
